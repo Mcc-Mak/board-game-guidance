@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《歌迷序會》(Hitster) — 互動式桌遊教學與完整規則書</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            surface: '#F8FAFC',
+            ink: '#0F172A',
+            muted: '#475569',
+            indigoMain: '#4F46E5',
+            coral: '#E11D48',
+            amberNote: '#D97706',
+            emeraldWin: '#059669'
+          },
+          fontFamily: {
+            sans: ['Inter', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* 自訂輔助樣式：列印優化、滾動偏移與微互動 */
+    :root {
+      --bg-surface: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --border-subtle: #E2E8F0;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --accent-indigo: #4F46E5;
+      --accent-coral: #E11D48;
+      --accent-amber: #D97706;
+      --accent-emerald: #059669;
+    }
+
+    body {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: 'Inter', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif;
+    }
+
+    section[id] {
+      scroll-margin-top: 5.5rem;
+    }
+
+    /* 音樂牌視覺模擬樣式 */
+    .music-card-qr {
+      background: radial-gradient(circle at top right, rgba(79, 70, 229, 0.08), transparent 60%), #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+    }
+
+    .music-card-info {
+      background: linear-gradient(160deg, #EEF2FF 0%, #FFFFFF 55%, #FFF1F2 100%);
+      border: 1.5px solid #C7D2FE;
+    }
+
+    /* 列印樣式設定 */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+      }
+      section {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .print-break {
+        page-break-before: always;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#F8FAFC] text-[#0F172A] antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- 頂部固定導覽列 (Sticky Navigation Bar) -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-[#E2E8F0]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- 品牌標誌 -->
+      <a href="#overview" class="flex items-center gap-2.5 shrink-0 group">
+        <span class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm group-hover:bg-indigo-700 transition">
+          <!-- SVG 黑膠與音符圖示 -->
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="12" cy="12" r="3" />
+            <path d="M15 9l3-3" stroke-linecap="round" />
+          </svg>
+        </span>
+        <div class="leading-tight">
+          <span class="font-extrabold tracking-tight text-slate-900 text-base sm:text-lg">歌迷序會</span>
+          <span class="hidden sm:inline-block ml-1.5 text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">HITSTER</span>
+        </div>
+      </a>
+
+      <!-- 桌面版快速跳轉連結 -->
+      <nav aria-label="主要章節導覽" class="hidden lg:flex items-center gap-1 text-sm font-medium text-slate-600">
+        <a href="#overview" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition">遊戲總覽</a>
+        <a href="#objects" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition">核心物件</a>
+        <a href="#flow" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition">遊戲流程</a>
+        <a href="#hijack" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition">搶答攔截</a>
+        <a href="#modes" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition">模式變體</a>
+        <a href="#sandbox" class="px-3 py-1.5 rounded-lg hover:bg-indigo-50 text-indigo-700 font-semibold transition">互動模擬器</a>
+      </nav>
+
+      <!-- 右側工具按鈕（列印/匯出 + 行動版選單） -->
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          onclick="window.print()"
+          class="no-print inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 active:scale-[0.99] transition shadow-sm"
+          title="列印或另存為 PDF"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 9V2h12v7" />
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+            <rect x="6" y="14" width="12" height="8" />
+          </svg>
+          <span class="hidden sm:inline">列印 / 匯出</span>
+        </button>
+
+        <button
+          type="button"
+          id="mobileMenuBtn"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+          aria-label="開啟導覽選單"
+          class="no-print lg:hidden p-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition"
+        >
+          <svg id="menuIconOpen" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+          <svg id="menuIconClose" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 行動版抽屜式導覽 -->
+    <div id="mobileDrawer" class="no-print lg:hidden hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1">
+      <a href="#overview" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100">1. 遊戲總覽</a>
+      <a href="#objects" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100">2. 核心物件完整說明</a>
+      <a href="#flow" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100">3. 完整遊戲流程</a>
+      <a href="#hijack" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100">4. 搶答／攔截與標記機制</a>
+      <a href="#modes" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100">5. 遊戲模式與難度變體</a>
+      <a href="#sandbox" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-indigo-700 bg-indigo-50">6. 互動式流程與驗證模擬器</a>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-16">
+
+    <!-- ===================================================================== -->
+    <!-- 1. 遊戲總覽 (OVERVIEW) -->
+    <!-- ===================================================================== -->
+    <section id="overview" class="space-y-8">
+      <div class="bg-white rounded-3xl border border-[#E2E8F0] p-6 sm:p-10 shadow-xs">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">
+              <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+              音樂時間線派對桌遊 · 繁體中文完整指南
+            </div>
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-slate-900 leading-[1.15]">
+              《歌迷序會》<span class="text-indigo-600">Hitster</span>
+              <span class="block text-xl sm:text-2xl font-bold text-slate-600 mt-2">聽歌排年代，誰才是最強樂迷？</span>
+            </h1>
+            <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+              《歌迷序會》（Hitster）是一款結合實體卡牌與音樂串流 App 的派對桌遊。玩家透過掃描音樂牌上的 QR Code 聆聽歌曲，並將歌曲依照<strong>發行年份（由舊到新，最舊在左、最新在右）</strong>插入自己的個人時間線。最先集滿 <strong>10 張音樂牌</strong>（或達成合作目標）的玩家／隊伍即獲勝！
+            </p>
+
+            <!-- 核心規格 Chips -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+              <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-3.5">
+                <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">遊玩人數</div>
+                <div class="text-lg font-extrabold text-slate-900 mt-0.5">2 – 10 人</div>
+                <div class="text-xs text-slate-500 mt-0.5">支援個人或分組</div>
+              </div>
+              <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-3.5">
+                <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">建議時間</div>
+                <div class="text-lg font-extrabold text-slate-900 mt-0.5">約 30 分鐘</div>
+                <div class="text-xs text-slate-500 mt-0.5">節奏明快熱鬧</div>
+              </div>
+              <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-3.5">
+                <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">適合年齡</div>
+                <div class="text-lg font-extrabold text-slate-900 mt-0.5">12 歲以上</div>
+                <div class="text-xs text-slate-500 mt-0.5">跨世代曲庫同樂</div>
+              </div>
+              <div class="rounded-2xl bg-emerald-50/70 border border-emerald-200 p-3.5">
+                <div class="text-xs font-semibold text-emerald-700 uppercase tracking-wider">勝利條件</div>
+                <div class="text-lg font-extrabold text-emerald-900 mt-0.5">集滿 10 張</div>
+                <div class="text-xs text-emerald-700 mt-0.5">時間線合法牌數</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 右側：時間線排序概念示意圖 -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl bg-slate-900 text-white p-5 sm:p-6 shadow-md space-y-4">
+              <div class="flex items-center justify-between text-xs text-slate-300">
+                <span class="font-semibold tracking-wide text-indigo-300">個人時間線方向示意</span>
+                <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">由舊 → 新</span>
+              </div>
+              <div class="flex items-center justify-between text-xs font-bold">
+                <span class="text-amber-300">← 較早年份（舊）</span>
+                <span class="text-emerald-300">較晚年份（新） →</span>
+              </div>
+
+              <!-- 視覺化時間線卡片 -->
+              <div class="grid grid-cols-3 gap-2.5 pt-1">
+                <div class="rounded-xl bg-slate-800 border border-slate-700 p-3 text-center">
+                  <div class="text-[11px] text-slate-400">初始牌</div>
+                  <div class="text-xl font-black text-amber-400 my-1">1994</div>
+                  <div class="text-[11px] text-slate-300 truncate">經典金曲 A</div>
+                </div>
+                <div class="rounded-xl bg-indigo-600/25 border-2 border-dashed border-indigo-400 p-3 text-center flex flex-col justify-center">
+                  <div class="text-[11px] font-bold text-indigo-300">放入位置</div>
+                  <div class="text-sm font-extrabold text-white my-1">2003 ?</div>
+                  <div class="text-[10px] text-indigo-200">介於 94 與 18 間</div>
+                </div>
+                <div class="rounded-xl bg-slate-800 border border-slate-700 p-3 text-center">
+                  <div class="text-[11px] text-slate-400">已收錄</div>
+                  <div class="text-xl font-black text-emerald-400 my-1">2018</div>
+                  <div class="text-[11px] text-slate-300 truncate">流行主打 B</div>
+                </div>
+              </div>
+
+              <p class="text-xs text-slate-300 leading-relaxed pt-1 border-t border-slate-800">
+                支援<strong>香港／廣東歌版本</strong>及<strong>國際／各國版本</strong>曲庫。若兩張牌「發行年份相同」，可放在彼此左側或右側皆算合法（不需比較發行月份）。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 港版／廣東歌與國際版特色補充 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-white rounded-2xl border border-[#E2E8F0] p-5 flex items-start gap-4">
+          <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0 font-bold">HK</div>
+          <div>
+            <h2 class="font-bold text-slate-900">香港／廣東歌版本與多語言曲庫</h2>
+            <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+              不同地區版本收錄當地最具代表性的經典與流行歌曲（例如廣東歌金曲、華語流行或歐美經典）。只要使用對應版本的音樂牌與《歌迷序會 / HITSTER》應用程式，即可直接掃碼播放。
+            </p>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl border border-[#E2E8F0] p-5 flex items-start gap-4">
+          <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0 font-bold">10</div>
+          <div>
+            <h2 class="font-bold text-slate-900">為什麼是 10 張牌？</h2>
+            <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+              每位玩家開局已有 <strong>1 張起始牌</strong>，因此再成功擺放 <strong>9 張新牌</strong>（總計 10 張）即可獲勝。搭配攔截搶奪與加碼挑戰，尾聲常出現逆轉！
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 2. 核心物件完整說明 (OBJECTS DICTIONARY) -->
+    <!-- ===================================================================== -->
+    <section id="objects" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Game Components & Entities</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">核心物件完整說明</h2>
+        </div>
+        <p class="text-sm text-slate-500">認識遊戲中 5 大核心元件的屬性、狀態與互動規則</p>
+      </div>
+
+      <!-- 雙面音樂牌視覺對照卡 -->
+      <div class="bg-white rounded-3xl border border-[#E2E8F0] p-6 shadow-xs">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 pb-5 border-b border-slate-100">
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900">物件 1：音樂牌（Music Card）正反面結構</h3>
+            <p class="text-sm text-slate-600">每張音樂牌皆為雙面設計：聆聽與擺放時朝上的是 <strong>QR 碼面</strong>，結算翻開後看到的是 <strong>資訊面</strong>。</p>
+          </div>
+          <span class="self-start md:self-auto px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
+            同年份可任一側擺放（免比月份）
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-5">
+          <!-- 正面 / QR 面 -->
+          <div class="music-card-qr rounded-2xl p-5 flex flex-col justify-between space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-900 text-white">正面 / QR 碼面</span>
+              <span class="text-xs font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">
+                部分版本含標記如「R」
+              </span>
+            </div>
+            <div class="flex items-center gap-4 py-2">
+              <!-- SVG 示意 QR Code -->
+              <div class="w-24 h-24 rounded-xl bg-slate-900 p-2.5 shrink-0 grid grid-cols-5 grid-rows-5 gap-1">
+                <span class="bg-white rounded-xs col-span-2 row-span-2"></span>
+                <span class="bg-white/40 rounded-xs"></span>
+                <span class="bg-white rounded-xs col-span-2 row-span-2"></span>
+                <span class="bg-white rounded-xs"></span>
+                <span class="bg-white/60 rounded-xs"></span>
+                <span class="bg-white rounded-xs"></span>
+                <span class="bg-white rounded-xs col-span-2 row-span-2"></span>
+                <span class="bg-white/50 rounded-xs"></span>
+                <span class="bg-white rounded-xs"></span>
+                <span class="bg-white/70 rounded-xs"></span>
+              </div>
+              <div class="space-y-1.5">
+                <div class="text-sm font-bold text-slate-900">隱藏所有歌曲資訊</div>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  不顯示年份、歌名與歌手。若其他版本或重印批次出現如 <code class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-800 font-mono">R</code> 等版本／重製標記，僅作為曲庫版本辨識，不影響年份判斷。
+                </p>
+              </div>
+            </div>
+            <div class="text-xs font-medium text-slate-500 border-t border-slate-200/80 pt-3">
+              狀態：未翻開（擺放於時間線時保持 QR 碼朝上，嚴禁偷看）
+            </div>
+          </div>
+
+          <!-- 背面 / 資訊面 -->
+          <div class="music-card-info rounded-2xl p-5 flex flex-col justify-between space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-indigo-600 text-white">背面 / 資訊面</span>
+              <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
+                翻牌結算時揭示
+              </span>
+            </div>
+            <div class="py-2 space-y-1">
+              <div class="text-xs font-bold uppercase tracking-wider text-indigo-600">發行年份（Release Year）</div>
+              <div class="text-4xl font-black text-slate-900 tracking-tight">2006</div>
+              <div class="text-sm font-bold text-slate-800 pt-1">歌名：〈示例主打歌名〉</div>
+              <div class="text-xs text-slate-600">歌手：示例歌手 / 樂團名稱</div>
+            </div>
+            <div class="text-xs font-medium text-slate-600 border-t border-indigo-200/70 pt-3">
+              規則：僅以<strong>發行年份</strong>判定時間線順序；相同年份可置於彼此左方或右方。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 大核心物件完整規格表 -->
+      <div class="bg-white rounded-3xl border border-[#E2E8F0] overflow-hidden shadow-xs">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-600 uppercase tracking-wider">
+                <th class="py-4 px-5">物件名稱</th>
+                <th class="py-4 px-5">核心屬性與狀態</th>
+                <th class="py-4 px-5">取得／初始化方式</th>
+                <th class="py-4 px-5">關鍵規則與注意事項</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-sm">
+              <tr class="hover:bg-slate-50/60 transition">
+                <td class="py-4 px-5 font-bold text-slate-900 whitespace-nowrap">
+                  <span class="inline-flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>
+                    音樂牌<br class="hidden sm:inline" /><span class="text-xs font-normal text-slate-500">Music Card</span>
+                  </span>
+                </td>
+                <td class="py-4 px-5 text-slate-700">
+                  雙面牌：一面為 QR 碼（部分版本有如 <code class="bg-slate-100 px-1 rounded">R</code> 標記），另一面印有<strong>發行年份</strong>、<strong>歌名</strong>、<strong>歌手</strong>。狀態分為「牌庫待抽」、「時間線已翻開（有效）」或「已棄牌」。
+                </td>
+                <td class="py-4 px-5 text-slate-700">
+                  開局每人/每隊發 1 張翻開作為起點；每回合由 DJ 抽 1 張頂牌掃描。
+                </td>
+                <td class="py-4 px-5 text-slate-700">
+                  擺放時 QR 碼朝上、資訊面朝下；<strong>同年份</strong>可放左或放右，不需比較發行月份。
+                </td>
+              </tr>
+
+              <tr class="hover:bg-slate-50/60 transition">
+                <td class="py-4 px-5 font-bold text-slate-900 whitespace-nowrap">
+                  <span class="inline-flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+                    時間線<br class="hidden sm:inline" /><span class="text-xs font-normal text-slate-500">Personal Timeline</span>
+                  </span>
+                </td>
+                <td class="py-4 px-5 text-slate-700">
+                  每位玩家／每隊面前橫向排列的<strong>正面朝上</strong>音樂牌序列。排序嚴格遵守<strong>最舊在左、最新在右</strong>。
+                </td>
+                <td class="py-4 px-5 text-slate-700">
+                  起始擁有 1 張翻開牌；每次成功擺放並通過結算後新增 1 張。
+                </td>
+                <td class="py-4 px-5 text-slate-700">
+                  新牌可插入最左端、兩張牌之間或最右端。率先集滿 <strong>10 張</strong>即達成勝利。
+                </td>
+              </tr>
+
+              <tr class="hover:bg-slate-50/60 transition">
+                <td class="py-4 px-5 font-bold text-slate-900 whitespace-nowrap">
+                  <span class="inline-flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                    歌迷序會標記<br class="hidden sm:inline" /><span class="text-xs font-normal text-slate-500">Hitster Token</span>
+                  </span>
+                </td>
+                <td class="py-4 px-5 text-slate-700">
+                  戰略資源代幣，可用於<strong>換歌</strong>、<strong>攔截搶牌（HITSTER）</strong>或進階／專家模式額外條件。
+                </td>
+                <td class="py-4 px-5 text-slate-700">
+                  基本：2 枚（上限 5 枚，答對歌名+歌手 +1）；進階：5 枚；專家：3 枚；合作：共 5 枚；簡單：可關閉。
+                </td>
+                <td class="py-4 px-5 text-slate-700">
+                  攔截猜對可<strong>偷走對手該牌並保留標記</strong>；猜錯則失去該枚標記。基本模式持有上限為 <strong>5 枚</strong>。
+                </td>
+              </tr>
+
+              <tr class="hover:bg-slate-50/60 transition">
+                <td class="py-4 px-5 font-bold text-slate-900 whitespace-nowrap">
+                  <span class="inline-flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-rose-600"></span>
+                    應用程式與掃描器<br class="hidden sm:inline" /><span class="text-xs font-normal text-slate-500">Companion App</span>
+                  </span>
+                </td>
+                <td class="py-4 px-5 text-slate-700">
+                  行動裝置 App，負責掃描音樂牌 QR Code 並自動播放音訊，同時在播放期間隱藏曲目資訊。
+                </td>
+                <td class="py-4 px-5 text-slate-700">
+                  由 DJ 持裝置開啟 App 並連接喇叭／藍牙音響，確保全桌聽見。
+                </td>
+                <td class="py-4 px-5 text-slate-700">
+                  <strong>防爆雷與掃碼提示</strong>：DJ 勿戴智慧手錶（如 Apple Watch）避免顯示歌名；注意環境光線與護貝反光，避免 QR 碼難以對焦。
+                </td>
+              </tr>
+
+              <tr class="hover:bg-slate-50/60 transition">
+                <td class="py-4 px-5 font-bold text-slate-900 whitespace-nowrap">
+                  <span class="inline-flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-slate-800"></span>
+                    DJ 角色<br class="hidden sm:inline" /><span class="text-xs font-normal text-slate-500">Turn DJ</span>
+                  </span>
+                </td>
+                <td class="py-4 px-5 text-slate-700">
+                  負責本回合抽牌與 QR 掃描的控場角色。可固定由一人擔任，也可每回合輪替。
+                </td>
+                <td class="py-4 px-5 text-slate-700">
+                  設置階段由玩家共同指定第一位 DJ，並決定是否每輪輪替。
+                </td>
+                <td class="py-4 px-5 text-slate-700">
+                  <strong>DJ 仍照常參與遊戲</strong>：當輪到 DJ 自己擺放時間線時，同樣需要猜年份與參與競爭。
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. 完整遊戲流程 (COMPLETE GAME FLOW) -->
+    <!-- ===================================================================== -->
+    <section id="flow" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Step-by-Step Gameplay</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">完整遊戲流程（階段 0 至階段 5）</h2>
+        </div>
+        <p class="text-sm text-slate-500">從開局設置到集滿 10 張奪冠的標準節奏</p>
+      </div>
+
+      <!-- 流程橫向／直向總覽條 -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+        <a href="#stage-0" class="p-3 rounded-2xl bg-white border border-slate-200 hover:border-indigo-400 transition">
+          <div class="text-[11px] font-bold text-indigo-600">階段 0</div>
+          <div class="text-sm font-extrabold text-slate-900">遊戲設置</div>
+        </a>
+        <a href="#stage-1" class="p-3 rounded-2xl bg-white border border-slate-200 hover:border-indigo-400 transition">
+          <div class="text-[11px] font-bold text-indigo-600">階段 1</div>
+          <div class="text-sm font-extrabold text-slate-900">掃描與播放</div>
+        </a>
+        <a href="#stage-2" class="p-3 rounded-2xl bg-white border border-slate-200 hover:border-indigo-400 transition">
+          <div class="text-[11px] font-bold text-indigo-600">階段 2</div>
+          <div class="text-sm font-extrabold text-slate-900">擺放時間線</div>
+        </a>
+        <a href="#stage-3" class="p-3 rounded-2xl bg-white border border-slate-200 hover:border-rose-600 transition">
+          <div class="text-[11px] font-bold text-rose-600">階段 3</div>
+          <div class="text-sm font-extrabold text-slate-900">搶答／攔截</div>
+        </a>
+        <a href="#stage-4" class="p-3 rounded-2xl bg-white border border-slate-200 hover:border-emerald-600 transition">
+          <div class="text-[11px] font-bold text-emerald-600">階段 4</div>
+          <div class="text-sm font-extrabold text-slate-900">翻牌結算</div>
+        </a>
+        <a href="#stage-5" class="p-3 rounded-2xl bg-white border border-slate-200 hover:border-amber-600 transition">
+          <div class="text-[11px] font-bold text-amber-600">階段 5</div>
+          <div class="text-sm font-extrabold text-slate-900">勝利條件</div>
+        </a>
+      </div>
+
+      <!-- 各階段詳細卡片 -->
+      <div class="space-y-4">
+        <!-- 階段 0 -->
+        <article id="stage-0" class="bg-white rounded-2xl border border-[#E2E8F0] p-5 sm:p-6 shadow-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-xl bg-slate-900 text-white font-black text-sm flex items-center justify-center">0</span>
+              <h3 class="text-lg font-extrabold text-slate-900">階段 0：遊戲設置（Setup）</h3>
+            </div>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">準備階段</span>
+          </div>
+          <ul class="space-y-2 text-sm text-slate-700 list-disc pl-5 leading-relaxed">
+            <li><strong>決定賽制</strong>：選擇個人對戰或分組合作；將音樂牌洗勻成牌庫，QR 碼面朝上置於桌面中央。</li>
+            <li><strong>發放起始牌</strong>：每位玩家或每隊各發 <strong>1 張音樂牌</strong>，正面朝上（顯示年份）置於面前，作為個人時間線起點。</li>
+            <li><strong>發放歌迷序會標記</strong>：依選定模式發放初始標記（基本 2 枚、進階 5 枚、專家 3 枚、合作共用 5 枚；簡單模式可不使用）。</li>
+            <li><strong>指定 DJ 與防雷檢查</strong>：選出首任 DJ（可決定固定或每輪輪替）。提醒 DJ <strong>脫下或遮蔽智慧手錶（如 Apple Watch）</strong>以免通知跳出歌名，並確認桌面光線充足、避免塑膠護貝反光影響 QR 掃描。</li>
+          </ul>
+        </article>
+
+        <!-- 階段 1 -->
+        <article id="stage-1" class="bg-white rounded-2xl border border-[#E2E8F0] p-5 sm:p-6 shadow-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white font-black text-sm flex items-center justify-center">1</span>
+              <h3 class="text-lg font-extrabold text-slate-900">階段 1：掃描與播放（Scan & Play）</h3>
+            </div>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">聽覺線索</span>
+          </div>
+          <ul class="space-y-2 text-sm text-slate-700 list-disc pl-5 leading-relaxed">
+            <li>DJ 從牌庫頂部拿起 1 張音樂牌，使用《歌迷序會 / HITSTER》App 掃描其 QR 碼並自動播放歌曲。</li>
+            <li>播放期間 App 保持資訊隱藏，全桌仔細聆聽旋律、編曲、唱腔或歌詞年代線索。</li>
+            <li><strong>聽前宣告（選用／進階規則）</strong>：若採用「消耗 3 枚標記直接宣告拿牌／搶先宣告」等桌面變體，必須在<strong>聽歌前</strong>宣告；一般基本模式則在聽歌後進行擺放與攔截。</li>
+          </ul>
+        </article>
+
+        <!-- 階段 2 -->
+        <article id="stage-2" class="bg-white rounded-2xl border border-[#E2E8F0] p-5 sm:p-6 shadow-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white font-black text-sm flex items-center justify-center">2</span>
+              <h3 class="text-lg font-extrabold text-slate-900">階段 2：擺放時間線（Place on Timeline）</h3>
+            </div>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">順時針輪動</span>
+          </div>
+          <ul class="space-y-2 text-sm text-slate-700 list-disc pl-5 leading-relaxed">
+            <li>從 DJ 左手邊的玩家開始（之後順時針輪流成為當回合行動玩家；DJ 自己輪到時亦正常行動）。</li>
+            <li>行動玩家將該張音樂牌<strong>QR 碼面朝上、資訊面朝下（嚴禁偷看）</strong>，插入自己時間線的指定空隙：<strong>最左側（更舊）</strong>、<strong>兩張已翻開牌之間</strong>，或<strong>最右側（更新）</strong>。</li>
+            <li><em>提示</em>：若行動玩家在自己回合想換一首歌，基本模式下可花費 <strong>1 枚標記</strong>要求更換新曲（依桌面共識於擺放前執行）。</li>
+          </ul>
+        </article>
+
+        <!-- 階段 3 -->
+        <article id="stage-3" class="bg-white rounded-2xl border border-[#E2E8F0] p-5 sm:p-6 shadow-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-xl bg-rose-600 text-white font-black text-sm flex items-center justify-center">3</span>
+              <h3 class="text-lg font-extrabold text-slate-900">階段 3：搶答／攔截判定（Hitster Token Challenge / Hijack）</h3>
+            </div>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-rose-50 text-rose-700">高張力互動</span>
+          </div>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            行動玩家放好牌、<strong>尚未翻開</strong>前，其他玩家可大喊 <strong class="text-rose-600">「HITSTER！」</strong> 進行攔截！詳見下方「搶答／攔截與標記機制」專區完整說明。
+          </p>
+        </article>
+
+        <!-- 階段 4 -->
+        <article id="stage-4" class="bg-white rounded-2xl border border-[#E2E8F0] p-5 sm:p-6 shadow-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white font-black text-sm flex items-center justify-center">4</span>
+              <h3 class="text-lg font-extrabold text-slate-900">階段 4：翻牌結算與下一輪（Flip, Resolve & Next Turn）</h3>
+            </div>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700">判定與獎懲</span>
+          </div>
+          <ul class="space-y-2 text-sm text-slate-700 list-disc pl-5 leading-relaxed">
+            <li>翻開音樂牌檢視<strong>發行年份</strong>。檢查行動玩家擺放的位置是否符合「左舊右新」；若年份相同，放於左側或右側皆算正確。</li>
+            <li><strong>擺放正確</strong>：行動玩家保留該牌在自己的時間線上（除非被攔截者搶先猜中偷走）。</li>
+            <li><strong>擺放錯誤</strong>：行動玩家無法保留此牌，將牌移出並放入棄牌堆（若攔截者猜中則由攔截者取走）。</li>
+            <li><strong>額外加分（基本模式）</strong>：若行動玩家能同時說出正確的<strong>歌手</strong>與<strong>歌名</strong>，可獲得 <strong>+1 枚歌迷序會標記</strong>（基本模式每人最多持有 <strong>5 枚</strong>）。</li>
+            <li>回合結束，換下一位玩家行動，由 DJ 播放下一首歌曲（或輪替 DJ）。</li>
+          </ul>
+        </article>
+
+        <!-- 階段 5 -->
+        <article id="stage-5" class="bg-white rounded-2xl border border-[#E2E8F0] p-5 sm:p-6 shadow-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-xl bg-amber-500 text-white font-black text-sm flex items-center justify-center">5</span>
+              <h3 class="text-lg font-extrabold text-slate-900">階段 5：勝利條件（Victory）</h3>
+            </div>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-800">終局判定</span>
+          </div>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            最先在個人（或隊伍）時間線上累積達 <strong>10 張音樂牌</strong>的玩家／隊伍立即獲勝！在合作模式中，全隊需在不耗盡共用的歌迷序會標記前提下，共同達成 10 張牌目標。
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. 搶答／攔截與標記機制 (TOKENS & HIJACK) -->
+    <!-- ===================================================================== -->
+    <section id="hijack" class="space-y-6">
+      <div class="bg-white rounded-3xl border border-[#E2E8F0] p-6 sm:p-8 shadow-xs space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 pb-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-rose-600">Tactical Hijack Mechanics</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">搶答／攔截（HITSTER）與標記規則</h2>
+          </div>
+          <div class="text-xs font-semibold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-xl">
+            時機點：行動玩家放牌後、翻牌揭示年份<strong>之前</strong>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <div class="rounded-2xl bg-rose-50/60 border border-rose-200 p-5 space-y-2">
+            <div class="text-xs font-extrabold text-rose-700 uppercase">攔截下注規則</div>
+            <h3 class="text-base font-extrabold text-slate-900">喊「HITSTER」並放 1 枚標記</h3>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              當你認為行動玩家放錯位置時，喊出「HITSTER」並將 <strong>1 枚標記</strong>放在行動玩家時間線上「你認為正確的插槽」。<strong>每個空隙／插槽只能放 1 枚標記</strong>，但若不同對手選擇<strong>不同的插槽</strong>，允許多位玩家同時參與攔截！
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-emerald-50/60 border border-emerald-200 p-5 space-y-2">
+            <div class="text-xs font-extrabold text-emerald-700 uppercase">攔截成功（偷牌＋保標記）</div>
+            <h3 class="text-base font-extrabold text-slate-900">搶走卡牌並收回標記</h3>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              翻牌後若你的標記所在位置符合正確年份排序，你就<strong>成功攔截並偷走這張音樂牌</strong>，將它加入自己的時間線，同時<strong>拿回你放出的那 1 枚標記</strong>！（進階／專家模式需同時滿足該模式額外答題要求）。
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-amber-50/70 border border-amber-200 p-5 space-y-2">
+            <div class="text-xs font-extrabold text-amber-800 uppercase">攔截失敗與換歌</div>
+            <h3 class="text-base font-extrabold text-slate-900">猜錯失去標記；可花 1 枚換歌</h3>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              若攔截位置錯誤，該枚標記會被沒收／移出（視模式而定）。此外，行動玩家在自己回合可花費 <strong>1 枚標記</strong>要求 DJ 換下一首歌；基本模式下透過唱名答對「歌手＋歌名」可賺取 +1 枚，但<strong>上限為 5 枚</strong>。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. 遊戲模式與難度變體 (GAME MODES & VARIANTS) -->
+    <!-- ===================================================================== -->
+    <section id="modes" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Modes & Difficulty Variants</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">遊戲模式與難度變體比較</h2>
+        </div>
+        <p class="text-sm text-slate-500">依聚會氛圍、樂迷程度與合作需求自由切換</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+        <!-- 基本模式 -->
+        <div class="bg-white rounded-2xl border-2 border-indigo-600 p-5 flex flex-col justify-between space-y-4 shadow-xs">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800">推薦入門</span>
+              <span class="text-xs font-semibold text-slate-500">初始 2 枚｜上限 5 枚</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900">基本模式（Standard）</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              標準對戰規則。每人開局 2 枚標記；只要將歌曲排對年份即可收錄。若能同時說出<strong>歌手＋歌名</strong>，可獲得 <strong>+1 枚標記</strong>（最多持有 5 枚）。
+            </p>
+          </div>
+          <div class="text-xs font-semibold text-indigo-700 pt-2 border-t border-slate-100">
+            勝利條件：率先集滿 10 張音樂牌
+          </div>
+        </div>
+
+        <!-- 簡單模式 -->
+        <div class="bg-white rounded-2xl border border-[#E2E8F0] p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700">輕鬆無壓</span>
+              <span class="text-xs font-semibold text-slate-500">可停用標記</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900">簡單模式（Simple / No Tokens）</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              簡化標記與攔截算計，專注於聽歌排年代的派對體驗。適合新手、跨年齡家庭或想節奏更單純的場次。
+            </p>
+          </div>
+          <div class="text-xs font-semibold text-slate-600 pt-2 border-t border-slate-100">
+            勝利條件：率先集滿 10 張音樂牌
+          </div>
+        </div>
+
+        <!-- 進階模式 -->
+        <div class="bg-white rounded-2xl border border-[#E2E8F0] p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">進階樂迷</span>
+              <span class="text-xs font-semibold text-slate-500">初始 5 枚｜不再賺取</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900">進階模式（Advanced）</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              每人開局持有 <strong>5 枚標記</strong>，且<strong>遊戲中不再賺取新標記</strong>。除了年份排對外，還必須同時說出<strong>歌手與歌名</strong>才能保留卡牌（攔截偷牌亦需符合要求）。
+            </p>
+          </div>
+          <div class="text-xs font-semibold text-amber-800 pt-2 border-t border-slate-100">
+            核心考驗：年份排序 ＋ 歌手與歌名雙重記憶
+          </div>
+        </div>
+
+        <!-- 專家模式 -->
+        <div class="bg-white rounded-2xl border border-[#E2E8F0] p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800">硬核挑戰</span>
+              <span class="text-xs font-semibold text-slate-500">初始 3 枚｜不再賺取</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900">專家模式（Expert）</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              開局僅有 <strong>3 枚標記</strong>且不再補充。要成功保留或攔截偷走卡牌，必須同時說出<strong>歌手、歌名以及精確發行年份</strong>！
+            </p>
+          </div>
+          <div class="text-xs font-semibold text-rose-700 pt-2 border-t border-slate-100">
+            核心考驗：歌手 ＋ 歌名 ＋ 精確年份三合一
+          </div>
+        </div>
+
+        <!-- 合作模式 -->
+        <div class="bg-white rounded-2xl border border-[#E2E8F0] p-5 flex flex-col justify-between space-y-4 md:col-span-2 xl:col-span-2">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">團隊齊心</span>
+              <span class="text-xs font-semibold text-slate-500">共用 5 枚標記｜起始 1 張牌</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900">合作模式（Co-op Team）</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              全隊共享 <strong>5 枚歌迷序會標記</strong>與 1 張起始牌。每回合隊友可熱烈討論歌曲年代與擺放位置；若擺放錯誤，該張音樂牌會被棄掉，且全隊需<strong>扣除 1 枚共用標記</strong>。全隊目標是在標記用盡前集滿 <strong>10 張音樂牌</strong>！
+            </p>
+          </div>
+          <div class="text-xs font-semibold text-emerald-700 pt-2 border-t border-slate-100">
+            勝利條件：標記未歸零前，團隊時間線集滿 10 張牌
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. 互動式流程與驗證模擬器 (INTERACTIVE SANDBOX) -->
+    <!-- ===================================================================== -->
+    <section id="sandbox" class="space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Interactive Playground</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">互動式回合流程模擬器與時間線驗證器</h2>
+        </div>
+        <p class="text-sm text-slate-500">動手走一遍完整回合，並測試把神秘年份歌曲放進時間線</p>
+      </div>
+
+      <!-- 模擬器 A：回合流程模擬器 (Turn Flow Simulator) -->
+      <div class="bg-white rounded-3xl border border-[#E2E8F0] p-6 sm:p-8 shadow-xs space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+          <div>
+            <h3 class="text-xl font-extrabold text-slate-900">A. 回合流程模擬器（Turn Flow Simulator）</h3>
+            <p class="text-sm text-slate-600 mt-0.5">切換模式並逐步推進回合，觀察標記數量、時間線牌數與結算結果。</p>
+          </div>
+
+          <!-- 模式選擇器 -->
+          <div class="flex flex-wrap items-center gap-2">
+            <label for="simModeSelect" class="text-xs font-bold text-slate-600">模擬模式：</label>
+            <select id="simModeSelect" class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="standard">基本模式（初始 2 枚 / 上限 5 枚）</option>
+              <option value="advanced">進階模式（初始 5 枚 / 不再賺取）</option>
+              <option value="expert">專家模式（初始 3 枚 / 不再賺取）</option>
+              <option value="coop">合作模式（共用 5 枚 / 錯扣 1 枚）</option>
+              <option value="simple">簡單模式（無標記消耗）</option>
+            </select>
+            <button
+              type="button"
+              id="simResetBtn"
+              class="px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition"
+            >
+              重設模擬
+            </button>
+          </div>
+        </div>
+
+        <!-- 步驟進度指示器 -->
+        <div id="simStepsBar" class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+          <!-- 由 JS 動態渲染目前高亮步驟 -->
+        </div>
+
+        <!-- 即時狀態儀表板 -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-7 rounded-2xl bg-slate-50 border border-slate-200/90 p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <span id="simStageBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white">步驟 1/5</span>
+              <span id="simRoundLabel" class="text-xs font-semibold text-slate-500">目前回合：第 1 回合</span>
+            </div>
+            <h4 id="simStageTitle" class="text-lg font-extrabold text-slate-900">階段 1：掃描與播放</h4>
+            <p id="simStageDesc" class="text-sm text-slate-700 leading-relaxed"></p>
+
+            <!-- 互動操作區 -->
+            <div id="simActionArea" class="pt-2 space-y-3"></div>
+          </div>
+
+          <!-- 玩家狀態與時間線預覽 -->
+          <div class="lg:col-span-5 rounded-2xl bg-slate-900 text-white p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-indigo-300 uppercase tracking-wider">即時桌面狀態</span>
+              <span id="simModeTag" class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-200">基本模式</span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2.5 text-center">
+              <div class="rounded-xl bg-slate-800 p-3">
+                <div class="text-[11px] text-slate-400">時間線牌數</div>
+                <div id="simScoreVal" class="text-2xl font-black text-emerald-400 mt-0.5">1 / 10</div>
+              </div>
+              <div class="rounded-xl bg-slate-800 p-3">
+                <div class="text-[11px] text-slate-400">歌迷序會標記</div>
+                <div id="simTokensVal" class="text-2xl font-black text-amber-400 mt-0.5">2</div>
+              </div>
+              <div class="rounded-xl bg-slate-800 p-3">
+                <div class="text-[11px] text-slate-400">對手攔截狀態</div>
+                <div id="simHijackVal" class="text-xs font-bold text-rose-300 mt-2">尚未攔截</div>
+              </div>
+            </div>
+
+            <div>
+              <div class="text-xs text-slate-400 mb-2 flex items-center justify-between">
+                <span>目前時間線（舊 → 新）</span>
+                <span class="text-[11px] text-slate-400">目標：10 張</span>
+              </div>
+              <div id="simTimelineChips" class="flex flex-wrap gap-1.5 min-h-[2.25rem] p-2.5 rounded-xl bg-slate-800/80 border border-slate-700">
+                <!-- 由 JS 渲染年份標籤 -->
+              </div>
+            </div>
+
+            <!-- 模擬訊息回饋框（取代 alert） -->
+            <div id="simFeedbackBox" class="rounded-xl bg-indigo-950/80 border border-indigo-700/60 p-3 text-xs text-indigo-100 leading-relaxed">
+              準備就緒！點擊下方按鈕推進遊戲流程，或嘗試發動「HITSTER 攔截」。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 模擬器 B：時間線合法性驗證器 / 小測驗 (Timeline Placement Tester) -->
+      <div class="bg-white rounded-3xl border border-[#E2E8F0] p-6 sm:p-8 shadow-xs space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-5">
+          <div>
+            <h3 class="text-xl font-extrabold text-slate-900">B. 時間線合法性驗證器（Timeline Placement Tester）</h3>
+            <p class="text-sm text-slate-600 mt-0.5">
+              試著把「神秘歌曲」插入下方現有時間線的任一空隙，驗證排序是否合法（含同年份可放左右之規則）。
+            </p>
+          </div>
+          <button
+            type="button"
+            id="testerNewSongBtn"
+            class="self-start sm:self-auto px-4 py-2 rounded-xl text-sm font-bold bg-indigo-600 text-white hover:bg-indigo-700 transition shadow-xs"
+          >
+            換一首神秘歌曲
+          </button>
+        </div>
+
+        <!-- 神秘歌曲卡片 -->
+        <div class="rounded-2xl bg-indigo-50/70 border border-indigo-200 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="text-xs font-bold text-indigo-700 uppercase tracking-wider">待擺放音樂牌（QR 碼面朝上）</div>
+            <div id="testerSongTitle" class="text-lg font-black text-slate-900">神秘曲目 #1</div>
+            <div id="testerSongHint" class="text-xs text-slate-600">線索：請選擇下方時間線中的「插入位置」進行驗證。</div>
+          </div>
+          <div class="flex items-center gap-3">
+            <button
+              type="button"
+              id="testerPeekBtn"
+              class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-indigo-300 text-indigo-700 hover:bg-indigo-100/60 transition"
+            >
+              顯示／隱藏年份提示
+            </button>
+            <div id="testerYearBadge" class="px-3.5 py-2 rounded-xl text-sm font-black bg-slate-900 text-amber-300">
+              年份：？
+            </div>
+          </div>
+        </div>
+
+        <!-- 可點擊的插槽與時間線 -->
+        <div class="space-y-3">
+          <div class="text-xs font-bold text-slate-500 uppercase tracking-wider">點擊任一個「＋ 插入此處」插槽進行測試：</div>
+          <div id="testerSlotsContainer" class="flex flex-wrap items-center gap-2 py-2">
+            <!-- 由 JS 渲染插槽與現有時間線年份 -->
+          </div>
+        </div>
+
+        <!-- 驗證結果回饋 -->
+        <div id="testerResultBox" class="hidden rounded-2xl p-4 border text-sm leading-relaxed"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="border-t border-[#E2E8F0] bg-white mt-16 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div>《歌迷序會》(Hitster) 互動式規則教學 · 繁體中文版</div>
+      <div>提示：使用上方「列印 / 匯出」可將規則書存為 PDF 隨身查閱。</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =====================================================================
+      // 1. 行動版導覽抽屜互動 (Mobile Drawer)
+      // =====================================================================
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      const menuIconOpen = document.getElementById('menuIconOpen');
+      const menuIconClose = document.getElementById('menuIconClose');
+
+      if (mobileMenuBtn && mobileDrawer) {
+        mobileMenuBtn.addEventListener('click', function () {
+          const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+          mobileMenuBtn.setAttribute('aria-expanded', String(!isExpanded));
+          mobileDrawer.classList.toggle('hidden');
+          menuIconOpen.classList.toggle('hidden');
+          menuIconClose.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            mobileDrawer.classList.add('hidden');
+            menuIconOpen.classList.remove('hidden');
+            menuIconClose.classList.add('hidden');
+          });
+        });
+      }
+
+      // =====================================================================
+      // 2. 回合流程模擬器 (Turn Flow Simulator)
+      // =====================================================================
+      const MODE_CONFIG = {
+        standard: {
+          label: '基本模式',
+          startTokens: 2,
+          maxTokens: 5,
+          canEarnToken: true,
+          deductOnWrong: false,
+          desc: '初始 2 枚標記（上限 5 枚）。答對歌手＋歌名可獲得 +1 枚標記；攔截猜對可偷走卡牌並保留標記。'
+        },
+        advanced: {
+          label: '進階模式',
+          startTokens: 5,
+          maxTokens: 99,
+          canEarnToken: false,
+          deductOnWrong: false,
+          desc: '初始 5 枚標記且不再賺取新標記。需同時說出歌手與歌名才能保留卡牌或攔截成功。'
+        },
+        expert: {
+          label: '專家模式',
+          startTokens: 3,
+          maxTokens: 99,
+          canEarnToken: false,
+          deductOnWrong: false,
+          desc: '初始 3 枚標記且不再賺取新標記。需同時說出歌手、歌名與精確發行年份。'
+        },
+        coop: {
+          label: '合作模式',
+          startTokens: 5,
+          maxTokens: 99,
+          canEarnToken: false,
+          deductOnWrong: true,
+          desc: '全隊共用 5 枚標記與 1 張起始牌。擺放錯誤會棄牌並扣除 1 枚共用標記；標記歸零前集滿 10 張即勝。'
+        },
+        simple: {
+          label: '簡單模式',
+          startTokens: 0,
+          maxTokens: 0,
+          canEarnToken: false,
+          deductOnWrong: false,
+          desc: '簡化標記消耗，專注於聽歌排年代，輕鬆享受派對節奏。'
+        }
+      };
+
+      const STAGES = [
+        {
+          num: 1,
+          name: '階段 1：掃描與播放',
+          summary: 'DJ 掃描牌庫頂牌 QR Code 並播放歌曲。播放期間隱藏歌名與年份，全桌仔細聆聽年代線索。'
+        },
+        {
+          num: 2,
+          name: '階段 2：擺放時間線',
+          summary: '行動玩家將音樂牌 QR 碼面朝上（嚴禁偷看），放入自己時間線的適當位置（最左、中間或最右）。'
+        },
+        {
+          num: 3,
+          name: '階段 3：搶答／攔截判定',
+          summary: '翻牌前，對手可喊「HITSTER」並放 1 枚標記在看好的插槽（每格限 1 枚，不同格可多人攔截）。'
+        },
+        {
+          num: 4,
+          name: '階段 4：翻牌結算',
+          summary: '翻開卡牌揭示年份！比對放置位置是否符合由舊到新（同年份可放左右），並結算標記與攔截結果。'
+        },
+        {
+          num: 5,
+          name: '階段 5：勝利檢查與下一輪',
+          summary: '檢查是否達 10 張音樂牌（或合作標記是否耗盡）；若未結束，進入下一回合。'
+        }
+      ];
+
+      let simState = {
+        mode: 'standard',
+        stageIndex: 0,
+        round: 1,
+        score: 1,
+        tokens: 2,
+        timeline: [1998],
+        hijackedByOpponent: false,
+        currentMysteryYear: 2005
+      };
+
+      const mysteryPool = [1984, 1995, 1998, 2004, 2011, 2019, 2023];
+
+      function pickMysteryYear() {
+        return mysteryPool[Math.floor(Math.random() * mysteryPool.length)];
+      }
+
+      function setFeedback(text, tone) {
+        const box = document.getElementById('simFeedbackBox');
+        if (!box) return;
+        box.textContent = text;
+        box.className = 'rounded-xl p-3 text-xs leading-relaxed border ' + (
+          tone === 'success'
+            ? 'bg-emerald-950/80 border-emerald-600/60 text-emerald-100'
+            : tone === 'warn'
+              ? 'bg-rose-950/80 border-rose-600/60 text-rose-100'
+              : 'bg-indigo-950/80 border-indigo-700/60 text-indigo-100'
+        );
+      }
+
+      function renderSimulator() {
+        const cfg = MODE_CONFIG[simState.mode];
+        const stage = STAGES[simState.stageIndex];
+
+        // 步驟指示條
+        const stepsBar = document.getElementById('simStepsBar');
+        if (stepsBar) {
+          stepsBar.innerHTML = STAGES.map(function (s, idx) {
+            const active = idx === simState.stageIndex;
+            const done = idx < simState.stageIndex;
+            const cls = active
+              ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
+              : done
+                ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                : 'bg-slate-50 text-slate-500 border-slate-200';
+            return '<div class="px-2.5 py-2 rounded-xl border text-xs font-bold truncate ' + cls + '">' +
+              s.num + '. ' + s.name.replace(/^階段 \d：/, '') + '</div>';
+          }).join('');
+        }
+
+        document.getElementById('simStageBadge').textContent = '步驟 ' + stage.num + ' / 5';
+        document.getElementById('simRoundLabel').textContent = '目前回合：第 ' + simState.round + ' 回合';
+        document.getElementById('simStageTitle').textContent = stage.name;
+        document.getElementById('simStageDesc').textContent = stage.summary + '（本題隱藏年份：' + simState.currentMysteryYear + '）';
+
+        document.getElementById('simModeTag').textContent = cfg.label;
+        document.getElementById('simScoreVal').textContent = simState.score + ' / 10';
+        document.getElementById('simTokensVal').textContent = simState.mode === 'simple' ? '—' : String(simState.tokens);
+        document.getElementById('simHijackVal').textContent = simState.hijackedByOpponent ? '對手已攔截' : '尚未攔截';
+
+        // 時間線年份標籤
+        const chipsEl = document.getElementById('simTimelineChips');
+        if (chipsEl) {
+          chipsEl.innerHTML = simState.timeline.map(function (yr, i) {
+            return '<span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-extrabold bg-slate-700 text-white">' +
+              (i === 0 ? '<span class="text-[10px] text-amber-300 mr-1">舊</span>' : '') +
+              yr +
+              (i === simState.timeline.length - 1 && simState.timeline.length > 1 ? '<span class="text-[10px] text-emerald-300 ml-1">新</span>' : '') +
+              '</span>';
+          }).join('');
+        }
+
+        // 操作按鈕區
+        const actionArea = document.getElementById('simActionArea');
+        if (!actionArea) return;
+
+        if (simState.score >= 10) {
+          actionArea.innerHTML =
+            '<div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 font-bold text-sm">' +
+            '🎉 已集滿 10 張音樂牌，達成勝利條件！可點擊「重設模擬」開始新的一局。</div>';
+          return;
+        }
+
+        if (simState.mode === 'coop' && simState.tokens <= 0 && simState.stageIndex >= 3) {
+          actionArea.innerHTML =
+            '<div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 font-bold text-sm">' +
+            '⚠️ 合作模式共用標記已耗盡！點擊「重設模擬」重新挑戰。</div>';
+          return;
+        }
+
+        if (simState.stageIndex === 0) {
+          // 階段 1：掃描與播放（可選擇消耗 1 枚標記換歌）
+          const canSwap = simState.mode !== 'simple' && simState.tokens >= 1;
+          actionArea.innerHTML =
+            '<div class="flex flex-wrap gap-2.5">' +
+            '<button id="btnNextStage" type="button" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 text-white hover:bg-indigo-700 transition">完成聽歌，進入擺放</button>' +
+            (canSwap
+              ? '<button id="btnSwapSong" type="button" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-amber-100 text-amber-900 hover:bg-amber-200 transition">花費 1 枚標記換歌</button>'
+              : '') +
+            '</div>';
+          document.getElementById('btnNextStage').addEventListener('click', function () {
+            simState.stageIndex = 1;
+            setFeedback('已聽完歌曲，行動玩家準備將 QR 碼面朝上放入時間線。', 'info');
+            renderSimulator();
+          });
+          const swapBtn = document.getElementById('btnSwapSong');
+          if (swapBtn) {
+            swapBtn.addEventListener('click', function () {
+              simState.tokens -= 1;
+              simState.currentMysteryYear = pickMysteryYear();
+              setFeedback('花費 1 枚標記更換新曲！新隱藏年份已更新，請重新聆聽。', 'info');
+              renderSimulator();
+            });
+          }
+        } else if (simState.stageIndex === 1) {
+          // 階段 2：擺放時間線
+          actionArea.innerHTML =
+            '<button id="btnPlaceCard" type="button" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 text-white hover:bg-indigo-700 transition">已擺放卡牌（QR 朝上），進入攔截階段</button>';
+          document.getElementById('btnPlaceCard').addEventListener('click', function () {
+            simState.stageIndex = 2;
+            setFeedback('卡牌已放好！翻牌前，對手可決定是否喊「HITSTER」攔截。', 'info');
+            renderSimulator();
+          });
+        } else if (simState.stageIndex === 2) {
+          // 階段 3：搶答／攔截
+          const canHijack = simState.mode !== 'simple' && simState.mode !== 'coop' && simState.tokens >= 1;
+          actionArea.innerHTML =
+            '<div class="flex flex-wrap gap-2.5">' +
+            '<button id="btnNoHijack" type="button" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-800 text-white hover:bg-slate-900 transition">無人攔截，直接翻牌</button>' +
+            (canHijack
+              ? '<button id="btnDoHijack" type="button" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-rose-600 text-white hover:bg-rose-700 transition">對手喊 HITSTER 攔截（放 1 枚標記）</button>'
+              : '') +
+            '</div>';
+          document.getElementById('btnNoHijack').addEventListener('click', function () {
+            simState.hijackedByOpponent = false;
+            simState.stageIndex = 3;
+            setFeedback('無人攔截，準備翻開卡牌結算年份！', 'info');
+            renderSimulator();
+          });
+          const hijackBtn = document.getElementById('btnDoHijack');
+          if (hijackBtn) {
+            hijackBtn.addEventListener('click', function () {
+              simState.hijackedByOpponent = true;
+              simState.tokens -= 1;
+              simState.stageIndex = 3;
+              setFeedback('對手已放 1 枚標記攔截！現在翻牌判定誰猜對位置。', 'warn');
+              renderSimulator();
+            });
+          }
+        } else if (simState.stageIndex === 3) {
+          // 階段 4：翻牌結算
+          if (simState.hijackedByOpponent) {
+            actionArea.innerHTML =
+              '<div class="flex flex-wrap gap-2.5">' +
+              '<button id="btnHijackWin" type="button" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-emerald-600 text-white hover:bg-emerald-700 transition">攔截猜對！對手偷走卡牌並收回 1 枚標記</button>' +
+              '<button id="btnHijackLose" type="button" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-rose-600 text-white hover:bg-rose-700 transition">攔截猜錯！對手失去標記，行動玩家保留卡牌</button>' +
+              '</div>';
+            document.getElementById('btnHijackWin').addEventListener('click', function () {
+              simState.tokens = Math.min(cfg.maxTokens, simState.tokens + 1);
+              simState.stageIndex = 4;
+              setFeedback('攔截成功！對手偷走該牌並拿回 1 枚標記（模擬中標記已回補）。', 'success');
+              renderSimulator();
+            });
+            document.getElementById('btnHijackLose').addEventListener('click', function () {
+              simState.score = Math.min(10, simState.score + 1);
+              simState.timeline.push(simState.currentMysteryYear);
+              simState.timeline.sort(function (a, b) { return a - b; });
+              simState.stageIndex = 4;
+              setFeedback('攔截失敗！對手失去標記，行動玩家成功收錄「' + simState.currentMysteryYear + '」年卡牌！', 'success');
+              renderSimulator();
+            });
+          } else {
+            actionArea.innerHTML =
+              '<div class="flex flex-wrap gap-2.5">' +
+              '<button id="btnPlaceCorrect" type="button" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-emerald-600 text-white hover:bg-emerald-700 transition">擺放正確！收錄卡牌</button>' +
+              (cfg.canEarnToken
+                ? '<button id="btnCorrectPlusToken" type="button" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 text-white hover:bg-indigo-700 transition">擺放正確＋答對歌手歌名（+1 標記）</button>'
+                : '') +
+              '<button id="btnPlaceWrong" type="button" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-rose-600 text-white hover:bg-rose-700 transition">擺放錯誤！棄牌</button>' +
+              '</div>';
+
+            document.getElementById('btnPlaceCorrect').addEventListener('click', function () {
+              simState.score = Math.min(10, simState.score + 1);
+              simState.timeline.push(simState.currentMysteryYear);
+              simState.timeline.sort(function (a, b) { return a - b; });
+              simState.stageIndex = 4;
+              setFeedback('正確！卡牌（' + simState.currentMysteryYear + '）已加入時間線。', 'success');
+              renderSimulator();
+            });
+
+            const plusBtn = document.getElementById('btnCorrectPlusToken');
+            if (plusBtn) {
+              plusBtn.addEventListener('click', function () {
+                simState.score = Math.min(10, simState.score + 1);
+                simState.timeline.push(simState.currentMysteryYear);
+                simState.timeline.sort(function (a, b) { return a - b; });
+                const before = simState.tokens;
+                simState.tokens = Math.min(cfg.maxTokens, simState.tokens + 1);
+                simState.stageIndex = 4;
+                setFeedback(
+                  simState.tokens > before
+                    ? '太強了！收錄卡牌並獲得 +1 枚標記（目前 ' + simState.tokens + ' 枚）。'
+                    : '收錄卡牌！標記已達上限 ' + cfg.maxTokens + ' 枚，無法再增加。',
+                  'success'
+                );
+                renderSimulator();
+              });
+            }
+
+            document.getElementById('btnPlaceWrong').addEventListener('click', function () {
+              if (cfg.deductOnWrong) {
+                simState.tokens = Math.max(0, simState.tokens - 1);
+              }
+              simState.stageIndex = 4;
+              setFeedback(
+                cfg.deductOnWrong
+                  ? '擺放錯誤！卡牌棄置，合作團隊扣除 1 枚共用標記。'
+                  : '擺放錯誤！此牌無法保留，放入棄牌堆。',
+                'warn'
+              );
+              renderSimulator();
+            });
+          }
+        } else if (simState.stageIndex === 4) {
+          // 階段 5：下一輪
+          actionArea.innerHTML =
+            '<button id="btnNextRound" type="button" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 text-white hover:bg-indigo-700 transition">進入下一回合（第 ' + (simState.round + 1) + ' 回合）</button>';
+          document.getElementById('btnNextRound').addEventListener('click', function () {
+            simState.round += 1;
+            simState.stageIndex = 0;
+            simState.hijackedByOpponent = false;
+            simState.currentMysteryYear = pickMysteryYear();
+            setFeedback('第 ' + simState.round + ' 回合開始！DJ 準備掃描下一張音樂牌。', 'info');
+            renderSimulator();
+          });
+        }
+      }
+
+      function resetSimulator() {
+        const cfg = MODE_CONFIG[simState.mode];
+        simState.stageIndex = 0;
+        simState.round = 1;
+        simState.score = 1;
+        simState.tokens = cfg.startTokens;
+        simState.timeline = [1998];
+        simState.hijackedByOpponent = false;
+        simState.currentMysteryYear = pickMysteryYear();
+        setFeedback('已重設為「' + cfg.label + '」，點擊按鈕開始模擬。', 'info');
+        renderSimulator();
+      }
+
+      const modeSelect = document.getElementById('simModeSelect');
+      const resetBtn = document.getElementById('simResetBtn');
+      if (modeSelect) {
+        modeSelect.addEventListener('change', function (e) {
+          simState.mode = e.target.value;
+          resetSimulator();
+        });
+      }
+      if (resetBtn) {
+        resetBtn.addEventListener('click', resetSimulator);
+      }
+
+      // =====================================================================
+      // 3. 時間線合法性驗證器 (Timeline Placement Tester)
+      // =====================================================================
+      const SAMPLE_SONGS = [
+        { title: '〈維港夜色戀曲〉', artist: '林夕風樂隊', year: 1996, hint: '90 年代中期經典風格，介於 1992 與 2001 之間。' },
+        { title: '〈同年份測試金曲〉', artist: '雙子星組合', year: 2001, hint: '這首歌的年份與時間線中的 2001 相同！同年份放左或放右都算合法。' },
+        { title: '〈千禧霓虹派對〉', artist: 'DJ Nova', year: 1988, hint: '80 年代末合成器曲風，比 1992 更早。' },
+        { title: '〈午夜地鐵站〉', artist: '陳加樂', year: 2019, hint: '近幾年流行編曲，比 2012 更晚。' },
+        { title: '〈夏日海風記憶〉', artist: '蘇晴', year: 2012, hint: '2010 年代初抒情作品，介於 2001 與 2019 之間。' }
+      ];
+
+      const baseTimeline = [1992, 2001, 2019];
+      let currentTesterSong = SAMPLE_SONGS[0];
+      let showTesterYear = false;
+
+      function isSlotValid(year, slotIndex, timeline) {
+        // slotIndex 從 0 到 timeline.length（代表插入於第 slotIndex 張牌之前）
+        const leftYear = slotIndex > 0 ? timeline[slotIndex - 1] : -Infinity;
+        const rightYear = slotIndex < timeline.length ? timeline[slotIndex] : Infinity;
+        return year >= leftYear && year <= rightYear;
+      }
+
+      function renderTester() {
+        const titleEl = document.getElementById('testerSongTitle');
+        const hintEl = document.getElementById('testerSongHint');
+        const yearBadge = document.getElementById('testerYearBadge');
+        const slotsContainer = document.getElementById('testerSlotsContainer');
+
+        if (!titleEl || !slotsContainer) return;
+
+        titleEl.textContent = currentTesterSong.title + ' — ' + currentTesterSong.artist;
+        hintEl.textContent = '線索：' + currentTesterSong.hint;
+        yearBadge.textContent = showTesterYear ? ('年份：' + currentTesterSong.year) : '年份：？';
+
+        // 建立 [插槽0] [牌0] [插槽1] [牌1] ... [插槽N]
+        let html = '';
+        for (let i = 0; i <= baseTimeline.length; i++) {
+          const posLabel =
+            i === 0 ? '最左端（更舊）' :
+            i === baseTimeline.length ? '最右端（更新）' :
+            baseTimeline[i - 1] + ' 與 ' + baseTimeline[i] + ' 之間';
+
+          html +=
+            '<button type="button" data-slot="' + i + '" class="tester-slot-btn px-3 py-2.5 rounded-xl border-2 border-dashed border-indigo-300 bg-indigo-50/50 hover:bg-indigo-100 hover:border-indigo-500 text-xs font-extrabold text-indigo-800 transition shrink-0">' +
+            '＋ ' + posLabel +
+            '</button>';
+
+          if (i < baseTimeline.length) {
+            html +=
+              '<div class="px-3.5 py-2.5 rounded-xl bg-slate-900 text-white font-black text-sm shadow-xs shrink-0">' +
+              baseTimeline[i] +
+              '</div>';
+          }
+        }
+        slotsContainer.innerHTML = html;
+
+        slotsContainer.querySelectorAll('.tester-slot-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const slotIdx = Number(btn.getAttribute('data-slot'));
+            const valid = isSlotValid(currentTesterSong.year, slotIdx, baseTimeline);
+            const resultBox = document.getElementById('testerResultBox');
+            if (!resultBox) return;
+
+            resultBox.classList.remove('hidden');
+            if (valid) {
+              resultBox.className = 'rounded-2xl p-4 border text-sm leading-relaxed bg-emerald-50 border-emerald-200 text-emerald-950';
+              resultBox.innerHTML =
+                '<strong>✅ 擺放合法！</strong>《' + currentTesterSong.title + '》（<strong>' + currentTesterSong.year + '</strong> 年）放在此位置符合由舊到新的時間線規則（若遇到相同年份，放左側或右側皆算正確）。';
+            } else {
+              resultBox.className = 'rounded-2xl p-4 border text-sm leading-relaxed bg-rose-50 border-rose-200 text-rose-950';
+              resultBox.innerHTML =
+                '<strong>❌ 擺放不合法！</strong>《' + currentTesterSong.title + '》實際發行年份為 <strong>' + currentTesterSong.year + '</strong> 年，不符合此處的前後年代順序。在實戰中此牌無法保留，且對手可趁機喊「HITSTER」攔截！';
+            }
+          });
+        });
+      }
+
+      const newSongBtn = document.getElementById('testerNewSongBtn');
+      const peekBtn = document.getElementById('testerPeekBtn');
+      if (newSongBtn) {
+        newSongBtn.addEventListener('click', function () {
+          const candidates = SAMPLE_SONGS.filter(function (s) { return s !== currentTesterSong; });
+          currentTesterSong = candidates[Math.floor(Math.random() * candidates.length)];
+          showTesterYear = false;
+          const resBox = document.getElementById('testerResultBox');
+          if (resBox) resBox.classList.add('hidden');
+          renderTester();
+        });
+      }
+      if (peekBtn) {
+        peekBtn.addEventListener('click', function () {
+          showTesterYear = !showTesterYear;
+          renderTester();
+        });
+      }
+
+      // 初始化渲染
+      renderSimulator();
+      renderTester();
+    })();
+  </script>
+</body>
+</html>
