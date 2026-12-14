@@ -120,10 +120,10 @@
                 <!-- Global Search & Controls -->
                 <div class="flex flex-wrap items-center gap-2">
                     <div class="relative flex-1 sm:w-72">
-                        <input id="globalSearchInput" type="text" placeholder="全局即時搜尋規則或物件 (如: 黑暗契約、湧現、阿撒托斯)..."
+                        <input id="globalSearchInput" type="text" placeholder="全局即時搜尋規則或物件（例如：黑暗契約、湧現、阿撒托斯）..."
                             class="w-full bg-abyss-900 border border-eldritch-gold/30 rounded-xl pl-9 pr-8 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-eldritch-gold focus:ring-1 focus:ring-eldritch-gold">
                         <svg class="w-4 h-4 text-eldritch-gold/70 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-                        <button id="clearSearchBtn" onclick="clearGlobalSearch()" class="hidden absolute right-2.5 top-2 text-slate-400 hover:text-white text-sm">✕</button>
+                        <button id="clearSearchBtn" onclick="clearGlobalSearch()" title="清除搜尋" class="hidden absolute right-2.5 top-2 text-slate-400 hover:text-white text-sm">✕</button>
                     </div>
                     <button onclick="toggleAllAccordions(true)" class="px-3 py-2 rounded-xl bg-abyss-800 hover:bg-abyss-700 border border-slate-700 text-xs font-medium text-slate-200 transition">全部展開</button>
                     <button onclick="toggleAllAccordions(false)" class="px-3 py-2 rounded-xl bg-abyss-800 hover:bg-abyss-700 border border-slate-700 text-xs font-medium text-slate-200 transition">全部收合</button>
@@ -133,8 +133,8 @@
 
             <!-- Section Quick Nav Pills -->
             <div class="flex items-center gap-2 overflow-x-auto pt-2.5 pb-1 text-xs no-scrollbar">
-                <a href="#sec-rules" class="px-3 py-1.5 rounded-lg bg-eldritch-emerald/15 text-eldritch-emerald border border-eldritch-emerald/30 font-semibold whitespace-nowrap hover:bg-eldritch-emerald/25">一、完整規則與流程 (Rules 01–07)</a>
-                <a href="#sec-objects" class="px-3 py-1.5 rounded-lg bg-eldritch-purple/15 text-purple-300 border border-eldritch-purple/30 font-semibold whitespace-nowrap hover:bg-eldritch-purple/25">二、全物件與元件圖鑑 (9 大類物件)</a>
+                <a href="#sec-rules" class="px-3 py-1.5 rounded-lg bg-eldritch-emerald/15 text-eldritch-emerald border border-eldritch-emerald/30 font-semibold whitespace-nowrap hover:bg-eldritch-emerald/25">一、完整規則與流程（第 01–07 條規則）</a>
+                <a href="#sec-objects" class="px-3 py-1.5 rounded-lg bg-eldritch-purple/15 text-purple-300 border border-eldritch-purple/30 font-semibold whitespace-nowrap hover:bg-eldritch-purple/25">二、全物件與元件圖鑑（9 大類物件）</a>
                 <a href="#sec-tools" class="px-3 py-1.5 rounded-lg bg-eldritch-gold/15 text-eldritch-goldLight border border-eldritch-gold/30 font-semibold whitespace-nowrap hover:bg-eldritch-gold/25">三、互動跑團輔助工具箱</a>
                 <span id="searchMatchCounter" class="ml-auto text-xs text-eldritch-gold hidden"></span>
             </div>
@@ -152,13 +152,13 @@
                         <span>◈</span> 第一部分：完整規則
                     </div>
                     <ul class="space-y-1 text-xs text-slate-300">
-                        <li><a href="#rule-01" class="block px-2.5 py-1.5 rounded-lg hover:bg-abyss-800 hover:text-eldritch-goldLight transition">Rule 01: 遊戲設置 (11 步驟)</a></li>
-                        <li><a href="#rule-02" class="block px-2.5 py-1.5 rounded-lg hover:bg-abyss-800 hover:text-eldritch-goldLight transition">Rule 02: 回合三階段結構</a></li>
-                        <li><a href="#rule-03" class="block px-2.5 py-1.5 rounded-lg hover:bg-abyss-800 hover:text-eldritch-goldLight transition">Rule 03: 技能檢定與骰池公式</a></li>
-                        <li><a href="#rule-04" class="block px-2.5 py-1.5 rounded-lg hover:bg-abyss-800 hover:text-eldritch-goldLight transition">Rule 04: 怪物戰鬥兩階段</a></li>
-                        <li><a href="#rule-05" class="block px-2.5 py-1.5 rounded-lg hover:bg-abyss-800 hover:text-eldritch-goldLight transition">Rule 05: 法術與狀態雙面翻轉</a></li>
-                        <li><a href="#rule-06" class="block px-2.5 py-1.5 rounded-lg hover:bg-abyss-800 hover:text-eldritch-goldLight transition">Rule 06: 調查員擊敗與吞噬</a></li>
-                        <li><a href="#rule-07" class="block px-2.5 py-1.5 rounded-lg hover:bg-abyss-800 hover:text-eldritch-goldLight transition">Rule 07: 謎團、古神甦醒與終戰</a></li>
+                        <li><a href="#rule-01" class="block px-2.5 py-1.5 rounded-lg hover:bg-abyss-800 hover:text-eldritch-goldLight transition">第 01 條：遊戲設置（11 步驟）</a></li>
+                        <li><a href="#rule-02" class="block px-2.5 py-1.5 rounded-lg hover:bg-abyss-800 hover:text-eldritch-goldLight transition">第 02 條：回合三階段結構</a></li>
+                        <li><a href="#rule-03" class="block px-2.5 py-1.5 rounded-lg hover:bg-abyss-800 hover:text-eldritch-goldLight transition">第 03 條：技能檢定與骰池公式</a></li>
+                        <li><a href="#rule-04" class="block px-2.5 py-1.5 rounded-lg hover:bg-abyss-800 hover:text-eldritch-goldLight transition">第 04 條：怪物戰鬥兩階段</a></li>
+                        <li><a href="#rule-05" class="block px-2.5 py-1.5 rounded-lg hover:bg-abyss-800 hover:text-eldritch-goldLight transition">第 05 條：法術與狀態雙面翻轉</a></li>
+                        <li><a href="#rule-06" class="block px-2.5 py-1.5 rounded-lg hover:bg-abyss-800 hover:text-eldritch-goldLight transition">第 06 條：調查員擊敗與吞噬</a></li>
+                        <li><a href="#rule-07" class="block px-2.5 py-1.5 rounded-lg hover:bg-abyss-800 hover:text-eldritch-goldLight transition">第 07 條：謎團、古神甦醒與終戰</a></li>
                     </ul>
                 </div>
                 <div class="border-t border-slate-800 pt-3">
@@ -197,7 +197,7 @@
             <section id="sec-rules" class="space-y-5">
                 <div class="flex items-center justify-between border-b border-eldritch-emerald/30 pb-3">
                     <div>
-                        <span class="text-xs font-bold tracking-widest uppercase text-eldritch-emerald">PART I • COMPLETE RULES & GAME FLOWS</span>
+                        <span class="text-xs font-bold tracking-widest uppercase text-eldritch-emerald">第一部分 • 完整規則與遊戲流程</span>
                         <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white mt-0.5">第一部分：完整遊戲規則與核心流程</h2>
                     </div>
                 </div>
@@ -206,8 +206,561 @@
                 <article id="rule-01" class="searchable-block glass-card rounded-2xl overflow-hidden">
                     <button onclick="toggleAccordion(this)" class="w-full px-6 py-4 flex items-center justify-between text-left bg-abyss-900/60 hover:bg-abyss-800/60 transition">
                         <div class="flex items-center gap-3">
-                            <span class="px-2.5 py-1 rounded-lg bg-eldritch-emerald/20 text-eldritch-emerald font-serif font-bold text-xs border border-eldritch-emerald/40">RULE 01</span>
-                            <h3 class="text-lg font-bold text-eldritch-goldLight">遊戲設置全流程（Game Setup — 11 步驟完整清單）</h3>
+                            <span class="px-2.5 py-1 rounded-lg bg-eldritch-emerald/20 text-eldritch-emerald font-serif font-bold text-xs border border-eldritch-emerald/40">第 01 條</span>
+                            <h3 class="text-lg font-bold text-eldritch-goldLight">遊戲設置全流程（11 步驟完整清單）</h3>
+                        </div>
+                        <span class="acc-icon text-eldritch-gold text-sm">▼</span>
+                    </button>
+                    <div class="accordion-body p-6 space-y-5 text-sm text-slate-300 leading-relaxed">
+                        <ol class="space-y-3 list-decimal list-inside marker:text-eldritch-gold marker:font-bold">
+                            <li><strong class="text-white">擺放主遊戲圖板與認識地點分類：</strong>將世界地圖置於中央。圖板地點分為三種地形：<span class="text-amber-300 font-semibold">城市（方框標示，可購買資產與準備票券）</span>、<span class="text-emerald-400 font-semibold">荒野（綠框標示）</span>、<span class="text-sky-400 font-semibold">海洋（藍框標示）</span>。具名主要地點包含：<strong class="text-white">阿卡姆、倫敦、羅馬、伊斯坦堡、上海、東京、悉尼、舊金山、布宜諾斯艾利斯</strong>，以及南極、亞馬遜、通古斯、喜馬拉雅、金字塔、心臟地帶等探險與荒野區域。</li>
+                            <li><strong class="text-white">選擇古神：</strong>共同決定或隨機抽取 1 位古神，正面朝上置於圖板旁。將<strong class="text-eldritch-crimson">毀滅標記</strong>放在毀滅軌對應其右上角起始數值（如阿撒托斯 15、克蘇魯 12）。</li>
+                            <li><strong class="text-white">建立古神專屬牌庫：</strong>取出該古神的<strong class="text-purple-300">謎團牌庫</strong>與<strong class="text-purple-300">研究牌庫</strong>各自洗勻；若古神具備專屬遭遇牌庫（如「特殊遭遇」），亦一併洗勻置旁。</li>
+                            <li><strong class="text-white">挑選調查員與決定首席調查員：</strong>每位玩家選 1 名調查員，領取角色卡與立牌。推舉 1 位玩家獲得<strong class="text-eldritch-gold">首席調查員標記</strong>。</li>
+                            <li><strong class="text-white">領取起始數值與起始物品：</strong>依據調查員卡正面領取對應上限的<strong class="text-red-400">生命指示物</strong>與<strong class="text-blue-400">理智指示物</strong>；依據卡背「起始物品」從資產/法術牌庫找出指定卡牌、線索或票券，並將立牌置於卡背指定的<strong class="text-eldritch-emerald">起始地點</strong>。</li>
+                            <li><strong class="text-white">洗勻一般遭遇與異界牌庫：</strong>將美洲（橙）、歐洲（紫）、亞太（綠）、綜合（灰）及異界（藍渦）牌庫分別洗勻。</li>
+                            <li><strong class="text-white">設置探險牌庫：</strong>洗勻探險牌庫並面朝下放置，檢視牌庫頂牌背面所示的地點名稱，將<strong class="text-amber-400">探險指示物</strong>放置於圖板對應地點。</li>
+                            <li><strong class="text-white">構築神話牌庫（嚴格三階段堆疊）：</strong>神話牌背分<span class="text-emerald-400">綠（事件/增益）</span>、<span class="text-amber-300">黃（危機/持續）</span>、<span class="text-sky-400">藍（謠言）</span>三色。依古神卡右下角的階段表，盲抽對應張數組成第一階段、第二階段、第三階段三疊並各自洗勻，再將 <strong class="text-white">第一階段放最上、第二階段居中、第三階段放最底</strong>（嚴禁三疊混洗！牌庫耗盡無法抽牌時調查員立即落敗）。</li>
+                            <li><strong class="text-white">建立儲備區與特殊牌堆：</strong>洗勻資產牌庫，翻開 <strong class="text-eldritch-gold">4 張</strong>正面朝上放入儲備區。將神器牌庫洗勻；<strong class="text-eldritch-crimson">注意：狀態卡與法術卡不可洗牌</strong>，需依卡名分類或保持牌背朝上分類擺放，方便按名稱檢索領取且絕不偷看背面。</li>
+                            <li><strong class="text-white">建立怪物杯：</strong>將所有普通怪物指示物放入不透明容器搖勻；<strong class="text-purple-300">史詩怪物（紅背大標記）單獨置於一旁，絕不放入怪物杯</strong>。線索指示物面朝下洗勻成線索池。</li>
+                            <li><strong class="text-white">設置預兆軌、起始傳送門與首張謎團：</strong>將預兆標記放於頂端「綠色彗星」。依下方「1–8 人參考表」開啟起始傳送門（每門伴隨從怪物杯抽 1 隻怪物）並放置起始線索。最後翻開第 1 張謎團卡執行「登場」效果，開始第一回合。</li>
+                        </ol>
+
+                        <!-- 1-8 Player Reference Table -->
+                        <div class="pt-2">
+                            <h4 class="font-bold text-eldritch-gold mb-2 text-xs uppercase tracking-wider">調查員人數參考表（1 至 8 人完整配置）</h4>
+                            <div class="overflow-x-auto rounded-xl border border-slate-800">
+                                <table class="w-full text-xs text-center">
+                                    <thead class="bg-abyss-950 text-eldritch-goldLight border-b border-slate-800">
+                                        <tr>
+                                            <th class="py-2.5 px-3">調查員人數</th>
+                                            <th class="py-2.5 px-3">開啟傳送門</th>
+                                            <th class="py-2.5 px-3">生成線索</th>
+                                            <th class="py-2.5 px-3">怪物湧現</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-800/80 bg-abyss-900/50">
+                                        <tr><td class="py-2 font-bold text-white">1 – 2 人</td><td>1 道傳送門</td><td>1 個線索</td><td>每個同預兆門湧出 1 隻怪物</td></tr>
+                                        <tr><td class="py-2 font-bold text-white">3 – 4 人</td><td>1 道傳送門</td><td>2 個線索</td><td>每個同預兆門湧出 2 隻怪物</td></tr>
+                                        <tr><td class="py-2 font-bold text-white">5 – 6 人</td><td>2 道傳送門</td><td>2 個線索</td><td>每個同預兆門湧出 2 隻怪物</td></tr>
+                                        <tr><td class="py-2 font-bold text-white">7 – 8 人</td><td>2 道傳送門</td><td>3 個線索</td><td>每個同預兆門湧出 3 隻怪物</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- RULE 02: ROUND STRUCTURE (3 PHASES) -->
+                <article id="rule-02" class="searchable-block glass-card rounded-2xl overflow-hidden">
+                    <button onclick="toggleAccordion(this)" class="w-full px-6 py-4 flex items-center justify-between text-left bg-abyss-900/60 hover:bg-abyss-800/60 transition">
+                        <div class="flex items-center gap-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-eldritch-emerald/20 text-eldritch-emerald font-serif font-bold text-xs border border-eldritch-emerald/40">第 02 條</span>
+                            <h3 class="text-lg font-bold text-eldritch-goldLight">回合三階段完整規則</h3>
+                        </div>
+                        <span class="acc-icon text-eldritch-gold text-sm">▼</span>
+                    </button>
+                    <div class="accordion-body p-6 space-y-6 text-sm text-slate-300 leading-relaxed">
+                        
+                        <!-- Phase I: Action Phase -->
+                        <div class="p-4 rounded-xl bg-abyss-950/70 border border-sky-500/30 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h4 class="font-bold text-sky-400 text-base">階段一：行動階段</h4>
+                                <span class="text-xs px-2.5 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30">每名調查員最多 2 次行動 • 同回合不可重複相同名稱行動</span>
+                            </div>
+                            <p>從首席調查員開始順時針進行，輪到一位調查員時必須完成其所有行動後才換下一位。除非卡牌特別允許，否則<strong class="text-white">同一回合內不可重複執行相同名稱的行動</strong>：</p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                                <div class="p-3 rounded-lg bg-abyss-900 border border-slate-800">
+                                    <strong class="text-white block mb-1">1. 旅行</strong>
+                                    沿相連路徑移動 1 格；完成此移動後，可立刻花費任意數量的<strong class="text-amber-300">車票（僅限鐵路線）</strong>或<strong class="text-sky-300">船票（僅限航線）</strong>額外移動（每回合最多花費 2 張票券，未標記路線無須票券；經過有怪物地點不會被阻擋）。
+                                </div>
+                                <div class="p-3 rounded-lg bg-abyss-900 border border-slate-800">
+                                    <strong class="text-white block mb-1">2. 休息</strong>
+                                    若所在地點<strong class="text-eldritch-crimson">沒有任何怪物</strong>，恢復 1 點生命與 1 點理智（不可超過各自上限）。
+                                </div>
+                                <div class="p-3 rounded-lg bg-abyss-900 border border-slate-800">
+                                    <strong class="text-white block mb-1">3. 交易</strong>
+                                    與<strong class="text-white">同一地點</strong>的另一位調查員自由交換任意數量的資產、神器、線索、車票與船票（<strong class="text-eldritch-crimson">狀態卡與法術卡不可交易</strong>）。
+                                </div>
+                                <div class="p-3 rounded-lg bg-abyss-900 border border-slate-800">
+                                    <strong class="text-white block mb-1">4. 準備旅行</strong>
+                                    若位於<strong class="text-amber-300">城市地點</strong>，可根據該城市相連的路徑類型，獲得 1 張車票（需該城市有鐵路線相連）或 1 張船票（需有航線相連）。票券持有上限為 <strong class="text-white">2 張</strong>（超出需棄掉）。
+                                </div>
+                                <div class="p-3 rounded-lg bg-abyss-900 border border-slate-800">
+                                    <strong class="text-white block mb-1">5. 獲取資產</strong>
+                                    若位於城市且<strong class="text-eldritch-crimson">無怪物</strong>，進行一次「影響力（★）」檢定，獲得總價值 ≤ 成功數的儲備區資產卡；檢定後可選擇棄掉儲備區最多 1 張卡（負債或拘留狀態可能限制此行動），隨後將儲備區補滿至 4 張。
+                                </div>
+                                <div class="p-3 rounded-lg bg-abyss-900 border border-slate-800">
+                                    <strong class="text-white block mb-1">6. 組件行動與 7. 專注</strong>
+                                    <strong>組件行動：</strong>觸發調查員卡、資產、神器、法術、狀態或地點上的「行動：」效果（不同卡牌的行動視為不同行動，同回合可分別使用，單張卡限用 1 次）。<br>
+                                    <strong>專注：</strong>獲得 1 個專注指示物（上限 2 個），可於檢定時花費重擲 1 顆骰子。
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Phase II: Encounter Phase -->
+                        <div class="p-4 rounded-xl bg-abyss-950/70 border border-eldritch-emerald/30 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h4 class="font-bold text-eldritch-emerald text-base">階段二：遭遇階段</h4>
+                                <span class="text-xs px-2.5 py-0.5 rounded bg-eldritch-emerald/15 text-eldritch-emerald border border-eldritch-emerald/30">每名調查員僅能進行 1 次遭遇</span>
+                            </div>
+                            <ul class="space-y-2 text-xs">
+                                <li class="p-2.5 rounded-lg bg-red-950/30 border border-red-500/30">
+                                    <strong class="text-red-400">強制優先規則（有怪物時）：</strong>若調查員所在地點有 1 個或多個怪物，則<strong class="text-white">必須</strong>依序與該地點的「所有」怪物進行<strong class="text-white">戰鬥遭遇</strong>（可自選順序）。即使擊敗所有怪物，同回合<strong class="text-red-300">不可再進行其他遭遇</strong>（除非卡牌特別允許，或怪物具「伏擊」關鍵字）。
+                                </li>
+                                <li class="p-2.5 rounded-lg bg-abyss-900 border border-slate-800">
+                                    <strong class="text-eldritch-emerald">無怪物時的遭遇選擇（任選其一）：</strong>
+                                    <div class="mt-1 space-y-1 pl-3 border-l-2 border-eldritch-emerald/40">
+                                        <div><strong>1. 地點遭遇：</strong>抽取所在大洲牌庫（美洲、歐洲、亞太）或綜合牌庫，結算與所在地點名稱或地形相符的段落。</div>
+                                        <div><strong>2. 指示物遭遇：</strong><br>
+                                        • <em>線索遭遇（研究）：</em>抽古神研究牌庫，依地點類型（城市、荒野、海洋）結算，成功通常獲得該線索。<br>
+                                        • <em>傳送門遭遇（異界）：</em>抽異界牌庫結算兩階段檢定，成功通常可關閉該傳送門。<br>
+                                        • <em>探險遭遇：</em>位於探險指示物地點時，抽探險牌庫頂牌結算（無論成敗，結算後指示物移至新牌庫頂牌所示地點）。<br>
+                                        • <em>謠言或謎團專屬遭遇：</em>依卡牌指示抽取特定牌庫或結算地點謠言指示物。</div>
+                                        <div><strong>3. 被擊敗調查員地點遭遇：</strong>若地點有「被擊敗調查員指示物」，可進行遭遇取回其遺留資產、神器與線索。</div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Phase III: Mythos Phase -->
+                        <div class="p-4 rounded-xl bg-abyss-950/70 border border-eldritch-crimson/30 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h4 class="font-bold text-eldritch-crimson text-base">階段三：神話階段</h4>
+                                <span class="text-xs px-2.5 py-0.5 rounded bg-eldritch-crimson/15 text-red-300 border border-eldritch-crimson/30">嚴格由左至右、由上至下結算 7 大步驟</span>
+                            </div>
+                            <p>首席調查員從神話牌庫頂抽取 1 張牌。每張神話牌頂部都有數個圖示，必須<strong class="text-white">嚴格按照從左到右的順序</strong>逐一執行，全部結算完畢後才執行牌面文字效果：</p>
+                            <ol class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs list-decimal list-inside marker:text-eldritch-crimson marker:font-bold">
+                                <li class="p-2.5 rounded-lg bg-abyss-900 border border-slate-800"><strong class="text-white">推進預兆：</strong>順時針移 1 格（綠→藍→紅→藍），計算場上同色傳送門數量，將毀滅標記朝「0」推進相同格數。</li>
+                                <li class="p-2.5 rounded-lg bg-abyss-900 border border-slate-800"><strong class="text-white">結算清算效果（⚡）：</strong>固定順序：<strong>① 怪物</strong>（首席決定順序）→ <strong>② 古神圖板、謎團或謠言</strong> → <strong>③ 調查員</strong>（首席起順時針結算狀態、法術、資產、角色卡）。</li>
+                                <li class="p-2.5 rounded-lg bg-abyss-900 border border-slate-800"><strong class="text-white">開啟傳送門：</strong>依人數表抽傳送門放於對應地點，同時各抽 1 隻怪物置於該處（若無對應傳送門可抽，改為推進 1 點毀滅）。</li>
+                                <li class="p-2.5 rounded-lg bg-abyss-900 border border-slate-800"><strong class="text-white">怪物湧現：</strong>每個「與當前預兆同色」的傳送門各抽 1 隻怪物（若場上無任何同色傳送門，改為開啟 1 道新傳送門）。</li>
+                                <li class="p-2.5 rounded-lg bg-abyss-900 border border-slate-800"><strong class="text-white">生成線索：</strong>依人數表抽線索指示物，面朝下置於背面所示地點。</li>
+                                <li class="p-2.5 rounded-lg bg-abyss-900 border border-slate-800"><strong class="text-white">放置謠言指示物：</strong>若為謠言神話卡，依指示放置奧術指示物或謠言指示物。</li>
+                                <li class="p-2.5 rounded-lg bg-abyss-900 border border-slate-800 md:col-span-2"><strong class="text-white">結算事件效果與交接：</strong>閱讀並執行牌面下半部文字（立即事件或持續效果）。最後首席調查員可將「首席調查員標記」交給任意一位調查員（可留給自己）。</li>
+                            </ol>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- RULE 03 to 07 Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                    <!-- RULE 03 -->
+                    <article id="rule-03" class="searchable-block glass-card rounded-2xl overflow-hidden">
+                        <button onclick="toggleAccordion(this)" class="w-full px-5 py-4 flex items-center justify-between text-left bg-abyss-900/60 hover:bg-abyss-800/60 transition">
+                            <div class="flex items-center gap-2.5">
+                                <span class="px-2 py-0.5 rounded bg-eldritch-gold/20 text-eldritch-gold font-serif font-bold text-xs">第 03 條</span>
+                                <h3 class="text-base font-bold text-eldritch-goldLight">技能檢定、骰池與重擲規則</h3>
+                            </div>
+                            <span class="acc-icon text-eldritch-gold text-xs">▼</span>
+                        </button>
+                        <div class="accordion-body p-5 space-y-3 text-xs text-slate-300 leading-relaxed">
+                            <p><strong class="text-white">五大核心屬性：</strong>學識（📖）、影響力（★）、觀察力（👁️）、力量（💪）、意志（🧠）。</p>
+                            <div class="p-3 rounded-xl bg-abyss-950 border border-eldritch-gold/30 font-mono text-eldritch-goldLight">
+                                骰池數 = 基礎屬性 + 改良指示物（最高 +2） + 單一最高卡牌加值 ± 檢定修正（保底至少 1 顆骰）
+                            </div>
+                            <ul class="space-y-1.5 list-disc list-inside">
+                                <li><strong class="text-eldritch-crimson">同類加值絕不疊加：</strong>擁有多把武器或法術提供「+X 屬性」時，只能取<strong>最高一項</strong>；但「擲額外骰子」與「改良指示物」可疊加。</li>
+                                <li><strong class="text-white">成功門檻：</strong>一般狀態 <code>5, 6</code> 成功；<span class="text-eldritch-emerald font-bold">祝福</span> <code>4, 5, 6</code> 成功；<span class="text-eldritch-crimson font-bold">詛咒</span> 僅 <code>6</code> 成功。</li>
+                                <li><strong class="text-white">重擲規則：</strong>花費 1 個線索或 1 個專注可重擲 1 顆骰子；每顆骰子可被不同來源重擲，但同一張卡「每檢定限一次」的效果不可對同一顆骰重複發動。</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <!-- RULE 04 -->
+                    <article id="rule-04" class="searchable-block glass-card rounded-2xl overflow-hidden">
+                        <button onclick="toggleAccordion(this)" class="w-full px-5 py-4 flex items-center justify-between text-left bg-abyss-900/60 hover:bg-abyss-800/60 transition">
+                            <div class="flex items-center gap-2.5">
+                                <span class="px-2 py-0.5 rounded bg-eldritch-crimson/20 text-eldritch-crimson font-serif font-bold text-xs">第 04 條</span>
+                                <h3 class="text-base font-bold text-eldritch-goldLight">戰鬥遭遇完整流程（2 步驟）</h3>
+                            </div>
+                            <span class="acc-icon text-eldritch-gold text-xs">▼</span>
+                        </button>
+                        <div class="accordion-body p-5 space-y-3 text-xs text-slate-300 leading-relaxed">
+                            <div class="p-3 rounded-xl bg-abyss-950 border border-purple-500/30">
+                                <strong class="text-purple-300 block mb-1">步驟一：意志檢定 — 恐懼檢定</strong>
+                                對照怪物卡左下角「恐怖值」進行意志檢定（含修正）。若 <code>成功數 &lt; 恐怖值</code>，失去等同差額的<strong>理智</strong>；若恐怖值為「—」則跳過。
+                            </div>
+                            <div class="p-3 rounded-xl bg-abyss-950 border border-red-500/30">
+                                <strong class="text-red-400 block mb-1">步驟二：力量檢定 — 物理搏鬥</strong>
+                                對照怪物卡右下角「傷害值」進行力量檢定（含修正）：<br>
+                                • <strong>受傷結算：</strong>若 <code>成功數 &lt; 傷害值</code>，失去差額的<strong>生命</strong>。<br>
+                                • <strong>造成傷害：</strong>每擲出 1 個成功即對怪物造成 1 點傷害；若累積傷害 ≥ 怪物韌性，怪物立即被擊敗並放回怪物杯（史詩怪物則移除出遊戲）。
+                            </div>
+                            <p class="text-slate-400">※ 若地點有多隻怪物，玩家自選戰鬥順序逐一結算（即使第一隻戰鬥時理智歸零，仍須完成該場戰鬥的力量檢定才算被擊敗）。</p>
+                        </div>
+                    </article>
+
+                    <!-- RULE 05 -->
+                    <article id="rule-05" class="searchable-block glass-card rounded-2xl overflow-hidden">
+                        <button onclick="toggleAccordion(this)" class="w-full px-5 py-4 flex items-center justify-between text-left bg-abyss-900/60 hover:bg-abyss-800/60 transition">
+                            <div class="flex items-center gap-2.5">
+                                <span class="px-2 py-0.5 rounded bg-eldritch-purple/20 text-purple-300 font-serif font-bold text-xs">第 05 條</span>
+                                <h3 class="text-base font-bold text-eldritch-goldLight">法術與狀態卡雙面翻轉鐵律</h3>
+                            </div>
+                            <span class="acc-icon text-eldritch-gold text-xs">▼</span>
+                        </button>
+                        <div class="accordion-body p-5 space-y-2.5 text-xs text-slate-300 leading-relaxed">
+                            <div class="p-3 rounded-xl bg-red-950/30 border border-red-500/40 text-red-200 font-medium">
+                                ⚠️ 絕對禁令：在任何情況下，玩家都不得偷看自己或他人手牌中「法術卡」與「狀態卡」的背面！
+                            </div>
+                            <p>只有當卡牌效果明確指示「結算此卡背面」時，才可將該卡翻面並立刻執行背面文字（通常為施法反噬、理智喪失、狀態惡化或契約代價）。結算完畢後，依照背面最下方的指示將卡牌棄掉或保留於場上。</p>
+                        </div>
+                    </article>
+
+                    <!-- RULE 06 & 07 -->
+                    <article id="rule-06" class="searchable-block glass-card rounded-2xl overflow-hidden">
+                        <button onclick="toggleAccordion(this)" class="w-full px-5 py-4 flex items-center justify-between text-left bg-abyss-900/60 hover:bg-abyss-800/60 transition">
+                            <div class="flex items-center gap-2.5">
+                                <span class="px-2 py-0.5 rounded bg-eldritch-emerald/20 text-eldritch-emerald font-serif font-bold text-xs">第 06–07 條</span>
+                                <h3 class="text-base font-bold text-eldritch-goldLight">調查員陣亡/吞噬、古神甦醒與終戰</h3>
+                            </div>
+                            <span class="acc-icon text-eldritch-gold text-xs">▼</span>
+                        </button>
+                        <div id="rule-07" class="accordion-body p-5 space-y-2.5 text-xs text-slate-300 leading-relaxed">
+                            <p><strong class="text-white">• 生命或理智歸 0（被擊敗）：</strong>將調查員指示物放倒在原地（成為可遭遇物件），棄掉所有線索、票券與部分狀態，並推進 1 點毀滅（依古神規則）。下一回合行動階段前，該玩家選擇一位新調查員於其起始地點登場；其他調查員可前往陣亡地點遭遇並取回遺留的資產、神器與線索。</p>
+                            <p><strong class="text-eldritch-crimson">• 被吞噬：</strong>調查員與其持有的所有資產、神器、線索、法術、狀態<strong>永久移除出遊戲</strong>，不留下任何指示物。</p>
+                            <p><strong class="text-eldritch-gold">• 古神甦醒與勝負：</strong>解開古神卡要求的謎團數量（通常為 3 個）立即獲勝。若毀滅軌降至 0，古神卡翻至背面並結算甦醒效果：若古神無最終謎團（如阿撒托斯）人類直接滅亡；多數古神會翻出「最終謎團」，調查員必須在全員陣亡或觸發古神專屬敗北條件前解開最終謎團才能逆轉獲勝。</p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- ==================== PART 2: ALL OBJECTS & COMPONENTS ==================== -->
+            <section id="sec-objects" class="space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-eldritch-purple/30 pb-3">
+                    <div>
+                        <span class="text-xs font-bold tracking-widest uppercase text-purple-400">第二部分 • 全物件與元件完整圖鑑</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white mt-0.5">第二部分：全物件與元件完整圖鑑</h2>
+                    </div>
+                    <!-- Category Filter Pills -->
+                    <div class="flex flex-wrap gap-1.5 no-print" id="objectFilterBar">
+                        <button onclick="filterObjectCategory('all', this)" class="obj-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-eldritch-gold text-abyss-950">全部（9 大類）</button>
+                        <button onclick="filterObjectCategory('core', this)" class="obj-filter-btn px-3 py-1 rounded-lg text-xs bg-abyss-800 text-slate-300 border border-slate-700 hover:border-eldritch-gold">古神與調查員</button>
+                        <button onclick="filterObjectCategory('cards', this)" class="obj-filter-btn px-3 py-1 rounded-lg text-xs bg-abyss-800 text-slate-300 border border-slate-700 hover:border-eldritch-gold">卡牌系統</button>
+                        <button onclick="filterObjectCategory('tokens', this)" class="obj-filter-btn px-3 py-1 rounded-lg text-xs bg-abyss-800 text-slate-300 border border-slate-700 hover:border-eldritch-gold">怪物與指示物</button>
+                    </div>
+                </div>
+
+                <!-- 1. ANCIENT ONES -->
+                <article id="obj-ancient-ones" data-cat="core" class="obj-section searchable-block glass-card rounded-2xl p-6 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+                        <div>
+                            <span class="text-xs font-bold text-eldritch-gold">物件 01 • 雙面大型圖板卡</span>
+                            <h3 class="text-xl font-bold text-white">古神卡（基礎版四大經典古神全檔案）</h3>
+                        </div>
+                        <span class="text-xs text-slate-400">正面：設置、邪教徒屬性、謎團數 ｜ 背面：甦醒效果、最終謎團</span>
+                    </div>
+                    <p class="text-xs text-slate-300">每張古神卡定義了起始毀滅值、場上所有「邪教徒」的統一戰鬥數值、神話牌庫三階段張數配置，以及甦醒後的滅世規則：</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                        <div class="p-4 rounded-xl bg-abyss-950/80 border border-red-500/30 space-y-1.5">
+                            <div class="flex items-center justify-between">
+                                <strong class="text-base text-red-400 font-serif">阿撒托斯</strong>
+                                <span class="px-2 py-0.5 rounded bg-red-500/20 text-red-300 font-bold">起始毀滅：15</span>
+                            </div>
+                            <p class="text-slate-400">• <strong>謎團需求：</strong>3 個 ｜ <strong>邪教徒：</strong>恐怖 1 / 傷害 1 / 韌性 2</p>
+                            <p class="text-slate-300">• <strong>正面能力：</strong>盲目痴愚之神，神話牌放置奧術指示物於阿撒托斯上，每當特定效果觸發會直接推進毀滅。</p>
+                            <p class="text-red-300">• <strong>背面甦醒（無最終謎團）：</strong>「世界被吞噬！」毀滅軌降至 0 時，阿撒托斯直接摧毀地球，調查員<strong>立即落敗</strong>。</p>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-abyss-950/80 border border-emerald-500/30 space-y-1.5">
+                            <div class="flex items-center justify-between">
+                                <strong class="text-base text-eldritch-emerald font-serif">克蘇魯</strong>
+                                <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">起始毀滅：12</span>
+                            </div>
+                            <p class="text-slate-400">• <strong>謎團需求：</strong>3 個 ｜ <strong>邪教徒：</strong>恐怖 2 / 傷害 1 / 韌性 2</p>
+                            <p class="text-slate-300">• <strong>正面能力：</strong>海洋與瘋狂掌控者。所有位於「海洋」地點的調查員受到理智與休息限制，大量深潛者與星之眷族出沒。</p>
+                            <p class="text-emerald-300">• <strong>背面甦醒：</strong>拉萊耶浮出水面，放置克蘇魯史詩怪物於海洋，調查員必須解開「最終謎團」並擊敗沉睡之主。</p>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-abyss-950/80 border border-amber-500/30 space-y-1.5">
+                            <div class="flex items-center justify-between">
+                                <strong class="text-base text-amber-300 font-serif">莎布·尼古拉絲</strong>
+                                <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold">起始毀滅：13</span>
+                            </div>
+                            <p class="text-slate-400">• <strong>謎團需求：</strong>3 個 ｜ <strong>邪教徒：</strong>恐怖 0 / 傷害 2 / 韌性 2</p>
+                            <p class="text-slate-300">• <strong>正面能力：</strong>孕育千萬子嗣的森之黑山羊。場上怪物極度頻繁繁殖與移動，若場上怪物總數過多會加速推進毀滅。</p>
+                            <p class="text-amber-300">• <strong>背面甦醒：</strong>暗黑子嗣席捲大陸，玩家必須清理大量繁殖的怪物並完成最終獻祭反制謎團。</p>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-abyss-950/80 border border-purple-500/30 space-y-1.5">
+                            <div class="flex items-center justify-between">
+                                <strong class="text-base text-purple-300 font-serif">猶格·索托斯</strong>
+                                <span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-bold">起始毀滅：14</span>
+                            </div>
+                            <p class="text-slate-400">• <strong>謎團需求：</strong>3 個 ｜ <strong>邪教徒：</strong>恐怖 1 / 傷害 1 / 韌性 1（清算翻轉法術）</p>
+                            <p class="text-slate-300">• <strong>正面能力：</strong>門之鑰與時空主宰。異界傳送門難以關閉且頻繁湧出次元怪物，施放法術更容易觸發反噬。</p>
+                            <p class="text-purple-300">• <strong>背面甦醒：</strong>時空裂隙全面崩潰，每當傳送門開啟或未關閉時調查員將被吸入異界吞噬。</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 2. INVESTIGATORS (ALL 12 CORE CHARACTERS) -->
+                <article id="obj-investigators" data-cat="core" class="obj-section searchable-block glass-card rounded-2xl p-6 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+                        <div>
+                            <span class="text-xs font-bold text-eldritch-emerald">物件 02 • 12 位核心調查員</span>
+                            <h3 class="text-xl font-bold text-white">調查員卡（基礎版 12 位核心角色全解析）</h3>
+                        </div>
+                        <span class="text-xs text-slate-400">卡面欄位：起始地點、生命與理智上限、5 項技能、起始物品、行動與被動技能</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+                        <div class="p-3.5 rounded-xl bg-abyss-950/80 border border-slate-800">
+                            <div class="font-bold text-eldritch-goldLight text-sm">查理·凱恩</div>
+                            <div class="text-slate-400 mb-1">政客 ｜ 舊金山 ｜ 體 4 / 理 8</div>
+                            <p class="text-slate-300">屬性：學2 影4 觀3 力1 意3。<strong>支援與購物核心：</strong>獲取資產獲得額外成功，行動可讓全球任意調查員免費執行 1 次額外行動。</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-abyss-950/80 border border-slate-800">
+                            <div class="font-bold text-eldritch-goldLight text-sm">傑奎琳·費恩</div>
+                            <div class="text-slate-400 mb-1">通靈者 ｜ 亞馬遜區域 ｜ 體 4 / 理 8</div>
+                            <p class="text-slate-300">屬性：學4 影2 觀3 力1 意3。<strong>線索分享與預知：</strong>抽法術時可看 2 選 1；行動可遠距離與其他調查員交換或贈送線索。</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-abyss-950/80 border border-slate-800">
+                            <div class="font-bold text-eldritch-goldLight text-sm">莉莉·陳</div>
+                            <div class="text-slate-400 mb-1">武術家 ｜ 上海 ｜ 體 6 / 理 6</div>
+                            <p class="text-slate-300">屬性：學2 影2 觀2 力4 意3。<strong>平衡全能與自我強化：</strong>休息時可恢復雙倍；提升任意屬性時可額外再提升 1 點。</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-abyss-950/80 border border-slate-800">
+                            <div class="font-bold text-eldritch-goldLight text-sm">馬克·哈里根</div>
+                            <div class="text-slate-400 mb-1">士兵 ｜ 6 號海洋區域 ｜ 體 8 / 理 4</div>
+                            <p class="text-slate-300">屬性：學1 影2 觀2 力4 意4。<strong>高戰力與免疫恐怖：</strong>戰鬥首輪免疫理智損失（跳過恐懼檢定）；受傷時可獲得額外重擲。</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-abyss-950/80 border border-slate-800">
+                            <div class="font-bold text-eldritch-goldLight text-sm">諾曼·威瑟斯</div>
+                            <div class="text-slate-400 mb-1">天文學家 ｜ 阿卡姆 ｜ 體 5 / 理 7</div>
+                            <p class="text-slate-300">屬性：學4 影1 觀3 力2 意3。<strong>關閉傳送門與法術專家：</strong>可花費線索代替消耗理智施法，行動可遠程協助關閉傳送門。</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-abyss-950/80 border border-slate-800">
+                            <div class="font-bold text-eldritch-goldLight text-sm">黛安娜·史丹利</div>
+                            <div class="text-slate-400 mb-1">贖罪邪教徒 ｜ 阿卡姆 ｜ 體 7 / 理 5</div>
+                            <p class="text-slate-300">屬性：學4 影2 觀3 力3 意1。<strong>獻祭與反制怪物：</strong>同地點怪物失去特殊能力，可將邪教徒轉化為法術與線索資源。</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-abyss-950/80 border border-slate-800">
+                            <div class="font-bold text-eldritch-goldLight text-sm">崔許·史卡伯勒</div>
+                            <div class="text-slate-400 mb-1">間諜 ｜ 倫敦 ｜ 體 7 / 理 5</div>
+                            <p class="text-slate-300">屬性：學1 影3 觀4 力3 意2。<strong>線索獲取達人：</strong>觀察力高達 4，在無線索地點遭遇成功時可直接從線索池獲得線索。</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-abyss-950/80 border border-slate-800">
+                            <div class="font-bold text-eldritch-goldLight text-sm">羅拉·海耶斯</div>
+                            <div class="text-slate-400 mb-1">女演員 ｜ 東京 ｜ 體 5 / 理 7</div>
+                            <p class="text-slate-300">屬性：學2 影4 觀2 力2 意3。<strong>靈活切換屬性專精：</strong>行動可自由調整改良指示物分配，隨時應對各類檢定。</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-abyss-950/80 border border-slate-800">
+                            <div class="font-bold text-eldritch-goldLight text-sm">利奧·安德森</div>
+                            <div class="text-slate-400 mb-1">探險隊領袖 ｜ 布宜諾斯艾利斯 ｜ 體 6 / 理 6</div>
+                            <p class="text-slate-300">屬性：學2 影3 觀3 力3 意2。<strong>盟友招募與移動：</strong>可免費招募預備區盟友，與其同格的隊友移動時不耗費額外行動。</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-abyss-950/80 border border-slate-800">
+                            <div class="font-bold text-eldritch-goldLight text-sm">賽拉斯·馬許</div>
+                            <div class="text-slate-400 mb-1">水手 ｜ 悉尼 ｜ 體 8 / 理 4</div>
+                            <p class="text-slate-300">屬性：學1 影2 觀3 力4 意3。<strong>航海移動與海洋遭遇：</strong>航線移動免費額外走 1 格，海洋遭遇全屬性 +1。</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-abyss-950/80 border border-slate-800">
+                            <div class="font-bold text-eldritch-goldLight text-sm">阿卡奇·奧尼爾</div>
+                            <div class="text-slate-400 mb-1">薩滿 ｜ 15 號荒野區域 ｜ 體 5 / 理 7</div>
+                            <p class="text-slate-300">屬性：學3 影2 觀2 力2 意4。<strong>傳送門穿梭與清除：</strong>關閉傳送門後可免費傳送至其他傳送門地點並獲得線索。</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-abyss-950/80 border border-slate-800">
+                            <div class="font-bold text-eldritch-goldLight text-sm">吉姆·卡爾弗</div>
+                            <div class="text-slate-400 mb-1">音樂家 ｜ 6 號地點 ｜ 體 7 / 理 5</div>
+                            <p class="text-slate-300">屬性：學3 影3 觀2 力2 意3。<strong>死靈法術與理智恢復：</strong>行動可為同格所有調查員恢復理智，並能操縱陣亡調查員與鬼魂。</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 3, 4, 5, 6: CARDS SYSTEM GRID -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                    <!-- 3. ASSETS -->
+                    <article id="obj-assets" data-cat="cards" class="obj-section searchable-block glass-card rounded-2xl p-6 space-y-3">
+                        <div class="border-b border-slate-800 pb-2.5">
+                            <span class="text-xs font-bold text-eldritch-gold">物件 03 • 資產牌庫與儲備區</span>
+                            <h3 class="text-lg font-bold text-white">資產卡（購買價值 1–4 與五大子類）</h3>
+                        </div>
+                        <p class="text-xs text-slate-300">於城市執行「獲取資產」依影響力成功數從儲備區購買。<strong>關鍵規則：單次檢定中，多個武器或魔法提供的「+X 屬性加值」只取最高一張，不可疊加。</strong></p>
+                        <ul class="space-y-1.5 text-xs text-slate-300">
+                            <li><strong class="text-amber-300">• 武器：</strong>提供戰鬥力量加值與重擲（如：<em>散彈槍</em> +5 力量且 6 算 2 成功；<em>湯姆遜衝鋒槍</em> +4 力量；<em>雙管獵槍</em>；<em>聖水</em>一次性大幅魔法力量加成）。</li>
+                            <li><strong class="text-sky-300">• 盟友：</strong>具獨立生命或理智吸收傷害並提供被動技能（如：<em>僱傭打手</em>、<em>私人偵探</em>、<em>奧術學者</em>、<em>當地嚮導</em>）。</li>
+                            <li><strong class="text-purple-300">• 典籍：</strong>需消耗行動進行學識檢定閱讀，成功可獲得法術、線索或謎團進度。</li>
+                            <li><strong class="text-emerald-300">• 飾品：</strong>護身符、懷錶、幸運兔腳等，提供被動重擲或抗性保護。</li>
+                            <li><strong class="text-pink-300">• 服務：</strong>購買後<strong>立即結算效果並棄掉</strong>，不佔手牌（如：<em>雇傭船隻</em>、<em>包機</em>、<em>醫療救助</em>）。</li>
+                        </ul>
+                    </article>
+
+                    <!-- 4. ARTIFACTS & 5. SPELLS -->
+                    <div class="space-y-5">
+                        <article id="obj-artifacts" data-cat="cards" class="obj-section searchable-block glass-card rounded-2xl p-5 space-y-2.5">
+                            <div class="border-b border-slate-800 pb-2">
+                                <span class="text-xs font-bold text-eldritch-gold">物件 04 • 獨特聖物</span>
+                                <h3 class="text-lg font-bold text-white">神器卡（獨特強力聖物）</h3>
+                            </div>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                <strong class="text-eldritch-crimson">不可在儲備區購買</strong>，僅能透過完成探險遭遇、關閉特定傳送門、法術或謎團事件獲得。擁有遠超一般資產的強大力量：<br>
+                                • <strong>死靈之書：</strong>頂尖典籍，大幅強化學識與法術但伴隨高理智風險。<br>
+                                • <strong>銀鑰匙：</strong>穿越異界與關閉傳送門的終極工具。<br>
+                                • <strong>閃耀的偏方三八面體：</strong>召喚與摧毀怪物的禁斷聖物。<br>
+                                • <strong>黃金面具：</strong>大幅提升影響力與理智防護。
+                            </p>
+                        </article>
+
+                        <article id="obj-spells" data-cat="cards" class="obj-section searchable-block glass-card rounded-2xl p-5 space-y-2.5">
+                            <div class="border-b border-slate-800 pb-2">
+                                <span class="text-xs font-bold text-purple-400">物件 05 • 雙面法術卡</span>
+                                <h3 class="text-lg font-bold text-white">法術卡（三大類別與雙面反噬）</h3>
+                            </div>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                獲得時<strong>嚴禁偷看背面</strong>。施放通常需進行學識檢定並依指示翻轉結算背面反噬代價：<br>
+                                • <strong>儀式：</strong>消耗行動施放，用於關閉傳送門、召喚線索或傳送調查員（如 <em>驅魔儀式</em>、<em>星界旅行</em>）。<br>
+                                • <strong>咒文：</strong>於戰鬥或檢定時即時觸發，賦予力量加值或祝福（如 <em>凋零術</em>、<em>祝福術</em>）。<br>
+                                • <strong>魔法陣：</strong>持續性被動防護，操控預兆或重擲失敗骰子（如 <em>勒雷迷霧</em>）。
+                            </p>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- 6. CONDITIONS (ALL CORE CONDITIONS) -->
+                <article id="obj-conditions" data-cat="cards" class="obj-section searchable-block glass-card rounded-2xl p-6 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+                        <div>
+                            <span class="text-xs font-bold text-eldritch-crimson">物件 06 • 雙面狀態卡</span>
+                            <h3 class="text-xl font-bold text-white">狀態卡（雙面正負面狀態全圖鑑）</h3>
+                        </div>
+                        <span class="text-xs text-slate-400">上限規則：同一調查員不可持有 2 張相同卡名的狀態卡 • 嚴禁偷看背面</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+                        <div class="p-3 rounded-xl bg-emerald-950/30 border border-emerald-500/40">
+                            <strong class="text-eldritch-emerald block mb-1">✨ 祝福（正面狀態）</strong>
+                            所有檢定擲出 <code>4, 5, 6</code> 皆算成功！清算（⚡）時擲 1 顆骰子，若擲出 <code>1</code> 則翻轉並棄掉此卡。（與詛咒互斥，同時獲得時兩者皆棄掉）。
+                        </div>
+                        <div class="p-3 rounded-xl bg-red-950/30 border border-red-500/40">
+                            <strong class="text-red-400 block mb-1">💀 詛咒（負面狀態）</strong>
+                            所有檢定僅擲出 <code>6</code> 才算成功！清算（⚡）時擲 1 顆骰子，若擲出 <code>1</code> 則翻轉並解除詛咒。
+                        </div>
+                        <div class="p-3 rounded-xl bg-purple-950/30 border border-purple-500/40">
+                            <strong class="text-purple-300 block mb-1">📜 黑暗契約</strong>
+                            通常因換取強大力量或重擲而獲得。清算（⚡）時擲 1 顆骰子，若擲出 <code>1</code> 必須翻面結算背面——極高機率導致該調查員<strong>直接被吞噬</strong>！
+                        </div>
+                        <div class="p-3 rounded-xl bg-abyss-950/80 border border-slate-800">
+                            <strong class="text-amber-300 block mb-1">💰 負債</strong>
+                            進行獲取資產檢定時受到限制或懲罰；清算（⚡）時若無法通過影響力檢定償還，翻面後將失去所有資產或轉為「拘留」。
+                        </div>
+                        <div class="p-3 rounded-xl bg-abyss-950/80 border border-slate-800">
+                            <strong class="text-slate-200 block mb-1">⛓️ 拘留</strong>
+                            調查員被警方關押，無法執行移動或常規遭遇，僅能進行特定的越獄或保釋遭遇以翻面脫身。
+                        </div>
+                        <div class="p-3 rounded-xl bg-abyss-950/80 border border-slate-800">
+                            <strong class="text-red-300 block mb-1">🩹 身體創傷（腿部受傷 / 背部受傷 / 內傷）</strong>
+                            • <strong>腿部受傷：</strong>限制額外移動與票券使用。<br>
+                            • <strong>背部受傷：</strong>限制力量檢定與休息恢復量。<br>
+                            • <strong>內傷：</strong>清算時可能持續扣減生命值。
+                        </div>
+                        <div class="p-3 rounded-xl bg-abyss-950/80 border border-slate-800 sm:col-span-2 lg:col-span-3">
+                            <strong class="text-sky-300 block mb-1">🧠 精神異常狀態（偏執 / 失憶 / 幻覺 / 中毒）</strong>
+                            • <strong>偏執：</strong>無法與其他調查員進行交易或接受隊友技能協助。<br>
+                            • <strong>失憶：</strong>檢定時無法花費線索進行重擲。<br>
+                            • <strong>幻覺與中毒：</strong>在清算階段強制進行意志或力量檢定，失敗則承受額外理智或生命流失。
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 7. MONSTERS & EPIC MONSTERS -->
+                <article id="obj-monsters" data-cat="tokens" class="obj-section searchable-block glass-card rounded-2xl p-6 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+                        <div>
+                            <span class="text-xs font-bold text-eldritch-crimson">物件 07 • 怪物與史詩怪物</span>
+                            <h3 class="text-xl font-bold text-white">怪物指示物（屬性構造與特殊詞彙百科）</h3>
+                        </div>
+                        <span class="text-xs text-slate-400">正面：移動符號、生成效果 ｜ 背面：恐怖值、傷害值、韌性、清算 ⚡</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+                        <div class="p-3 rounded-xl bg-abyss-950/80 border border-slate-800">
+                            <strong class="text-red-400 block mb-1">伏擊</strong>
+                            當調查員在遭遇階段面對具此詞彙的怪物時，即使不處於常規戰鬥或由遭遇卡觸發，也<strong>必須先與其進行戰鬥</strong>。
+                        </div>
+                        <div class="p-3 rounded-xl bg-abyss-950/80 border border-slate-800">
+                            <strong class="text-amber-300 block mb-1">難以捉摸</strong>
+                            戰鬥遭遇結束後，若該怪物未被擊敗，它會<strong>立即移動至相連地點</strong>（或依指示逃脫），使調查員難以連續追擊。
+                        </div>
+                        <div class="p-3 rounded-xl bg-abyss-950/80 border border-slate-800">
+                            <strong class="text-sky-300 block mb-1">物理免疫/抗性</strong>
+                            戰鬥力量檢定中，所有非魔法武器提供的屬性加值<strong>減半或完全無效</strong>（法術與神器仍有效）。
+                        </div>
+                        <div class="p-3 rounded-xl bg-abyss-950/80 border border-slate-800">
+                            <strong class="text-purple-300 block mb-1">魔法免疫/抗性</strong>
+                            戰鬥檢定中，所有法術與魔法物品提供的加值或直接傷害效果<strong>無效</strong>，必須依靠純物理武器擊敗。
+                        </div>
+                        <div class="p-3 rounded-xl bg-abyss-950/80 border border-slate-800">
+                            <strong class="text-eldritch-gold block mb-1">史詩怪物</strong>
+                            紅色大尺寸方形標記，通常由謎團或古神甦醒召喚。<strong>永遠不放入怪物杯</strong>，免疫一般驅散、移動或棄除效果，被擊敗後直接移除出遊戲。
+                        </div>
+                        <div class="p-3 rounded-xl bg-abyss-950/80 border border-slate-800">
+                            <strong class="text-emerald-300 block mb-1">邪教徒</strong>
+                            所有名字為「邪教徒」的怪物指示物，其恐怖值、傷害值、韌性與清算效果<strong>完全依據當前古神卡上的「邪教徒數值框」定義</strong>。
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 8. TOKENS & 9. DECKS -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                    <!-- 8. BOARD TOKENS -->
+                    <article id="obj-tokens" data-cat="tokens" class="obj-section searchable-block glass-card rounded-2xl p-6 space-y-3">
+                        <div class="border-b border-slate-800 pb-2.5">
+                            <span class="text-xs font-bold text-eldritch-emerald">物件 08 • 全圖板標記與指示物</span>
+                            <h3 class="text-lg font-bold text-white">圖板標記與指示物全表（12 種標記）</h3>
+                        </div>
+                        <ul class="space-y-1.5 text-xs text-slate-300">
+                            <li><strong class="text-white">1. 線索指示物：</strong>正面標示地點、背面問號；花費 1 個可重擲 1 顆骰子，或用於解開謎團或謠言。</li>
+                            <li><strong class="text-white">2. 傳送門指示物：</strong>標示地點名稱與三種預兆色之一（綠彗星、藍星座、紅日蝕），決定毀滅推進與怪物湧現。</li>
+                            <li><strong class="text-white">3. 預兆標記：</strong>於 4 格預兆軌（1 綠、2 藍、1 紅）順時針循環推進。</li>
+                            <li><strong class="text-white">4. 毀滅標記：</strong>於 0–20 毀滅軌倒數，歸 0 觸發古神甦醒。</li>
+                            <li><strong class="text-white">5. 奧術指示物：</strong>放置於謎團卡、謠言卡、古神卡或法術卡上的通用進度或計數器。</li>
+                            <li><strong class="text-white">6. 生命與理智指示物：</strong>1 點與 3 點面額標記，記錄當前狀態。</li>
+                            <li><strong class="text-white">7. 專注指示物：</strong>每人上限 2 個，檢定時花費 1 個可重擲 1 顆骰子。</li>
+                            <li><strong class="text-white">8. 探險指示物：</strong>標示圖板上當前可進行探險遭遇的唯一地點。</li>
+                            <li><strong class="text-white">9. 謠言指示物與謎團指示物：</strong>標示特殊任務或危機所在地點。</li>
+                            <li><strong class="text-white">10. 首席調查員標記與被擊敗調查員指示物：</strong>決定回合行動順序與陣亡遺物地點。</li>
+                            <li><strong class="text-white">11. 改良指示物：</strong>永久強化 5 項基本技能（單項屬性最高 +2）。</li>
+                            <li><strong class="text-white">12. 車票與船票：</strong>合計持有上限 2 張，移動後額外沿鐵路或航線移動。</li>
+                        </ul>
+                    </article>
+
+                    <!-- 9. ENCOUNTER & MYTHOS DECKS -->
+                    <article id="obj-decks" data-cat="cards" class="obj-section searchable-block glass-card rounded-2xl p-6 space-y-3">
+                        <div class="border-b border-slate-800 pb-2.5">
+                            <span class="text-xs font-bold text-purple-400">物件 09 • 遭遇牌庫與神話牌庫結構</span>
+                            <h3 class="text-lg font-bold text-white">遭遇牌庫與神話牌庫結構（9 大牌庫）</h3>
+                        </div>
+                        <ul class="space-y-2 text-xs text-slate-300">
+                            <li><strong class="text-amber-300">• 美洲遭遇牌庫：</strong>阿卡姆、舊金山、布宜諾斯艾利斯與亞馬遜。</li>
+                            <li><strong class="text-purple-300">• 歐洲遭遇牌庫：</strong>倫敦、羅馬、伊斯坦堡與金字塔。</li>
+                            <li><strong class="text-emerald-300">• 亞太遭遇牌庫：</strong>上海、東京、悉尼與喜馬拉雅。</li>
+                            <li><strong class="text-slate-200">• 綜合遭遇牌庫：</strong>所有無名地點依地形（城市、荒野、海洋）抽取。</li>
+                            <li><strong class="text-sky-300">• 異界遭遇牌庫：</strong>進入傳送門關閉裂隙的兩階段考驗。</li>
+                            <li><strong class="text-orange-300">• 探險遭遇牌庫：</strong>探索遠古遺跡獲取神器，結算後必移動指示物。</li>
+                            <li><strong class="text-pink-300">• 古神專屬研究與特殊遭遇：</strong>獲取線索與破解古神謎團的專屬劇情牌庫。</li>
+                            <li class="p-3 rounded-xl bg-abyss-950 border border-slate-800">
+                                <strong class="text-eldritch-gold block mb-1">神話牌庫三色功能差異：</strong>
+                                <span class="text-emerald-400">● 綠色神話卡：</span>偏有益事件、暫時喘息或附帶代價的機會。<br>
+                                <span class="text-amber-300">● 黃色神話卡：</span>持續性環境影響與局部危機。<br>
+                                <span class="text-sky-400">● 藍色神話卡：</span>立即性全球災難或持續性「謠言」，放任不管將導致嚴重懲罰甚至直接落敗。
+                            </li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
+
+            <!-- ==================== PART 3: INTERACTIVE COMPANION TOOLS ==================== -->
+            <section id="sec-tools" class="space-y-6 no-print">
+                <div class="border-b border-eldritch-gold/30 pb-3">
+                    <span class="text-xs font-bold tracking-widest uppercase text-eldritch-gold">第三部分 • 互動式遊戲輔助工具箱</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white mt-0.5">第三部分：互動式遊戲輔助工具箱</h2>
+                </div>
+
+                <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+                    <!-- TOOL 1: MYTHOS STEP-BY-STEP WIZARD -->
+                    <div id="tool-mythos" class="glass-card rune-border rounded-2xl p-6 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-serif text-lg font-bold text-eldritch-goldLight">1. 神話階段全自動結算精靈</h3>
+                            <span class="text-xs px-2 py-0.5 rounded bg-eldritch-crimson/20 text-red-300 border border-red-500/30">神話結算精靈</span>
                         </div>
                         <span class="acc-icon text-eldritch-gold text-sm">▼</span>
                     </button>
@@ -820,7 +1373,7 @@
                     <div id="tool-dice" class="glass-card rune-border rounded-2xl p-6 space-y-4">
                         <div class="flex items-center justify-between">
                             <h3 class="font-serif text-lg font-bold text-eldritch-goldLight">2. 全規則檢定骰池與戰鬥模擬器</h3>
-                            <span class="text-xs px-2 py-0.5 rounded bg-eldritch-emerald/20 text-eldritch-emerald border border-eldritch-emerald/30">Dice & Combat</span>
+                            <span class="text-xs px-2 py-0.5 rounded bg-eldritch-emerald/20 text-eldritch-emerald border border-eldritch-emerald/30">骰池與戰鬥</span>
                         </div>
 
                         <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
@@ -838,27 +1391,27 @@
                                 </div>
                             </div>
                             <div>
-                                <label class="block text-slate-400 mb-1">改良指示物 (+0~2)</label>
+                                <label class="block text-slate-400 mb-1">改良指示物（+0～2）</label>
                                 <input id="dtImp" type="number" value="1" min="0" max="2" class="w-full bg-abyss-950 border border-slate-700 rounded-lg px-2.5 py-2 text-white">
                             </div>
                             <div>
-                                <label class="block text-slate-400 mb-1">裝備/法術加值 (逗號分隔，自動取最高)</label>
-                                <input id="dtBonuses" type="text" value="3, 2" placeholder="如: 3, 2" class="w-full bg-abyss-950 border border-slate-700 rounded-lg px-2.5 py-2 text-white">
+                                <label class="block text-slate-400 mb-1">裝備或法術加值（逗號分隔，自動取最高）</label>
+                                <input id="dtBonuses" type="text" value="3, 2" placeholder="例如：3, 2" class="w-full bg-abyss-950 border border-slate-700 rounded-lg px-2.5 py-2 text-white">
                             </div>
                             <div>
-                                <label class="block text-slate-400 mb-1">環境/怪物修正 (±)</label>
+                                <label class="block text-slate-400 mb-1">環境或怪物修正（±）</label>
                                 <input id="dtMod" type="number" value="-1" min="-6" max="6" class="w-full bg-abyss-950 border border-slate-700 rounded-lg px-2.5 py-2 text-white">
                             </div>
                             <div>
-                                <label class="block text-slate-400 mb-1">祝福 / 詛咒狀態</label>
+                                <label class="block text-slate-400 mb-1">祝福或詛咒狀態</label>
                                 <select id="dtCondition" class="w-full bg-abyss-950 border border-slate-700 rounded-lg px-2.5 py-2 text-white">
-                                    <option value="normal">正常 (5, 6 成功)</option>
-                                    <option value="blessed">祝福 Blessed (4, 5, 6)</option>
-                                    <option value="cursed">詛咒 Cursed (僅 6)</option>
+                                    <option value="normal">正常（5、6 成功）</option>
+                                    <option value="blessed">祝福（4、5、6 成功）</option>
+                                    <option value="cursed">詛咒（僅 6 成功）</option>
                                 </select>
                             </div>
                             <div>
-                                <label class="block text-slate-400 mb-1">目標數 / 怪物傷恐值</label>
+                                <label class="block text-slate-400 mb-1">目標數或怪物傷恐值</label>
                                 <input id="dtTarget" type="number" value="2" min="0" max="10" class="w-full bg-abyss-950 border border-slate-700 rounded-lg px-2.5 py-2 text-white">
                             </div>
                         </div>
@@ -872,21 +1425,21 @@
                         </div>
                     </div>
                 </div>
-
-                <!-- TOOL 3: 1-8 PLAYER COUNT & MYTHOS DECK SCALING CALCULATOR -->
-                <div id="tool-scaling" class="glass-card rounded-2xl p-6 space-y-4">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div>
-                            <h3 class="font-serif text-lg font-bold text-eldritch-goldLight">3. 玩家人數配置與神話牌庫 Stage I / II / III 速查器</h3>
-                            <p class="text-xs text-slate-400">點擊調查員人數（1–8 人）與古神，即時檢視對應的生成數量與神話牌庫構築配方</p>
+                    <!-- TOOL 3: 1-8 PLAYER COUNT & MYTHOS DECK SCALING CALCULATOR -->
+                    <div id="tool-scaling" class="glass-card rounded-2xl p-6 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <h3 class="font-serif text-lg font-bold text-eldritch-goldLight">3. 玩家人數配置與神話牌庫第一至第三階段速查器</h3>
+                                <p class="text-xs text-slate-400">點擊調查員人數（1–8 人），即時檢視對應的生成數量與神話牌庫構築配方</p>
+                            </div>
+                            <div class="flex flex-wrap gap-1.5" id="playerCountBtns">
+                                <!-- Generated 1 to 8 buttons -->
+                            </div>
                         </div>
-                        <div class="flex flex-wrap gap-1.5" id="playerCountBtns">
-                            <!-- Generated 1 to 8 buttons -->
-                        </div>
-                    </div>
 
-                    <div id="scalingDisplay" class="grid grid-cols-1 md:grid-cols-4 gap-4 text-xs">
-                        <!-- Populated by JS -->
+                        <div id="scalingDisplay" class="grid grid-cols-1 md:grid-cols-4 gap-4 text-xs">
+                            <!-- Populated by JS -->
+                        </div>
                     </div>
                 </div>
             </section>
@@ -896,7 +1449,7 @@
 
     <!-- Footer -->
     <footer class="border-t border-slate-800/80 bg-abyss-950 py-6 text-center text-xs text-slate-500 mt-12">
-        <p class="font-serif text-eldritch-gold/80 tracking-wider">ELDRITCH HORROR — COMPLETE RULES & OBJECTS ENCYCLOPEDIA</p>
+        <p class="font-serif text-eldritch-gold/80 tracking-wider">全球驚悚 — 完整規則與全元件百科</p>
         <p class="mt-1">離線獨立運作單頁百科 • 涵蓋基礎規則、回合三階段、戰鬥與雙面卡牌機制、四大古神、十二位調查員與全圖板元件</p>
     </footer>
 
@@ -1029,7 +1582,7 @@
             const hasSurge = document.getElementById('mwHasSurge').checked;
             const hasClue = document.getElementById('mwHasClue').checked;
 
-            const omenNames = ['綠色彗星 (Green Comet)', '藍色星座 (Blue Constellation)', '紅色日蝕 (Red Eclipse)', '藍色星座 (Blue Constellation)'];
+            const omenNames = ['綠色彗星', '藍色星座', '紅色日蝕', '藍色星座'];
             const gateCounts = [greenG, blueG, redG, blueG];
 
             const scaling = {
@@ -1051,7 +1604,7 @@
             }
 
             if (hasReck) {
-                steps.push(`<div><strong class="text-red-400">2. 清算階段 (⚡)：</strong>依序執行：① 場上怪物清算 → ② 古神圖板/謎團/謠言清算 → ③ 從首席調查員順時針結算調查員狀態（債務/黑暗契約/受傷等）、法術與資產。</div>`);
+                steps.push(`<div><strong class="text-red-400">2. 清算階段（⚡）：</strong>依序執行：① 場上怪物清算 → ② 古神圖板、謎團或謠言清算 → ③ 從首席調查員順時針結算調查員狀態（負債、黑暗契約、受傷等）、法術與資產。</div>`);
             }
 
             if (hasGate) {
@@ -1071,7 +1624,7 @@
                 steps.push(`<div><strong class="text-sky-300">5. 生成線索：</strong>從線索池抽取 <span class="text-white font-bold">${scaling.clues} 個</span>線索指示物，面朝下放置於背面所示地點。</div>`);
             }
 
-            steps.push(`<div><strong class="text-slate-200">6. 牌面文字與交接：</strong>執行神話牌下半部事件/謠言效果，並由首席調查員決定是否交接首席標記。</div>`);
+            steps.push(`<div><strong class="text-slate-200">6. 牌面文字與交接：</strong>執行神話牌下半部事件或謠言效果，並由首席調查員決定是否交接首席標記。</div>`);
 
             document.getElementById('mwOutput').innerHTML = steps.join('');
         }
@@ -1177,26 +1730,26 @@
 
             document.getElementById('scalingDisplay').innerHTML = `
                 <div class="p-4 rounded-xl bg-abyss-950/80 border border-purple-500/30">
-                    <div class="text-slate-400">開啟傳送門 (Spawn Gates)</div>
+                    <div class="text-slate-400">開啟傳送門</div>
                     <div class="text-2xl font-bold text-purple-300 mt-1">${gates} 道傳送門</div>
                     <div class="text-slate-500 mt-1">每道傳送門伴隨生成 1 隻怪物</div>
                 </div>
                 <div class="p-4 rounded-xl bg-abyss-950/80 border border-sky-500/30">
-                    <div class="text-slate-400">生成線索 (Spawn Clues)</div>
+                    <div class="text-slate-400">生成線索</div>
                     <div class="text-2xl font-bold text-sky-300 mt-1">${clues} 個線索</div>
                     <div class="text-slate-500 mt-1">面朝下放置於背面所示地點</div>
                 </div>
                 <div class="p-4 rounded-xl bg-abyss-950/80 border border-amber-500/30">
-                    <div class="text-slate-400">怪物湧現 (Monster Surge)</div>
+                    <div class="text-slate-400">怪物湧現</div>
                     <div class="text-2xl font-bold text-amber-300 mt-1">每個同預兆門 ${surge} 隻</div>
                     <div class="text-slate-500 mt-1">若場上無同預兆門改開 1 道新門</div>
                 </div>
                 <div class="p-4 rounded-xl bg-abyss-950/80 border border-emerald-500/30">
-                    <div class="text-slate-400">標準神話牌庫配置 (共 16 張)</div>
+                    <div class="text-slate-400">標準神話牌庫配置（共 16 張）</div>
                     <div class="text-slate-200 mt-1 space-y-0.5">
-                        <div><strong>Stage I (頂)：</strong>1 綠 / 2 黃 / 1 藍</div>
-                        <div><strong>Stage II (中)：</strong>2 綠 / 3 黃 / 1 藍</div>
-                        <div><strong>Stage III (底)：</strong>2 綠 / 4 黃 / 0 藍</div>
+                        <div><strong>第一階段（頂）：</strong>1 綠 / 2 黃 / 1 藍</div>
+                        <div><strong>第二階段（中）：</strong>2 綠 / 3 黃 / 1 藍</div>
+                        <div><strong>第三階段（底）：</strong>2 綠 / 4 黃 / 0 藍</div>
                     </div>
                 </div>
             `;
