@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>機密代號 CODENAMES — 戰術情報與完整規則手冊</title>
+    <!-- 載入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 載入 Google Fonts (Inter 與 Noto Sans TC) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=JetBrains+Mono:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        tactical: {
+                            bg: '#0B1120',
+                            surface: '#111827',
+                            card: '#1E293B',
+                            border: '#334155',
+                        },
+                        agent: {
+                            red: '#EF4444',
+                            redDark: '#991B1B',
+                            blue: '#3B82F6',
+                            blueDark: '#1E40AF',
+                            neutral: '#D4B483',
+                            neutralDark: '#785E3A',
+                            assassin: '#18181B',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 僅保留背景網格紋理與玻璃擬態輔助 */
+        body {
+            background-color: #0B1120;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(239, 68, 68, 0.08) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(59, 130, 246, 0.08) 0px, transparent 50%),
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+        }
+        .glass-panel {
+            background: rgba(17, 24, 39, 0.78);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.6);
+        }
+    </style>
+</head>
+<body class="text-slate-200 antialiased selection:bg-blue-500 selection:text-white">
+
+    <!-- 頂部固定導航列 (Sticky Tactical Navbar) -->
+    <nav class="sticky top-0 z-50 glass-panel border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- 品牌標誌 -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-red-500 to-blue-600 flex items-center justify-center shadow-lg">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-black tracking-wider text-white text-lg">CODENAMES</span>
+                        <span class="hidden sm:inline-block ml-2 text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">機密代號 // 戰術手冊</span>
+                    </div>
+                </div>
+
+                <!-- 導航連結 -->
+                <div class="hidden md:flex items-center space-x-1">
+                    <a href="#overview" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/70 transition">情報總覽</a>
+                    <a href="#objects" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/70 transition">遊戲物件 (Objects)</a>
+                    <a href="#flows" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/70 transition">行動流程 (Flows)</a>
+                    <a href="#simulator" class="px-3 py-2 rounded-lg text-sm font-semibold text-amber-400 hover:text-amber-300 bg-amber-500/10 border border-amber-500/30 hover:bg-amber-500/20 transition">互動模擬器</a>
+                    <a href="#strategy" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/70 transition">進階策略 & FAQ</a>
+                </div>
+
+                <!-- 手機版快速跳轉按鈕 -->
+                <div class="md:hidden">
+                    <a href="#simulator" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white shadow">開啟沙盒</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero 區塊：情報檔案封面 -->
+    <header id="overview" class="relative pt-12 pb-16 sm:pt-20 sm:pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center max-w-4xl mx-auto">
+            <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-slate-800/90 border border-slate-700 text-xs font-mono text-slate-300 mb-6">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>TOP SECRET // CLASSIFIED BRIEFING // 2-8+ PLAYERS</span>
+            </div>
+            
+            <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-white mb-6 leading-tight">
+                桌遊《機密代號》<br class="sm:hidden">
+                <span class="bg-clip-text text-transparent bg-gradient-to-r from-red-400 via-slate-100 to-blue-400">
+                    全物件與流程解析手冊
+                </span>
+            </h1>
+            
+            <p class="text-base sm:text-lg text-slate-400 leading-relaxed mb-10 max-w-2xl mx-auto">
+                兩大情報局（紅隊 vs 藍隊）的頂尖對決。只有兩位「隊長」掌握所有特務的真實代號，他們必須用精準的「一個詞語 + 一個數字」引導隊員在 25 個代號中找出己方特務，同時避開潛伏在暗處的致命殺手。
+            </p>
+
+            <!-- 核心規格指標卡 -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-3xl mx-auto mb-10">
+                <div class="glass-panel p-4 rounded-xl text-center">
+                    <div class="text-xs font-mono text-slate-400 uppercase">建議人數</div>
+                    <div class="text-xl sm:text-2xl font-black text-white mt-1">4 – 8+ 人</div>
+                    <div class="text-xs text-slate-500 mt-0.5">最佳體驗：4 或 6 人</div>
+                </div>
+                <div class="glass-panel p-4 rounded-xl text-center">
+                    <div class="text-xs font-mono text-slate-400 uppercase">任務時長</div>
+                    <div class="text-xl sm:text-2xl font-black text-white mt-1">15 – 20 分</div>
+                    <div class="text-xs text-slate-500 mt-0.5">節奏明快・高重玩性</div>
+                </div>
+                <div class="glass-panel p-4 rounded-xl text-center">
+                    <div class="text-xs font-mono text-slate-400 uppercase">陣營對抗</div>
+                    <div class="text-xl sm:text-2xl font-black mt-1">
+                        <span class="text-red-400">紅隊</span> vs <span class="text-blue-400">藍隊</span>
+                    </div>
+                    <div class="text-xs text-slate-500 mt-0.5">非對稱資訊推理</div>
+                </div>
+                <div class="glass-panel p-4 rounded-xl text-center">
+                    <div class="text-xs font-mono text-slate-400 uppercase">先手優勢</div>
+                    <div class="text-xl sm:text-2xl font-black text-amber-400 mt-1">9 vs 8</div>
+                    <div class="text-xs text-slate-500 mt-0.5">先手隊伍需多找 1 人</div>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#objects" class="px-6 py-3 rounded-xl bg-white text-slate-900 font-bold text-sm hover:bg-slate-200 transition shadow-lg">
+                    1. 檢視遊戲物件 (Objects)
+                </a>
+                <a href="#flows" class="px-6 py-3 rounded-xl bg-slate-800 text-white border border-slate-700 font-bold text-sm hover:bg-slate-700 transition">
+                    2. 學習完整流程 (Flows)
+                </a>
+                <a href="#simulator" class="px-6 py-3 rounded-xl bg-gradient-to-r from-red-600 to-blue-600 text-white font-bold text-sm hover:opacity-95 transition shadow-lg">
+                    3. 啟動互動模擬沙盒
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 第一部分：遊戲物件詳解 (GAME OBJECTS & COMPONENTS) -->
+    <section id="objects" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-slate-800/80">
+        <div class="mb-12">
+            <div class="text-xs font-mono text-blue-400 tracking-widest uppercase mb-2">SECTION 01 // TACTICAL INVENTORY</div>
+            <h2 class="text-3xl sm:text-4xl font-black text-white">遊戲物件完整圖鑑 (Game Objects)</h2>
+            <p class="text-slate-400 mt-2 max-w-3xl">在展開行動前，所有特務必須熟悉盒內的 6 種核心實體組件及其在遊戲狀態機中的角色。</p>
+        </div>
+
+        <!-- 物件網格 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- Object 1: 雙面代號卡 -->
+            <div class="glass-panel rounded-2xl p-6 flex flex-col justify-between hover:border-slate-500 transition">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300 border border-slate-700">OBJECT #01</span>
+                        <span class="text-sm font-bold text-slate-400">共 200 張（400 個詞彙）</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">雙面代號卡 (Codename Cards)</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-5">
+                        每張卡片正反面各印有一個名詞（例如：<span class="text-slate-200 font-medium">蘋果、太空、忍者、金字塔</span>）。每次開局隨機抽取 25 張，排成 <strong class="text-white">5 × 5 的情報網格</strong>，代表 25 個待查明的秘密地點或線人代號。
+                    </p>
+                </div>
+                <!-- 視覺示意卡 -->
+                <div class="bg-amber-50/95 text-slate-900 rounded-xl p-3 border-2 border-amber-200/80 shadow-inner">
+                    <div class="border border-slate-400/60 rounded-lg p-2.5 text-center">
+                        <div class="text-[10px] font-mono text-slate-400 tracking-widest uppercase mb-1">CODENAME // 084</div>
+                        <div class="text-lg font-black tracking-wider text-slate-900 bg-white py-1.5 rounded shadow-sm border border-slate-200">
+                            衛星 SATELLITE
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Object 2: 鑰匙卡 (含互動預覽器) -->
+            <div class="glass-panel rounded-2xl p-6 flex flex-col justify-between hover:border-slate-500 transition lg:col-span-2">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <div class="lg:col-span-7">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-2.5 py-1 rounded-md bg-amber-500/10 text-xs font-mono text-amber-400 border border-amber-500/30">OBJECT #02 // 核心機密</span>
+                            <span class="text-sm font-bold text-slate-400">共 40 張</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">鑰匙卡 (Key Cards)</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                            對應桌上 5 × 5 代號網格的「解答地圖」，<strong class="text-amber-300">僅限兩隊隊長共同觀看</strong>，隊員絕對不可偷看！
+                        </p>
+                        <ul class="space-y-2 text-sm text-slate-300 mb-4">
+                            <li class="flex items-start space-x-2">
+                                <span class="text-amber-400 font-bold">●</span>
+                                <span><strong class="text-white">四邊先手燈號：</strong>卡片外框四邊的顏色（紅或藍）決定哪一隊「先手」，該隊會有 <strong class="text-white">9 個</strong>特務（後手隊伍為 <strong class="text-white">8 個</strong>）。</span>
+                            </li>
+                            <li class="flex items-start space-x-2">
+                                <span class="text-stone-400 font-bold">●</span>
+                                <span><strong class="text-white">固定比例結構：</strong>9 張先手特務 + 8 張後手特務 + 7 張米色路人 + 1 張黑色殺手 = 25 格。</span>
+                            </li>
+                        </ul>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="generateRandomKeyCard()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white border border-slate-600 transition flex items-center space-x-1.5">
+                                <span>↻ 隨機生成新鑰匙卡</span>
+                            </button>
+                            <button onclick="toggleKeyFirstTeam()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300 border border-slate-600 transition">
+                                切換先手邊框 (紅/藍)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 互動式鑰匙卡模型 -->
+                    <div class="lg:col-span-5 flex flex-col items-center">
+                        <div id="keyCardFrame" class="p-3 rounded-2xl bg-red-600 shadow-2xl transition-colors duration-300 border-4 border-red-400">
+                            <div class="bg-slate-950 p-2.5 rounded-xl">
+                                <div id="keyCardGrid" class="grid grid-cols-5 gap-1.5 w-44 h-44 sm:w-48 sm:h-48">
+                                    <!-- 由 JS 動態生成 5x5 格子 -->
+                                </div>
+                            </div>
+                        </div>
+                        <div id="keyCardCaption" class="mt-2.5 text-xs font-mono text-red-400 font-bold">
+                            外框燈號：紅隊先手 (紅9 / 藍8 / 路7 / 殺1)
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Object 3: 特務牌 -->
+            <div class="glass-panel rounded-2xl p-6 flex flex-col justify-between hover:border-slate-500 transition">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300 border border-slate-700">OBJECT #03</span>
+                        <span class="text-sm font-bold text-slate-400">紅8 + 藍8 + 雙面1</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">特務身分卡 (Agent Cards)</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                        當隊員成功指認出己方代號時，隊長會拿取對應顏色的特務卡覆蓋在該代號卡上。
+                    </p>
+                    <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800 text-xs text-slate-300 space-y-1.5 mb-4">
+                        <p><strong class="text-red-400">● 8 張紅色特務：</strong>歸紅隊隊長保管。</p>
+                        <p><strong class="text-blue-400">● 8 張藍色特務：</strong>歸藍隊隊長保管。</p>
+                        <p><strong class="text-amber-400">● 1 張雙面特務卡：</strong>一面紅、一面藍。開局時交給「先手隊伍」作為第 9 位特務。</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="rounded-xl bg-gradient-to-br from-red-600 to-red-800 p-3 text-center border border-red-400/40 shadow">
+                        <div class="text-xs font-mono text-red-200">RED AGENT</div>
+                        <div class="font-black text-white text-sm mt-0.5">紅隊特務 ×8</div>
+                    </div>
+                    <div class="rounded-xl bg-gradient-to-br from-blue-600 to-blue-800 p-3 text-center border border-blue-400/40 shadow">
+                        <div class="text-xs font-mono text-blue-200">BLUE AGENT</div>
+                        <div class="font-black text-white text-sm mt-0.5">藍隊特務 ×8</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Object 4: 無辜路人卡 -->
+            <div class="glass-panel rounded-2xl p-6 flex flex-col justify-between hover:border-slate-500 transition">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300 border border-slate-700">OBJECT #04</span>
+                        <span class="text-sm font-bold text-slate-400">共 7 張</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">無辜路人卡 (Innocent Bystanders)</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                        米黃色卡片，代表與情報局無關的平民。若隊員誤指路人代號，隊長會用此卡覆蓋該格，並<strong class="text-amber-300">立即強制結束該隊本回合的猜測行動</strong>（浪費了寶貴的行動機會）。
+                    </p>
+                </div>
+                <div class="rounded-xl bg-gradient-to-br from-[#D4B483] to-[#A68656] p-3.5 text-slate-900 border border-amber-200/50 shadow flex items-center justify-between">
+                    <div>
+                        <div class="text-[10px] font-mono font-bold uppercase opacity-75">CIVILIAN // PASS</div>
+                        <div class="font-black text-base">無辜路人 (回合終止)</div>
+                    </div>
+                    <span class="text-2xl">🚶</span>
+                </div>
+            </div>
+
+            <!-- Object 5: 殺手卡 & 配件 -->
+            <div class="glass-panel rounded-2xl p-6 flex flex-col justify-between hover:border-slate-500 transition">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-2.5 py-1 rounded-md bg-red-950 text-xs font-mono text-red-400 border border-red-800">OBJECT #05 & #06</span>
+                        <span class="text-sm font-bold text-slate-400">殺手 ×1 / 牌架 / 沙漏</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">殺手卡 (Assassin) 與戰術配件</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                        <strong class="text-white">1 張黑色殺手卡：</strong>場上最危險的陷阱。任何一隊只要誤觸殺手代號，<strong class="text-red-400">遊戲立刻結束，該隊直接判敗！</strong><br>
+                        <strong class="text-white">牌架與沙漏：</strong>塑膠牌架用來直立固定鑰匙卡；沙漏（約 90 秒）用於防止隊長或隊員思考過久（可依玩家共識決定是否啟用）。
+                    </p>
+                </div>
+                <div class="rounded-xl bg-zinc-950 p-3.5 text-white border border-zinc-700 shadow-lg flex items-center justify-between">
+                    <div>
+                        <div class="text-[10px] font-mono text-red-500 font-bold uppercase">FATAL ERROR // INSTANT LOSS</div>
+                        <div class="font-black text-base text-zinc-100">黑色殺手 (觸發即敗)</div>
+                    </div>
+                    <span class="text-2xl">☠️</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 第二部分：完整遊戲流程解析 (GAME FLOW & PHASES) -->
+    <section id="flows" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-slate-800/80">
+        <div class="mb-12">
+            <div class="text-xs font-mono text-emerald-400 tracking-widest uppercase mb-2">SECTION 02 // OPERATIONAL WORKFLOW</div>
+            <h2 class="text-3xl sm:text-4xl font-black text-white">遊戲完整流程解析 (Game Flows)</h2>
+            <p class="text-slate-400 mt-2 max-w-3xl">《機密代號》由「設置階段」與不斷循環的「回合階段」組成，直至觸發勝利或驟死條件。</p>
+        </div>
+
+        <!-- 流程步驟互動切換器 -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-8" id="flowTabs">
+            <button onclick="selectFlowStep(1)" id="tab-step-1" class="flow-tab active text-left p-4 rounded-xl border border-blue-500 bg-blue-500/15 transition">
+                <div class="text-xs font-mono text-blue-400 font-bold">PHASE 01</div>
+                <div class="text-base sm:text-lg font-black text-white mt-0.5">遊戲設置與分隊</div>
+                <div class="text-xs text-slate-400 mt-1">Setup & Roles</div>
+            </button>
+            <button onclick="selectFlowStep(2)" id="tab-step-2" class="flow-tab text-left p-4 rounded-xl border border-slate-700 bg-slate-900/60 hover:bg-slate-800/60 transition">
+                <div class="text-xs font-mono text-slate-400 font-bold">PHASE 02</div>
+                <div class="text-base sm:text-lg font-black text-white mt-0.5">隊長給出線索</div>
+                <div class="text-xs text-slate-400 mt-1">Giving a Clue</div>
+            </button>
+            <button onclick="selectFlowStep(3)" id="tab-step-3" class="flow-tab text-left p-4 rounded-xl border border-slate-700 bg-slate-900/60 hover:bg-slate-800/60 transition">
+                <div class="text-xs font-mono text-slate-400 font-bold">PHASE 03</div>
+                <div class="text-base sm:text-lg font-black text-white mt-0.5">隊員討論與指認</div>
+                <div class="text-xs text-slate-400 mt-1">Guessing & Contact</div>
+            </button>
+            <button onclick="selectFlowStep(4)" id="tab-step-4" class="flow-tab text-left p-4 rounded-xl border border-slate-700 bg-slate-900/60 hover:bg-slate-800/60 transition">
+                <div class="text-xs font-mono text-slate-400 font-bold">PHASE 04</div>
+                <div class="text-base sm:text-lg font-black text-white mt-0.5">回合交替與勝負</div>
+                <div class="text-xs text-slate-400 mt-1">Turn End & Victory</div>
+            </button>
+        </div>
+
+        <!-- 流程詳細內容顯示區 -->
+        <div class="glass-panel rounded-2xl p-6 sm:p-8">
+            
+            <!-- Phase 1 內容 -->
+            <div id="flow-content-1" class="flow-panel space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
+                    <div>
+                        <span class="px-2.5 py-1 rounded bg-blue-500/20 text-blue-300 text-xs font-mono font-bold">STEP 1 // INITIALIZATION</span>
+                        <h3 class="text-2xl font-black text-white mt-2">Phase 1：遊戲設置與陣營分配</h3>
+                    </div>
+                    <span class="text-xs font-mono text-slate-400 bg-slate-800 px-3 py-1.5 rounded-lg">預計耗時：2 分鐘</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-4">
+                        <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800">
+                            <h4 class="font-bold text-white text-base mb-2 flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-blue-600 text-white text-xs flex items-center justify-center font-mono">1</span>
+                                分為兩隊並指派「隊長 (Spymaster)」
+                            </h4>
+                            <p class="text-sm text-slate-400 leading-relaxed">
+                                所有玩家平均分為<strong class="text-red-400">紅隊</strong>與<strong class="text-blue-400">藍隊</strong>。每隊各自推派 <strong class="text-white">1 位隊長 (Spymaster)</strong>，其餘玩家則為 <strong class="text-white">隊員 (Field Operatives)</strong>。兩位隊長並肩坐在桌子的同一側，所有隊員坐在對面。
+                            </p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800">
+                            <h4 class="font-bold text-white text-base mb-2 flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-blue-600 text-white text-xs flex items-center justify-center font-mono">2</span>
+                                佈置 5 × 5 代號網格
+                            </h4>
+                            <p class="text-sm text-slate-400 leading-relaxed">
+                                洗勻代號卡，隨機抽出 <strong class="text-white">25 張</strong>，在桌面中央排成整齊的 5 列 × 5 行方陣。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800">
+                            <h4 class="font-bold text-white text-base mb-2 flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-blue-600 text-white text-xs flex items-center justify-center font-mono">3</span>
+                                抽取鑰匙卡並確認先手方
+                            </h4>
+                            <p class="text-sm text-slate-400 leading-relaxed">
+                                兩位隊長隨機抽一張鑰匙卡放進牌架，確保方向一致且<strong class="text-amber-300">只有兩位隊長能看見</strong>。觀察鑰匙卡外框四邊的顏色燈號：若外框為紅色，則紅隊先手並獲得「雙面特務卡（紅面朝上）」，紅隊共需找出 9 個特務，藍隊 8 個（反之亦然）。
+                            </p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800">
+                            <h4 class="font-bold text-white text-base mb-2 flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-blue-600 text-white text-xs flex items-center justify-center font-mono">4</span>
+                                整理身分覆蓋牌庫
+                            </h4>
+                            <p class="text-sm text-slate-400 leading-relaxed">
+                                紅隊長拿取 8 張紅特務卡、藍隊長拿取 8 張藍特務卡；將 7 張無辜路人卡與 1 張黑色殺手卡放在兩位隊長手邊備用。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 2 內容 -->
+            <div id="flow-content-2" class="flow-panel hidden space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
+                    <div>
+                        <span class="px-2.5 py-1 rounded bg-amber-500/20 text-amber-300 text-xs font-mono font-bold">STEP 2 // INTELLIGENCE TRANSMISSION</span>
+                        <h3 class="text-2xl font-black text-white mt-2">Phase 2：隊長給出線索 (Giving a Clue)</h3>
+                    </div>
+                    <span class="text-xs font-mono text-amber-300 bg-amber-950/60 border border-amber-700/50 px-3 py-1.5 rounded-lg">核心公式：1 個詞語 + 1 個數字</span>
+                </div>
+
+                <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                    輪到己方回合時，該隊隊長必須在心中找出幾個己方特務代號的共通點，然後大聲說出<strong class="text-white">「一個詞語（Word）」加上「一個數字（Number）」</strong>。例如：<span class="px-2 py-0.5 rounded bg-slate-800 font-mono text-amber-300 font-bold">「海洋 3」</span>，代表場上有 3 個代號與「海洋」有關。
+                </p>
+
+                <!-- 合法與違規線索對照表 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="rounded-xl bg-emerald-950/30 border border-emerald-700/50 p-5">
+                        <h4 class="font-bold text-emerald-400 text-base mb-3 flex items-center gap-2">
+                            <span>✅ 合法線索規範 (Valid Clues)</span>
+                        </h4>
+                        <ul class="space-y-2.5 text-sm text-slate-300">
+                            <li>• <strong>必須與詞義相關：</strong>線索必須是基於字面意義、聯想或概念的連結（如用「牛頓 2」連結「蘋果」與「重力」）。</li>
+                            <li>• <strong>專有名詞與複合詞：</strong>依玩家事前約定，常見專有名詞（如「哈利波特」、「紐約」）通常視為單一詞語。</li>
+                            <li>• <strong>數字 `0` 規則（進階）：</strong>例如說「動物 0」，代表場上沒有任何己方代號與動物有關，隊員可藉此排除無關卡片，本回合可猜<strong>無限次</strong>（至少猜 1 次）。</li>
+                            <li>• <strong>數字 `無限 (∞)` 規則（進階）：</strong>例如說「太空 ∞」，代表有好幾個己方代號與太空有關，但不告訴隊員確切數量，隊員可猜<strong>無限次</strong>直到猜錯或主動停手。</li>
+                        </ul>
+                    </div>
+
+                    <div class="rounded-xl bg-red-950/30 border border-red-700/50 p-5">
+                        <h4 class="font-bold text-red-400 text-base mb-3 flex items-center gap-2">
+                            <span>🚫 嚴格違規禁忌 (Invalid / Cheating)</span>
+                        </h4>
+                        <ul class="space-y-2.5 text-sm text-slate-300">
+                            <li>• <strong>禁止同字根/包含字：</strong>場上有「火車」時，不可說「火」或「車站」；英文版中場上有「Break」，不可說「Broken」。</li>
+                            <li>• <strong>禁止同音/諧音/字數提示：</strong>不可說「跟『蘋果』同音的那個字」或「三個字的詞」。</li>
+                            <li>• <strong>禁止提及場上現存詞彙：</strong>只要桌面上尚未被覆蓋的代號卡中出現的詞，一律不可作為線索。</li>
+                            <li>• <strong>禁止額外肢體與表情：</strong>給完線索後，隊長必須保持「撲克臉 (Poker Face)」，不可用眼神暗示、點頭或嘆氣干擾隊員討論。</li>
+                            <li class="text-xs text-red-300 bg-red-950/60 p-2 rounded border border-red-800/60">
+                                <strong>違規懲罰：</strong>若隊長給出違規線索，該隊本回合立即結束，且對方隊長可從牌庫拿一張己方特務卡直接覆蓋場上任一己方代號作為獎勵！
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 3 內容 -->
+            <div id="flow-content-3" class="flow-panel hidden space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
+                    <div>
+                        <span class="px-2.5 py-1 rounded bg-purple-500/20 text-purple-300 text-xs font-mono font-bold">STEP 3 // FIELD OPERATION</span>
+                        <h3 class="text-2xl font-black text-white mt-2">Phase 3：隊員討論與指認 (Guessing & Contacting)</h3>
+                    </div>
+                    <span class="text-xs font-mono text-purple-300 bg-purple-950/60 border border-purple-700/50 px-3 py-1.5 rounded-lg">猜測次數上限：N + 1 次</span>
+                </div>
+
+                <!-- 猜測次數規則說明 -->
+                <div class="p-4 rounded-xl bg-slate-900 border border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h4 class="font-bold text-white text-base">猜測次數數學邏輯：至少 1 次，最多 N + 1 次</h4>
+                        <p class="text-sm text-slate-400 mt-1">
+                            假設隊長給出數字 <strong class="text-white">N</strong>（例如「海洋 2」，N=2）：隊員<strong class="text-emerald-400">至少必須指認 1 張卡片</strong>；只要一直猜中己方特務，最多可以猜到 <strong class="text-amber-300">N + 1 次（即 3 張）</strong>！多出來的這「+1 次」專門用來補猜上一回合遺漏未猜完的線索。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 四種指認結果狀態樹 -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="rounded-xl bg-emerald-950/40 border border-emerald-600/60 p-4">
+                        <div class="text-xs font-mono text-emerald-400 font-bold mb-1">OUTCOME A // 命中目標</div>
+                        <h5 class="font-black text-white text-base mb-2">猜中己方特務</h5>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            隊長用己方特務卡覆蓋該格。<br>
+                            <span class="text-emerald-300 font-semibold">狀態分支：</span>若尚未達到 N+1 次上限，隊員可選擇<strong>「繼續猜下一張」</strong>或<strong>「主動宣布結束回合」</strong>見好就收。
+                        </p>
+                    </div>
+
+                    <div class="rounded-xl bg-amber-950/30 border border-amber-600/50 p-4">
+                        <div class="text-xs font-mono text-amber-400 font-bold mb-1">OUTCOME B // 誤判平民</div>
+                        <h5 class="font-black text-white text-base mb-2">猜中無辜路人</h5>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            隊長用米黃色路人卡覆蓋該格。<br>
+                            <span class="text-amber-300 font-semibold">狀態分支：</span>本回合<strong>立即強制結束</strong>，即使還有剩餘猜測次數也全部作廢，換對手行動。
+                        </p>
+                    </div>
+
+                    <div class="rounded-xl bg-blue-950/40 border border-blue-600/50 p-4">
+                        <div class="text-xs font-mono text-blue-400 font-bold mb-1">OUTCOME C // 資敵失誤</div>
+                        <h5 class="font-black text-white text-base mb-2">猜中敵方特務</h5>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            隊長用「敵方顏色」的特務卡覆蓋該格（等於免費幫對手找出一張牌！）。<br>
+                            <span class="text-blue-300 font-semibold">狀態分支：</span>本回合<strong>立即強制結束</strong>（若這剛好是對手最後一張牌，對手直接獲勝）。
+                        </p>
+                    </div>
+
+                    <div class="rounded-xl bg-zinc-950 border border-red-600/80 p-4">
+                        <div class="text-xs font-mono text-red-500 font-bold mb-1">OUTCOME D // 任務失敗</div>
+                        <h5 class="font-black text-white text-base mb-2">猜中黑色殺手</h5>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            隊長放上黑色殺手卡。<br>
+                            <span class="text-red-400 font-semibold">狀態分支：</span><strong>整局遊戲即刻終止！</strong>觸發殺手的隊伍直接判敗，由另一隊獲勝。
+                        </p>
+                    </div>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs sm:text-sm text-amber-200">
+                    <strong>⚠️ 實體桌遊禮儀（觸碰即算數）：</strong>討論時隊員可以自由指點卡片討論，但一旦決定最終答案，必須由隊員<strong>「用手指正式觸碰該張卡片」</strong>，隊長才會揭曉結果。觸碰後不可反悔！
+                </div>
+            </div>
+
+            <!-- Phase 4 內容 -->
+            <div id="flow-content-4" class="flow-panel hidden space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
+                    <div>
+                        <span class="px-2.5 py-1 rounded bg-red-500/20 text-red-300 text-xs font-mono font-bold">STEP 4 // LOOP & VICTORY</span>
+                        <h3 class="text-2xl font-black text-white mt-2">Phase 4：回合交替與勝利條件</h3>
+                    </div>
+                    <span class="text-xs font-mono text-slate-400 bg-slate-800 px-3 py-1.5 rounded-lg">狀態循環直至分出勝負</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="p-5 rounded-xl bg-slate-900/90 border border-slate-700">
+                        <h4 class="text-lg font-black text-emerald-400 mb-2">🏆 條件一：正規情報勝利 (Standard Victory)</h4>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            當任一隊伍率先找齊己方所有的特務代號（先手隊伍找齊 <strong class="text-white">9 張</strong>，或後手隊伍找齊 <strong class="text-white">8 張</strong>），遊戲立即結束，該隊獲得最終勝利！<br>
+                            <span class="text-xs text-slate-400 mt-2 block">* 註：即使是在對手回合中，因為對手猜錯而幫你翻出最後一張特務卡，你依然立刻獲勝。</span>
+                        </p>
+                    </div>
+
+                    <div class="p-5 rounded-xl bg-slate-900/90 border border-red-900/60">
+                        <h4 class="text-lg font-black text-red-400 mb-2">💀 條件二：殺手驟死勝利 (Sudden Death)</h4>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            在遊戲任何時間點，只要某隊隊員指認了鑰匙卡上標示為<strong class="text-white">黑色殺手 (Assassin)</strong> 的代號，該隊直接任務失敗，另一隊無條件立即獲勝。
+                        </p>
+                    </div>
+                </div>
+
+                <div class="p-4 rounded-xl bg-slate-800/60 border border-slate-700 text-sm text-slate-300">
+                    <strong>下一局輪換建議：</strong>一局結束後（通常僅需 15 分鐘），建議由隊員輪流擔任下一局的「隊長 (Spymaster)」，並將桌面上的 25 張代號卡翻面或抽取全新卡片，搭配一張新的鑰匙卡重新開局。
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 第三部分：互動式迷你模擬器 (INTERACTIVE MINI-SIMULATOR) -->
+    <section id="simulator" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-slate-800/80">
+        <div class="mb-8 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <div>
+                <div class="text-xs font-mono text-amber-400 tracking-widest uppercase mb-2">SECTION 03 // LIVE TACTICAL SANDBOX</div>
+                <h2 class="text-3xl sm:text-4xl font-black text-white">互動式 5×5 實戰模擬沙盒</h2>
+                <p class="text-slate-400 mt-2 max-w-2xl">
+                    親自體驗《機密代號》的情報視角切換與回合狀態演變！你可以點擊卡片模擬隊員指認，或切換「隊長視角」偷看鑰匙卡解答。
+                </p>
+            </div>
+
+            <!-- 沙盒控制列 -->
+            <div class="flex flex-wrap items-center gap-3">
+                <button id="toggleSpymasterBtn" onclick="toggleSpymasterView()" class="px-4 py-2.5 rounded-xl font-bold text-sm border transition flex items-center space-x-2 bg-slate-800 text-slate-200 border-slate-600 hover:bg-slate-700">
+                    <span id="spyEyeIcon">👁️</span>
+                    <span id="spyBtnText">隊長視角：關閉 (隊員模式)</span>
+                </button>
+                <button onclick="resetSimulator()" class="px-4 py-2.5 rounded-xl font-bold text-sm bg-blue-600 hover:bg-blue-500 text-white transition shadow">
+                    ↻ 重新洗牌開局
+                </button>
+            </div>
+        </div>
+
+        <!-- 模擬器主面板 -->
+        <div class="glass-panel rounded-2xl p-4 sm:p-6 lg:p-8">
+            
+            <!-- 頂部狀態儀表板 (計分與當前回合) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6 items-center">
+                <!-- 紅隊計分 -->
+                <div id="redScoreBox" class="p-4 rounded-xl bg-red-950/40 border-2 border-red-500 flex items-center justify-between transition">
+                    <div>
+                        <div class="text-xs font-mono text-red-400 font-bold">RED TEAM // 紅隊</div>
+                        <div class="text-sm text-slate-300 mt-0.5">剩餘特務數量</div>
+                    </div>
+                    <div id="redRemaining" class="text-3xl font-black text-red-400 font-mono">9</div>
+                </div>
+
+                <!-- 中央回合指示器與操作 -->
+                <div class="p-4 rounded-xl bg-slate-900 border border-slate-700 text-center flex flex-col items-center justify-center">
+                    <div id="turnBadge" class="px-3 py-1 rounded-full text-xs font-black tracking-wider bg-red-600 text-white mb-2">
+                        目前回合：紅隊行動中
+                    </div>
+                    <div id="simStatusText" class="text-xs sm:text-sm text-slate-300 font-medium mb-2.5">
+                        請點擊下方任一張代號卡進行指認
+                    </div>
+                    <button id="endTurnBtn" onclick="manualEndTurn()" class="px-4 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 border border-slate-600 transition">
+                        主動結束本回合 (見好就收) ➔
+                    </button>
+                </div>
+
+                <!-- 藍隊計分 -->
+                <div id="blueScoreBox" class="p-4 rounded-xl bg-blue-950/30 border border-blue-800/50 flex items-center justify-between transition">
+                    <div>
+                        <div class="text-xs font-mono text-blue-400 font-bold">BLUE TEAM // 藍隊</div>
+                        <div class="text-sm text-slate-300 mt-0.5">剩餘特務數量</div>
+                    </div>
+                    <div id="blueRemaining" class="text-3xl font-black text-blue-400 font-mono">8</div>
+                </div>
+            </div>
+
+            <!-- 5x5 代號網格 -->
+            <div id="simBoard" class="grid grid-cols-5 gap-2 sm:gap-3.5 max-w-4xl mx-auto">
+                <!-- 由 JS 動態生成 25 張可互動代號卡 -->
+            </div>
+
+            <!-- 底部圖例與提示 -->
+            <div class="mt-6 pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-400">
+                <div class="flex flex-wrap items-center gap-4">
+                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-red-500 inline-block"></span> 紅隊特務 (9)</span>
+                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-blue-500 inline-block"></span> 藍隊特務 (8)</span>
+                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#D4B483] inline-block"></span> 無辜路人 (7)</span>
+                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-zinc-900 border border-zinc-600 inline-block"></span> 黑色殺手 (1)</span>
+                </div>
+                <div class="font-mono text-slate-500">
+                    TIP: 開啟「隊長視角」可查看未翻開卡片的隱藏顏色邊框
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 第四部分：進階策略與常見 Q&A (PRO TIPS & FAQ) -->
+    <section id="strategy" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-slate-800/80">
+        <div class="mb-12">
+            <div class="text-xs font-mono text-purple-400 tracking-widest uppercase mb-2">SECTION 04 // TACTICAL MASTERY & FAQ</div>
+            <h2 class="text-3xl sm:text-4xl font-black text-white">進階戰術與常見規則問答</h2>
+            <p class="text-slate-400 mt-2 max-w-3xl">掌握隊長與隊員的思維差異，以及桌遊聚會中最常遇到的規則邊界判定。</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- 實戰戰術指南 -->
+            <div class="space-y-4">
+                <h3 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+                    <span class="text-amber-400">★</span> 實戰高勝率戰術
+                </h3>
+                
+                <div class="glass-panel p-5 rounded-xl">
+                    <h4 class="font-bold text-red-400 text-base mb-1.5">給隊長 (Spymaster)：永遠先檢查「殺手牌」</h4>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        構思好線索準備喊出口前，務必先掃視一遍<strong>黑色殺手卡</strong>與<strong>敵方特務卡</strong>！確保你的線索不會讓隊員誤聯想到殺手。寧可保守給「2」，也不要為了貪心喊「3」而把隊員推進殺手的懷抱。
+                    </p>
+                </div>
+
+                <div class="glass-panel p-5 rounded-xl">
+                    <h4 class="font-bold text-blue-400 text-base mb-1.5">給隊員 (Operatives)：善用「N + 1 追猜機制」</h4>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        如果上一回合隊長說「皇室 2」，但你們只猜對 1 張（例如「王冠」）就停手了；這回合隊長說「水果 1」，你們在猜對「香蕉」後，<strong>務必記得你們還有 +1 次機會</strong>去把上一回合沒猜完的「公主」補猜回來！
+                    </p>
+                </div>
+
+                <div class="glass-panel p-5 rounded-xl">
+                    <h4 class="font-bold text-emerald-400 text-base mb-1.5">善用高維度概念串聯 3 張以上</h4>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        嘗試使用電影名稱、歷史事件、成語或物理現象作為線索。例如用<span class="text-white font-semibold">「鐵達尼號 3」</span>同時連結「冰山」、「船長」與「鑽石」，能瞬間拉開比分差距。
+                    </p>
+                </div>
+            </div>
+
+            <!-- 常見規則 Q&A (手風琴展開) -->
+            <div class="space-y-3">
+                <h3 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+                    <span class="text-blue-400">?</span> 常見規則爭議解答 (FAQ)
+                </h3>
+
+                <details class="glass-panel rounded-xl group" open>
+                    <summary class="p-4 font-bold text-white cursor-pointer flex items-center justify-between list-none">
+                        <span>Q1：線索可以說「0」嗎？例如「海洋 0」有什麼用？</span>
+                        <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+                    </summary>
+                    <div class="px-4 pb-4 text-sm text-slate-300 leading-relaxed border-t border-slate-800/80 pt-3">
+                        <strong>可以！這是官方正式進階規則。</strong> 當隊長說「海洋 0」時，代表場上<strong>沒有任何一張己方特務</strong>與海洋有關（通常是用來警告隊員：殺手或敵方特務就在跟海洋有關的字裡面，千萬別碰！）。當數字為 0 時，隊員依然至少要猜 1 張牌，且本回合猜測次數<strong>無上限</strong>。
+                    </div>
+                </details>
+
+                <details class="glass-panel rounded-xl group">
+                    <summary class="p-4 font-bold text-white cursor-pointer flex items-center justify-between list-none">
+                        <span>Q2：隊長可以用英文單字提示中文版代號嗎？</span>
+                        <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+                    </summary>
+                    <div class="px-4 pb-4 text-sm text-slate-300 leading-relaxed border-t border-slate-800/80 pt-3">
+                        <strong>原則上不可直接翻譯！</strong> 例如場上有「蘋果」，隊長不可直接說「Apple 1」。除非該外語詞彙已是日常通用語且與原詞不是直接對譯（例如場上有「起司」與「披薩」，說「Italy 2」則視同「義大利 2」，建議全場玩家在開局前先達成語言共識）。
+                    </div>
+                </details>
+
+                <details class="glass-panel rounded-xl group">
+                    <summary class="p-4 font-bold text-white cursor-pointer flex items-center justify-between list-none">
+                        <span>Q3：隊員覺得猜不出來，可以直接一張都不猜就結束回合嗎？</span>
+                        <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+                    </summary>
+                    <div class="px-4 pb-4 text-sm text-slate-300 leading-relaxed border-t border-slate-800/80 pt-3">
+                        <strong>不行！</strong> 根據官方規則，每個回合隊員<strong>至少必須指認 1 張卡片</strong>（Forced First Guess）。就算完全沒頭緒，也必須硬著頭皮點一張最安全的牌，才能宣布結束回合。
+                    </div>
+                </details>
+
+                <details class="glass-panel rounded-xl group">
+                    <summary class="p-4 font-bold text-white cursor-pointer flex items-center justify-between list-none">
+                        <span>Q4：只剩 2 人或 3 人時也能玩《機密代號》嗎？</span>
+                        <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+                    </summary>
+                    <div class="px-4 pb-4 text-sm text-slate-300 leading-relaxed border-t border-slate-800/80 pt-3">
+                        <strong>可以！官方說明書附有 2 人合作模式與 3 人變體規則：</strong><br>
+                        • <strong>2 人模式：</strong>兩人同屬一隊（1 人當隊長、1 人當隊員），與模擬敵方 AI 對抗。每當己方結束回合時，系統自動覆蓋 1 張敵方特務卡，目標是在敵方被全數覆蓋前找齊己方特務。<br>
+                        • <strong>3 人模式：</strong>兩位玩家分別擔任紅、藍隊長，第 3 位玩家同時擔任兩隊的「雙面間諜隊員」，輪流接收兩位隊長的線索並競逐最高分。
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- 頁尾 -->
+    <footer class="border-t border-slate-800/90 bg-slate-950/80 py-10 px-4 text-center text-xs text-slate-500">
+        <div class="max-w-7xl mx-auto space-y-2">
+            <div class="font-mono text-slate-400">CODENAMES TACTICAL DOSSIER // 桌遊《機密代號》繁體中文互動教學網頁</div>
+            <p>原著桌遊設計：Vlaada Chvátil (Czech Games Edition) ・ 本網頁僅供桌遊規則教學與模擬體驗使用</p>
+        </div>
+    </footer>
+
+    <!-- 互動邏輯腳本 -->
+    <script>
+        // ==========================================
+        // 1. 鑰匙卡互動預覽器 (Key Card Visualizer)
+        // ==========================================
+        let keyFirstTeam = 'red'; // 'red' 或 'blue'
+
+        function generateRandomKeyCard() {
+            const gridEl = document.getElementById('keyCardGrid');
+            const frameEl = document.getElementById('keyCardFrame');
+            const captionEl = document.getElementById('keyCardCaption');
+            if (!gridEl) return;
+
+            // 準備 25 格角色配置 (9 先手, 8 後手, 7 路人, 1 殺手)
+            const secondTeam = keyFirstTeam === 'red' ? 'blue' : 'red';
+            let cells = [
+                ...Array(9).fill(keyFirstTeam),
+                ...Array(8).fill(secondTeam),
+                ...Array(7).fill('neutral'),
+                'assassin'
+            ];
+
+            // Fisher-Yates 洗牌算法
+            for (let i = cells.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [cells[i], cells[j]] = [cells[j], cells[i]];
+            }
+
+            // 更新外框顏色
+            if (keyFirstTeam === 'red') {
+                frameEl.className = 'p-3 rounded-2xl bg-red-600 shadow-2xl transition-colors duration-300 border-4 border-red-400';
+                captionEl.className = 'mt-2.5 text-xs font-mono text-red-400 font-bold';
+                captionEl.textContent = '外框燈號：紅隊先手 (紅9 / 藍8 / 路7 / 殺1)';
+            } else {
+                frameEl.className = 'p-3 rounded-2xl bg-blue-600 shadow-2xl transition-colors duration-300 border-4 border-blue-400';
+                captionEl.className = 'mt-2.5 text-xs font-mono text-blue-400 font-bold';
+                captionEl.textContent = '外框燈號：藍隊先手 (藍9 / 紅8 / 路7 / 殺1)';
+            }
+
+            // 渲染 25 個小方格
+            gridEl.innerHTML = '';
+            cells.forEach(type => {
+                const cell = document.createElement('div');
+                let bgClass = '';
+                if (type === 'red') bgClass = 'bg-red-500 shadow-inner';
+                else if (type === 'blue') bgClass = 'bg-blue-500 shadow-inner';
+                else if (type === 'neutral') bgClass = 'bg-[#D4B483] opacity-90';
+                else if (type === 'assassin') bgClass = 'bg-zinc-900 border border-red-500/80 flex items-center justify-center text-[10px]';
+
+                cell.className = `rounded-md transition-all duration-300 ${bgClass}`;
+                if (type === 'assassin') cell.textContent = '☠️';
+                gridEl.appendChild(cell);
+            });
+        }
+
+        function toggleKeyFirstTeam() {
+            keyFirstTeam = keyFirstTeam === 'red' ? 'blue' : 'red';
+            generateRandomKeyCard();
+        }
+
+        // ==========================================
+        // 2. 遊戲流程標籤切換器 (Game Flow Tabs)
+        // ==========================================
+        function selectFlowStep(stepNum) {
+            // 重置所有按鈕樣式
+            for (let i = 1; i <= 4; i++) {
+                const tab = document.getElementById(`tab-step-${i}`);
+                const panel = document.getElementById(`flow-content-${i}`);
+                if (i === stepNum) {
+                    tab.className = 'flow-tab active text-left p-4 rounded-xl border border-blue-500 bg-blue-500/15 transition';
+                    tab.querySelector('div:first-child').className = 'text-xs font-mono text-blue-400 font-bold';
+                    panel.classList.remove('hidden');
+                } else {
+                    tab.className = 'flow-tab text-left p-4 rounded-xl border border-slate-700 bg-slate-900/60 hover:bg-slate-800/60 transition';
+                    tab.querySelector('div:first-child').className = 'text-xs font-mono text-slate-400 font-bold';
+                    panel.classList.add('hidden');
+                }
+            }
+        }
+
+        // ==========================================
+        // 3. 互動式 5x5 實戰模擬沙盒 (Interactive Simulator)
+        // ==========================================
+        const WORD_POOL = [
+            "蘋果", "太空", "忍者", "金字塔", "衛星", "火山", "鋼琴", "鑽石", "冰山", "船長",
+            "王冠", "醫院", "恐龍", "沙漠", "警察", "企鵝", "銀行", "幽靈", "雷射", "森林",
+            "巧克力", "機器人", "東京", "埃及", "魔法師", "鯊魚", "直升機", "騎士", "太陽", "月亮",
+            "蝴蝶", "蜘蛛", "城堡", "海盜", "火車", "攝影機", "橄欖球", "長城", "泰坦", "重力",
+            "小丑", "博士", "天使", "惡魔", "水晶", "柏林", "倫敦", "紐約", "咖啡", "熊貓"
+        ];
+
+        let simCards = [];
+        let isSpymasterView = false;
+        let currentTurn = 'red'; // 'red' 先手 (9張)
+        let gameOver = false;
+        let guessedThisTurn = 0;
+
+        function resetSimulator() {
+            gameOver = false;
+            currentTurn = 'red';
+            guessedThisTurn = 0;
+
+            // 隨機挑選 25 個不重複詞彙
+            const shuffledWords = [...WORD_POOL].sort(() => Math.random() - 0.5).slice(0, 25);
+
+            // 分配身分：紅9, 藍8, 路人7, 殺手1
+            const roles = [
+                ...Array(9).fill('red'),
+                ...Array(8).fill('blue'),
+                ...Array(7).fill('neutral'),
+                'assassin'
+            ].sort(() => Math.random() - 0.5);
+
+            simCards = shuffledWords.map((word, index) => ({
+                id: index,
+                word: word,
+                role: roles[index],
+                revealed: false
+            }));
+
+            updateSimUI("新局已建立！紅隊先手，請隊長給出線索，或直接點擊卡片測試指認結果。");
+            renderSimBoard();
+        }
+
+        function toggleSpymasterView() {
+            isSpymasterView = !isSpymasterView;
+            const btn = document.getElementById('toggleSpymasterBtn');
+            const btnText = document.getElementById('spyBtnText');
+
+            if (isSpymasterView) {
+                btn.className = 'px-4 py-2.5 rounded-xl font-bold text-sm border transition flex items-center space-x-2 bg-amber-500/20 text-amber-300 border-amber-500/60 shadow-lg';
+                btnText.textContent = '隊長視角：開啟 (顯示解答)';
+            } else {
+                btn.className = 'px-4 py-2.5 rounded-xl font-bold text-sm border transition flex items-center space-x-2 bg-slate-800 text-slate-200 border-slate-600 hover:bg-slate-700';
+                btnText.textContent = '隊長視角：關閉 (隊員模式)';
+            }
+            renderSimBoard();
+        }
+
+        function handleCardClick(index) {
+            if (gameOver) {
+                updateSimUI("本局已經結束！請點擊右上角「重新洗牌開局」開始新任務。");
+                return;
+            }
+
+            const card = simCards[index];
+            if (card.revealed) return;
+
+            card.revealed = true;
+            guessedThisTurn++;
+
+            const teamName = currentTurn === 'red' ? '紅隊' : '藍隊';
+            const enemyName = currentTurn === 'red' ? '藍隊' : '紅隊';
+
+            // 檢查四種指認結果
+            if (card.role === 'assassin') {
+                gameOver = true;
+                // 遊戲結束時自動揭露所有卡片方便檢討
+                isSpymasterView = true;
+                document.getElementById('spyBtnText').textContent = '隊長視角：開啟 (終局檢討)';
+                updateSimUI(`☠️ 致命失誤！${teamName}誤觸殺手「${card.word}」，任務即刻失敗，由${enemyName}獲勝！`, 'assassin');
+            } else if (card.role === currentTurn) {
+                // 猜中己方特務
+                if (checkStandardVictory()) return;
+                updateSimUI(`✅ 命中目標！「${card.word}」是${teamName}特務！你們可以繼續猜，或點擊「主動結束本回合」。`);
+            } else if (card.role === 'neutral') {
+                // 猜中無辜路人 -> 強制換邊
+                switchTurn(`🚶 「${card.word}」只是無辜路人！${teamName}回合強制結束，換${enemyName}行動。`);
+            } else {
+                // 猜中敵方特務 -> 幫對手加分並強制換邊
+                if (checkStandardVictory()) return;
+                switchTurn(`💥 糟糕！「${card.word}」是${enemyName}的特務！免費幫對手找出一張牌，${teamName}回合強制結束！`);
+            }
+
+            renderSimBoard();
+        }
+
+        function manualEndTurn() {
+            if (gameOver) return;
+            if (guessedThisTurn === 0) {
+                updateSimUI("⚠️ 規則提醒：每回合隊員「至少必須指認 1 張卡片」才能主動結束回合！");
+                return;
+            }
+            const teamName = currentTurn === 'red' ? '紅隊' : '藍隊';
+            const nextTeamName = currentTurn === 'red' ? '藍隊' : '紅隊';
+            switchTurn(`🛡️ ${teamName}選擇見好就收、主動結束回合！現在輪到${nextTeamName}行動。`);
+            renderSimBoard();
+        }
+
+        function switchTurn(message) {
+            currentTurn = currentTurn === 'red' ? 'blue' : 'red';
+            guessedThisTurn = 0;
+            updateSimUI(message);
+        }
+
+        function checkStandardVictory() {
+            const redLeft = simCards.filter(c => c.role === 'red' && !c.revealed).length;
+            const blueLeft = simCards.filter(c => c.role === 'blue' && !c.revealed).length;
+
+            if (redLeft === 0) {
+                gameOver = true;
+                isSpymasterView = true;
+                updateSimUI("🏆 紅隊已找齊全部 9 位特務，獲得最終勝利！", 'redWin');
+                renderSimBoard();
+                return true;
+            }
+            if (blueLeft === 0) {
+                gameOver = true;
+                isSpymasterView = true;
+                updateSimUI("🏆 藍隊已找齊全部 8 位特務，獲得最終勝利！", 'blueWin');
+                renderSimBoard();
+                return true;
+            }
+            return false;
+        }
+
+        function updateSimUI(statusMsg, specialState = null) {
+            const redLeft = simCards.filter(c => c.role === 'red' && !c.revealed).length;
+            const blueLeft = simCards.filter(c => c.role === 'blue' && !c.revealed).length;
+
+            document.getElementById('redRemaining').textContent = redLeft;
+            document.getElementById('blueRemaining').textContent = blueLeft;
+            document.getElementById('simStatusText').textContent = statusMsg;
+
+            const turnBadge = document.getElementById('turnBadge');
+            const redBox = document.getElementById('redScoreBox');
+            const blueBox = document.getElementById('blueScoreBox');
+
+            if (specialState === 'assassin') {
+                turnBadge.className = 'px-3 py-1 rounded-full text-xs font-black tracking-wider bg-zinc-950 text-red-500 border border-red-600 mb-2';
+                turnBadge.textContent = 'GAME OVER // 觸發殺手';
+            } else if (specialState === 'redWin') {
+                turnBadge.className = 'px-3 py-1 rounded-full text-xs font-black tracking-wider bg-red-600 text-white mb-2';
+                turnBadge.textContent = 'VICTORY // 紅隊獲勝';
+            } else if (specialState === 'blueWin') {
+                turnBadge.className = 'px-3 py-1 rounded-full text-xs font-black tracking-wider bg-blue-600 text-white mb-2';
+                turnBadge.textContent = 'VICTORY // 藍隊獲勝';
+            } else if (currentTurn === 'red') {
+                turnBadge.className = 'px-3 py-1 rounded-full text-xs font-black tracking-wider bg-red-600 text-white mb-2';
+                turnBadge.textContent = `目前回合：紅隊行動中 (已猜 ${guessedThisTurn} 次)`;
+                redBox.className = 'p-4 rounded-xl bg-red-950/50 border-2 border-red-500 flex items-center justify-between transition shadow-lg';
+                blueBox.className = 'p-4 rounded-xl bg-blue-950/20 border border-blue-900/40 flex items-center justify-between transition opacity-70';
+            } else {
+                turnBadge.className = 'px-3 py-1 rounded-full text-xs font-black tracking-wider bg-blue-600 text-white mb-2';
+                turnBadge.textContent = `目前回合：藍隊行動中 (已猜 ${guessedThisTurn} 次)`;
+                blueBox.className = 'p-4 rounded-xl bg-blue-950/50 border-2 border-blue-500 flex items-center justify-between transition shadow-lg';
+                redBox.className = 'p-4 rounded-xl bg-red-950/20 border border-red-900/40 flex items-center justify-between transition opacity-70';
+            }
+        }
+
+        function renderSimBoard() {
+            const boardEl = document.getElementById('simBoard');
+            boardEl.innerHTML = '';
+
+            simCards.forEach((card, idx) => {
+                const btn = document.createElement('button');
+                btn.onclick = () => handleCardClick(idx);
+
+                // 基礎樣式
+                let cardClasses = 'relative rounded-xl p-2 sm:p-4 h-16 sm:h-24 flex flex-col items-center justify-center font-black text-xs sm:text-base tracking-wide transition-all duration-200 select-none ';
+                let badgeHtml = '';
+
+                if (card.revealed) {
+                    // 已翻開覆蓋特務/路人/殺手卡的狀態
+                    if (card.role === 'red') {
+                        cardClasses += 'bg-gradient-to-br from-red-600 to-red-800 text-white border-2 border-red-400 shadow-lg scale-[0.98]';
+                        badgeHtml = '<span class="text-[9px] sm:text-[10px] font-mono uppercase text-red-200 mt-0.5">紅隊特務</span>';
+                    } else if (card.role === 'blue') {
+                        cardClasses += 'bg-gradient-to-br from-blue-600 to-blue-800 text-white border-2 border-blue-400 shadow-lg scale-[0.98]';
+                        badgeHtml = '<span class="text-[9px] sm:text-[10px] font-mono uppercase text-blue-200 mt-0.5">藍隊特務</span>';
+                    } else if (card.role === 'neutral') {
+                        cardClasses += 'bg-gradient-to-br from-[#D4B483] to-[#B09060] text-slate-900 border-2 border-amber-200/70 opacity-90 scale-[0.98]';
+                        badgeHtml = '<span class="text-[9px] sm:text-[10px] font-mono uppercase text-slate-800 mt-0.5">無辜路人</span>';
+                    } else {
+                        cardClasses += 'bg-zinc-950 text-red-500 border-2 border-red-600 shadow-2xl scale-[0.98]';
+                        badgeHtml = '<span class="text-[9px] sm:text-[10px] font-mono uppercase text-red-400 mt-0.5">☠️ 殺手</span>';
+                    }
+                } else {
+                    // 尚未翻開的代號卡
+                    if (isSpymasterView) {
+                        // 隊長視角：用高對比邊框與微光底色標示身分
+                        if (card.role === 'red') {
+                            cardClasses += 'bg-red-950/70 text-red-200 border-2 border-red-500 hover:bg-red-900/80';
+                            badgeHtml = '<span class="w-2 h-2 rounded-full bg-red-500 mt-1"></span>';
+                        } else if (card.role === 'blue') {
+                            cardClasses += 'bg-blue-950/70 text-blue-200 border-2 border-blue-500 hover:bg-blue-900/80';
+                            badgeHtml = '<span class="w-2 h-2 rounded-full bg-blue-500 mt-1"></span>';
+                        } else if (card.role === 'neutral') {
+                            cardClasses += 'bg-amber-950/40 text-amber-200/90 border-2 border-[#D4B483]/60 hover:bg-amber-900/50';
+                            badgeHtml = '<span class="w-2 h-2 rounded-full bg-[#D4B483] mt-1"></span>';
+                        } else {
+                            cardClasses += 'bg-zinc-950 text-red-400 border-2 border-dashed border-red-500 hover:bg-zinc-900';
+                            badgeHtml = '<span class="text-[10px] mt-0.5">☠️</span>';
+                        }
+                    } else {
+                        // 隊員視角：經典象牙白米色實體代號卡質感
+                        cardClasses += 'bg-amber-50 hover:bg-white text-slate-900 border-2 border-amber-200/90 shadow hover:-translate-y-0.5 cursor-pointer';
+                    }
+                }
+
+                btn.className = cardClasses;
+                btn.innerHTML = `
+                    <span class="truncate max-w-full px-1">${card.word}</span>
+                    ${badgeHtml}
+                `;
+                boardEl.appendChild(btn);
+            });
+        }
+
+        // 頁面載入完成後初始化互動組件
+        window.onload = function () {
+            generateRandomKeyCard();
+            resetSimulator();
+        };
+    </script>
+</body>
+</html>
