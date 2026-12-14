@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>印加寶藏（Incan Gold）互動式規則教學與模擬器</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', '"Inter"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            obsidian: {
+              950: '#07090d',
+              900: '#0d1118',
+              800: '#141a24',
+              700: '#1e2736',
+            },
+            incaGold: {
+              300: '#fde047',
+              400: '#facc15',
+              500: '#eab308',
+              600: '#ca8a04',
+            },
+            turquoise: {
+              400: '#2dd4bf',
+              500: '#14b8a6',
+              600: '#0d9488',
+            }
+          },
+          boxShadow: {
+            glowGold: '0 0 28px -6px rgba(234, 179, 8, 0.35)',
+            glowTurquoise: '0 0 28px -6px rgba(20, 184, 166, 0.35)',
+            card: '0 10px 30px -10px rgba(0, 0, 0, 0.65)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* 印加幾何紋理背景與玻璃擬態細節 */
+    body {
+      background-color: #07090d;
+      color: #f1f5f9;
+      font-family: "Noto Sans TC", "Inter", system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .inca-grid-bg {
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(234, 179, 8, 0.09), transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(20, 184, 166, 0.09), transparent 45%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+
+    .glass-panel {
+      background: rgba(20, 26, 36, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-card {
+      background: linear-gradient(165deg, rgba(30, 39, 54, 0.72) 0%, rgba(13, 17, 24, 0.88) 100%);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(234, 179, 8, 0.35);
+      box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.75);
+    }
+
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
+    }
+
+    .animate-pulse-soft {
+      animation: pulseSoft 2.4s ease-in-out infinite;
+    }
+
+    /* 自訂捲軸 */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0d1118;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #283548;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3b4d68;
+    }
+  </style>
+</head>
+<body class="inca-grid-bg min-h-screen antialiased selection:bg-incaGold-500/30 selection:text-incaGold-300">
+
+  <!-- 頂部導覽列（響應式 + 主題切換/快速跳轉） -->
+  <header class="sticky top-0 z-40 glass-panel border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 shrink-0">
+        <!-- SVG 印加太陽與寶石徽章 -->
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-incaGold-400 to-amber-600 flex items-center justify-center text-obsidian-950 shadow-glowGold">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polygon points="12 2 20 9 16 22 8 22 4 9 12 2"></polygon>
+            <circle cx="12" cy="12" r="3" fill="currentColor"></circle>
+          </svg>
+        </div>
+        <div>
+          <span class="font-extrabold tracking-wide text-white text-base sm:text-lg">印加寶藏</span>
+          <span class="hidden sm:inline-block ml-1.5 text-xs font-medium px-2 py-0.5 rounded-full bg-turquoise-500/15 text-turquoise-400 border border-turquoise-500/30">Incan Gold</span>
+        </div>
+      </a>
+
+      <!-- 桌機導覽連結 -->
+      <nav class="hidden md:flex items-center gap-1 lg:gap-2 text-sm font-medium">
+        <a href="#overview" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 transition">核心魅力</a>
+        <a href="#objects" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 transition">配件物件</a>
+        <a href="#flows" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 transition">完整流程</a>
+        <a href="#simulator" class="px-3.5 py-1.5 rounded-lg bg-incaGold-500/15 text-incaGold-300 border border-incaGold-500/35 hover:bg-incaGold-500/25 transition font-semibold">互動模擬器</a>
+        <a href="#edge-cases" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 transition">易錯規則</a>
+      </nav>
+
+      <!-- 行動版快速跳轉按鈕 -->
+      <div class="flex md:hidden items-center gap-2">
+        <a href="#simulator" class="px-3 py-1.5 rounded-lg bg-incaGold-500 text-obsidian-950 font-bold text-xs shadow-glowGold">
+          試玩模擬
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="開啟選單" class="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-slate-200">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 行動版展開選單 -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-obsidian-900/95 px-4 py-3 space-y-1 text-sm">
+      <a href="#overview" class="block px-3 py-2 rounded-lg text-slate-200 hover:bg-white/5">核心魅力與概覽</a>
+      <a href="#objects" class="block px-3 py-2 rounded-lg text-slate-200 hover:bg-white/5">配件與物件全解析</a>
+      <a href="#flows" class="block px-3 py-2 rounded-lg text-slate-200 hover:bg-white/5">遊戲與遠征流程（Flows）</a>
+      <a href="#simulator" class="block px-3 py-2 rounded-lg text-incaGold-300 font-semibold hover:bg-white/5">互動規則模擬沙盒</a>
+      <a href="#edge-cases" class="block px-3 py-2 rounded-lg text-slate-200 hover:bg-white/5">常見易錯規則與策略</a>
+    </div>
+  </header>
+
+  <!-- Hero 區塊 -->
+  <section id="top" class="relative pt-10 pb-14 sm:pt-16 sm:pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-incaGold-500/10 border border-incaGold-500/30 text-incaGold-300 text-xs sm:text-sm font-medium">
+          <span class="w-2 h-2 rounded-full bg-incaGold-400 animate-pulse-soft"></span>
+          <span>經典「推高風險 Press Your Luck」派對策略桌遊</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl lg:text-[3.35rem] font-black tracking-tight leading-[1.15] text-white">
+          深入古老神廟，<br />
+          在 <span class="text-transparent bg-clip-text bg-gradient-to-r from-incaGold-300 via-incaGold-400 to-amber-500">貪婪與謹慎</span> 之間抉擇！
+        </h1>
+
+        <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+          《印加寶藏》（Incan Gold，原名 Diamant）是一款節奏明快、互動張力極強的推高風險桌遊。每一趟遠征，你都必須在<strong>「繼續深入平分寶石」</strong>與<strong>「及時撤退把寶石鎖進帳篷」</strong>之間同步抉擇——一旦同一種災難出現第二次，留在神廟裡的寶石便會化為烏有！
+        </p>
+
+        <!-- 關鍵規格摘要 Pills -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+          <div class="glass-panel rounded-2xl p-3.5">
+            <div class="text-xs text-slate-400">建議人數</div>
+            <div class="text-lg font-extrabold text-white mt-0.5">3 – 8 人</div>
+          </div>
+          <div class="glass-panel rounded-2xl p-3.5">
+            <div class="text-xs text-slate-400">遊戲時間</div>
+            <div class="text-lg font-extrabold text-turquoise-400 mt-0.5">20 – 30 分</div>
+          </div>
+          <div class="glass-panel rounded-2xl p-3.5">
+            <div class="text-xs text-slate-400">遠征回合</div>
+            <div class="text-lg font-extrabold text-incaGold-300 mt-0.5">共 5 趟</div>
+          </div>
+          <div class="glass-panel rounded-2xl p-3.5">
+            <div class="text-xs text-slate-400">核心機制</div>
+            <div class="text-lg font-extrabold text-amber-300 mt-0.5">同步抉擇</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3.5 pt-2">
+          <a href="#simulator" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-incaGold-400 to-amber-500 text-obsidian-950 font-extrabold text-sm sm:text-base shadow-glowGold hover:brightness-105 transition">
+            立即開啟互動規則模擬器 →
+          </a>
+          <a href="#objects" class="px-5 py-3.5 rounded-xl glass-panel text-slate-200 hover:text-white font-semibold text-sm sm:text-base border border-white/15 hover:border-white/30 transition">
+            認識所有配件物件
+          </a>
+        </div>
+      </div>
+
+      <!-- 右側視覺卡片：帳篷安全區 vs 通道風險區 -->
+      <div class="lg:col-span-5">
+        <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-5 border border-incaGold-500/25 shadow-card">
+          <div class="flex items-center justify-between border-b border-white/10 pb-3.5">
+            <div>
+              <span class="text-xs uppercase tracking-wider text-incaGold-400 font-bold">Core Tension 核心張力</span>
+              <h2 class="text-lg font-bold text-white mt-0.5">帳篷安全區 vs. 探索通道</h2>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-obsidian-900/90 text-xs text-slate-300 border border-white/10">5 回合制</span>
+          </div>
+
+          <!-- 通道風險區 -->
+          <div class="rounded-2xl bg-rose-950/25 border border-rose-500/25 p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-bold text-rose-300 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                神廟通道＆帳篷外暫存區
+              </span>
+              <span class="text-xs px-2 py-0.5 rounded bg-rose-500/20 text-rose-200 font-medium">高風險</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              翻開寶藏卡會平分給仍在場的玩家，餘數留在卡上；但若翻出<strong>第二張相同災難</strong>，留在場上的玩家會<strong>失去本趟尚未收進帳篷的所有寶石</strong>！
+            </p>
+          </div>
+
+          <!-- 帳篷安全區 -->
+          <div class="rounded-2xl bg-turquoise-950/30 border border-turquoise-500/25 p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-bold text-turquoise-300 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-turquoise-400"></span>
+                帳篷內已安全寶藏區
+              </span>
+              <span class="text-xs px-2 py-0.5 rounded bg-turquoise-500/20 text-turquoise-200 font-medium">100% 安全</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              選擇「撤退回營」後，將帳篷外暫存與本輪分得的寶石收進帳篷，即使後續再發生災難也不會被沒收。只有<strong>單獨 1 人</strong>撤退才能抱走通道上的<strong>神器</strong>！
+            </p>
+          </div>
+
+          <!-- 勝利條件 -->
+          <div class="rounded-2xl bg-obsidian-900/80 border border-white/10 p-3.5 flex items-center justify-between gap-3">
+            <div class="text-xs sm:text-sm text-slate-300">
+              <strong class="text-incaGold-300">勝利條件：</strong>第 5 趟遠征結束後，帳篷內總分最高者獲勝（平手比神器數）。
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 核心魅力與概覽 -->
+  <section id="overview" class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5">
+    <div class="mb-8">
+      <span class="text-xs font-bold uppercase tracking-widest text-turquoise-400">Overview &amp; Design</span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">為什麼《印加寶藏》歷久彌新？</h2>
+      <p class="text-slate-400 mt-1.5 text-sm sm:text-base">規則簡單易懂、無玩家淘汰、心理博弈感十足，適合新手與老手同桌。</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="glass-card rounded-2xl p-5">
+        <div class="w-10 h-10 rounded-xl bg-incaGold-500/15 text-incaGold-300 flex items-center justify-center font-black text-lg mb-3.5">01</div>
+        <h3 class="font-bold text-white text-base mb-1.5">零淘汰機制</h3>
+        <p class="text-sm text-slate-300 leading-relaxed">即使遇到災難失去當趟暫存寶石，也不會被淘汰出局，下一趟遠征立刻重新出發。</p>
+      </div>
+      <div class="glass-card rounded-2xl p-5">
+        <div class="w-10 h-10 rounded-xl bg-turquoise-500/15 text-turquoise-300 flex items-center justify-center font-black text-lg mb-3.5">02</div>
+        <h3 class="font-bold text-white text-base mb-1.5">同步秘密抉擇</h3>
+        <p class="text-sm text-slate-300 leading-relaxed">每一步都要猜測他人是否會撤退：大家一起撤退會分掉餘數，獨自撤退則能獨吞神器！</p>
+      </div>
+      <div class="glass-card rounded-2xl p-5">
+        <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-300 flex items-center justify-center font-black text-lg mb-3.5">03</div>
+        <h3 class="font-bold text-white text-base mb-1.5">自然餘數與心理算計</h3>
+        <p class="text-sm text-slate-300 leading-relaxed">寶石平分時無法整除的餘數會留在卡上，累積成誘餌，吸引勇敢者繼續往前走。</p>
+      </div>
+      <div class="glass-card rounded-2xl p-5">
+        <div class="w-10 h-10 rounded-xl bg-rose-500/15 text-rose-300 flex items-center justify-center font-black text-lg mb-3.5">04</div>
+        <h3 class="font-bold text-white text-base mb-1.5">神器時機博弈</h3>
+        <p class="text-sm text-slate-300 leading-relaxed">通道上的神器價值不菲，但只要有 2 位以上玩家同時撤退，神器就會被留在神廟裡。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 配件與物件全解析（Objects） -->
+  <section id="objects" class="py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-incaGold-400">Game Components &amp; Objects</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">完整配件與物件（Objects）說明</h2>
+        <p class="text-slate-400 mt-1.5 text-sm sm:text-base">點擊下方分類標籤篩選，掌握每一種配件的屬性與狀態轉換。</p>
+      </div>
+
+      <!-- 物件分類 Tabs -->
+      <div class="flex flex-wrap gap-2" role="tablist" aria-label="配件物件分類">
+        <button data-obj-filter="all" class="obj-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-incaGold-500 text-obsidian-950 transition">全部物件</button>
+        <button data-obj-filter="player" class="obj-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold glass-panel text-slate-300 hover:text-white transition">玩家物件</button>
+        <button data-obj-filter="temple" class="obj-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold glass-panel text-slate-300 hover:text-white transition">神廟與牌堆</button>
+        <button data-obj-filter="resource" class="obj-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold glass-panel text-slate-300 hover:text-white transition">寶石與計分</button>
+      </div>
+    </div>
+
+    <div id="objects-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- 1. 帳篷 Tent -->
+      <article data-obj-cat="player" class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-turquoise-500/15 text-turquoise-300 border border-turquoise-500/30">玩家物件 · 安全保管</span>
+            <!-- SVG 帳篷 -->
+            <svg class="w-9 h-9 text-turquoise-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 20L12 4l9 16H3z"></path>
+              <path d="M12 12l-3 8h6l-3-8z"></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-2">帳篷（Tent）</h3>
+          <p class="text-sm text-slate-300 leading-relaxed mb-4">
+            每位玩家 1 座。它是你在遠征中唯一的<strong>絕對安全區</strong>。所有放進帳篷內的寶石與神器，在遊戲結束前都不會因災難而損失，且分數在終局前保持保密／各自保管。
+          </p>
+        </div>
+        <div class="pt-3 border-t border-white/10 text-xs text-slate-400 space-y-1">
+          <div>• <strong>存入時機：</strong>選擇「撤退回營」並完成當次分寶後，將暫存寶石放入帳篷。</div>
+          <div>• <strong>狀態特性：</strong>帳篷內寶石 = 已鎖定分數。</div>
+        </div>
+      </article>
+
+      <!-- 2. 行動選擇物（火把 / 營地） & 暫存區 -->
+      <article data-obj-cat="player" class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-incaGold-500/15 text-incaGold-300 border border-incaGold-500/30">玩家物件 · 抉擇與暫存</span>
+            <!-- SVG 火把 -->
+            <svg class="w-9 h-9 text-incaGold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M8 14l-4 6"></path>
+              <path d="M12 10l-4 4 6 6 4-4"></path>
+              <path d="M16 4c1.5 1.5 2 3.5 1 5.5-1.5-.5-3-1.5-3.5-3 .5-1.5 1.5-2 2.5-2.5z"></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-2">抉擇卡／指示物＆帳篷外暫存區</h3>
+          <p class="text-sm text-slate-300 leading-relaxed mb-4">
+            不同版本以「火把卡／營地卡」或「握拳藏寶石／攤手空拳」代表抉擇。遠征中分得的寶石會先放在<strong>帳篷外（面前）</strong>作為「未入帳暫存寶石」。
+          </p>
+        </div>
+        <div class="pt-3 border-t border-white/10 text-xs text-slate-400 space-y-1">
+          <div>• <strong>火把 / 繼續：</strong>留在通道，準備迎接下一張探索卡與平分寶石。</div>
+          <div>• <strong>營地 / 撤退：</strong>返回營地，把帳篷外暫存寶石安全收進帳篷。</div>
+        </div>
+      </article>
+
+      <!-- 3. 神廟卡 Temple Cards -->
+      <article data-obj-cat="temple" class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/30">神廟物件 · 5 趟遠征</span>
+            <!-- SVG 神廟拱門 -->
+            <svg class="w-9 h-9 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 21h18"></path>
+              <path d="M5 21V9l7-5 7 5v12"></path>
+              <path d="M10 21v-6a2 2 0 0 1 4 0v6"></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-2">神廟卡（Temple Cards · 共 5 張）</h3>
+          <p class="text-sm text-slate-300 leading-relaxed mb-4">
+            代表遊戲中依序進行的 <strong>5 趟遠征（第 1 趟至第 5 趟）</strong>。每次開始新遠征時，會翻開／揭示該回合對應的神器卡並洗入探索牌堆。
+          </p>
+        </div>
+        <div class="pt-3 border-t border-white/10 text-xs text-slate-400 space-y-1">
+          <div>• <strong>回合總數：</strong>完整打完第 5 趟神廟遠征即進入最終計分。</div>
+          <div>• <strong>用途：</strong>標示目前進度與每回合新增的神器。</div>
+        </div>
+      </article>
+
+      <!-- 4. 探索牌堆：寶藏卡與災難卡 -->
+      <article data-obj-cat="temple" class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-rose-500/15 text-rose-300 border border-rose-500/30">牌堆物件 · 寶藏＆災難</span>
+            <!-- SVG 警示/卡片 -->
+            <svg class="w-9 h-9 text-rose-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="4" y="3" width="16" height="18" rx="2"></rect>
+              <path d="M12 8v5"></path>
+              <circle cx="12" cy="16.5" r="0.8" fill="currentColor"></circle>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-2">探索牌堆（寶藏卡＋15 張災難卡）</h3>
+          <p class="text-sm text-slate-300 leading-relaxed mb-4">
+            包含提供寶石的<strong>寶藏卡</strong>（常見數值如 1, 2, 3, 4, 5, 7, 9, 11, 14 等，視版本配置）與 <strong>5 種災難各 3 張（共 15 張災難卡）</strong>：毒蛇、蜘蛛、木乃伊／落石／火 Trap／毒氣等。
+          </p>
+        </div>
+        <div class="pt-3 border-t border-white/10 text-xs text-slate-400 space-y-1">
+          <div>• <strong>第 1 次同種災難：</strong>僅作警示（可橫放辨識），不扣分也不結束遠征。</div>
+          <div>• <strong>第 2 次同種災難：</strong>觸發災難！在場者失去本趟帳篷外寶石，該災難卡移出遊戲，遠征結束。</div>
+        </div>
+      </article>
+
+      <!-- 5. 神器卡 Artifact Cards -->
+      <article data-obj-cat="temple" class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-incaGold-500/15 text-incaGold-300 border border-incaGold-500/30">高價值物件 · 5 或 10 分</span>
+            <!-- SVG 王冠/神器 -->
+            <svg class="w-9 h-9 text-incaGold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M2 18l2-11 5.5 5L12 5l2.5 7L20 7l2 11H2z"></path>
+              <path d="M2 21h20"></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-2">神器卡（Artifact Cards · 共 5 張）</h3>
+          <p class="text-sm text-slate-300 leading-relaxed mb-4">
+            每趟遠征加入 1 張神器。神廟通道上的神器<strong>只有「單獨 1 位玩家」撤退時才能拿走</strong>；若 2 人以上同時撤退，神器留在通道；若因災難結束遠征，未領取的神器會被移除。
+          </p>
+        </div>
+        <div class="pt-3 border-t border-white/10 text-xs text-slate-400 space-y-1">
+          <div>• <strong>前 3 張被領取的神器：</strong>各值 <strong class="text-incaGold-300">5 分</strong>。</div>
+          <div>• <strong>第 4 張及之後被領取的神器：</strong>各值 <strong class="text-incaGold-300">10 分</strong>。</div>
+        </div>
+      </article>
+
+      <!-- 6. 寶石標記 Gems / Treasures -->
+      <article data-obj-cat="resource" class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-turquoise-500/15 text-turquoise-300 border border-turquoise-500/30">計分資源 · 1 / 5 / 10 分</span>
+            <!-- SVG 寶石 -->
+            <svg class="w-9 h-9 text-turquoise-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="6 3 18 3 22 9 12 21 2 9 6 3"></polygon>
+              <path d="M2 9h20"></path>
+              <path d="M12 21l-4-12 4-6 4 6-4 12z"></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-2">寶石標記（綠松石・黑曜石・黃金）</h3>
+          <p class="text-sm text-slate-300 leading-relaxed mb-4">
+            寶石銀行提供三種面額的寶石，方便玩家在帳篷外暫存與帳篷內累計分數，也可隨時等值兌換找零：
+          </p>
+        </div>
+        <div class="grid grid-cols-3 gap-2 pt-2 text-center">
+          <div class="rounded-xl bg-turquoise-500/15 border border-turquoise-500/30 p-2.5">
+            <div class="w-3.5 h-3.5 rounded-full bg-turquoise-400 mx-auto mb-1"></div>
+            <div class="text-xs font-bold text-turquoise-200">綠松石</div>
+            <div class="text-sm font-black text-white">1 分</div>
+          </div>
+          <div class="rounded-xl bg-slate-700/40 border border-slate-400/30 p-2.5">
+            <div class="w-3.5 h-3.5 rounded-full bg-slate-200 mx-auto mb-1"></div>
+            <div class="text-xs font-bold text-slate-200">黑曜石</div>
+            <div class="text-sm font-black text-white">5 分</div>
+          </div>
+          <div class="rounded-xl bg-incaGold-500/15 border border-incaGold-500/35 p-2.5">
+            <div class="w-3.5 h-3.5 rounded-full bg-incaGold-400 mx-auto mb-1"></div>
+            <div class="text-xs font-bold text-incaGold-200">黃金</div>
+            <div class="text-sm font-black text-white">10 分</div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 完整流程探索器（Flows） -->
+  <section id="flows" class="py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5">
+    <div class="mb-8">
+      <span class="text-xs font-bold uppercase tracking-widest text-turquoise-400">Game Flows &amp; State Machine</span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">完整遊戲與遠征流程（Flows）</h2>
+      <p class="text-slate-400 mt-1.5 text-sm sm:text-base">選擇下方任一階段，檢視詳細執行步驟、分支條件與常見陷阱。</p>
+    </div>
+
+    <!-- 流程階段選擇器 -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mb-7" id="flow-tabs">
+      <button data-flow="setup" class="flow-tab-btn p-3 rounded-xl text-left transition border bg-incaGold-500 text-obsidian-950 border-incaGold-400 font-extrabold shadow-glowGold">
+        <div class="text-[11px] opacity-80">FLOW 1</div>
+        <div class="text-sm">遊戲設置</div>
+      </button>
+      <button data-flow="start-exp" class="flow-tab-btn p-3 rounded-xl text-left transition border glass-panel text-slate-200 border-white/10 hover:border-white/25 font-semibold">
+        <div class="text-[11px] text-turquoise-400">FLOW 2A</div>
+        <div class="text-sm">遠征開始</div>
+      </button>
+      <button data-flow="choice" class="flow-tab-btn p-3 rounded-xl text-left transition border glass-panel text-slate-200 border-white/10 hover:border-white/25 font-semibold">
+        <div class="text-[11px] text-turquoise-400">FLOW 2B</div>
+        <div class="text-sm">秘密抉擇</div>
+      </button>
+      <button data-flow="retreat" class="flow-tab-btn p-3 rounded-xl text-left transition border glass-panel text-slate-200 border-white/10 hover:border-white/25 font-semibold">
+        <div class="text-[11px] text-turquoise-400">FLOW 2C</div>
+        <div class="text-sm">撤退結算</div>
+      </button>
+      <button data-flow="advance" class="flow-tab-btn p-3 rounded-xl text-left transition border glass-panel text-slate-200 border-white/10 hover:border-white/25 font-semibold">
+        <div class="text-[11px] text-turquoise-400">FLOW 2D</div>
+        <div class="text-sm">翻牌深入</div>
+      </button>
+      <button data-flow="end-score" class="flow-tab-btn p-3 rounded-xl text-left transition border glass-panel text-slate-200 border-white/10 hover:border-white/25 font-semibold">
+        <div class="text-[11px] text-incaGold-300">FLOW 3 &amp; 4</div>
+        <div class="text-sm">換手與計分</div>
+      </button>
+    </div>
+
+    <!-- 流程詳情展示區 -->
+    <div id="flow-detail-panel" class="glass-card rounded-3xl p-6 sm:p-8 border border-white/10">
+      <!-- 由 JS 動態注入內容 -->
+    </div>
+  </section>
+
+  <!-- 互動規則模擬沙盒（Interactive Rule Simulator） -->
+  <section id="simulator" class="py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-incaGold-400">Interactive Sandbox</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">印加寶藏 · 互動規則模擬器</h2>
+        <p class="text-slate-400 mt-1.5 text-sm sm:text-base">
+          親自操作一場簡化的神廟探險！測試「寶石平分與餘數保留」、「1 人 vs 多人撤退拿神器」以及「第 2 張相同災難沒收暫存寶石」。
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button id="sim-reset-btn" type="button" class="px-4 py-2.5 rounded-xl glass-panel hover:bg-white/10 text-slate-200 text-sm font-semibold border border-white/15 transition">
+          重設模擬器
+        </button>
+        <button id="sim-new-exp-btn" type="button" class="px-4 py-2.5 rounded-xl bg-turquoise-500/20 hover:bg-turquoise-500/30 text-turquoise-300 text-sm font-bold border border-turquoise-500/40 transition">
+          開始下一趟遠征
+        </button>
+      </div>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-6">
+      <!-- 左側：遠征狀態與神廟通道（7 欄） -->
+      <div class="lg:col-span-7 space-y-6">
+        <!-- 遠征狀態列 -->
+        <div class="glass-panel rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 border border-white/10">
+          <div class="flex items-center gap-4">
+            <div class="px-3.5 py-2 rounded-xl bg-incaGold-500/15 border border-incaGold-500/30">
+              <div class="text-[11px] text-incaGold-300 font-semibold">目前遠征</div>
+              <div id="sim-exp-num" class="text-xl font-black text-white">第 1 / 5 趟</div>
+            </div>
+            <div>
+              <div class="text-xs text-slate-400">仍在通道中的探險者</div>
+              <div id="sim-active-count" class="text-lg font-extrabold text-turquoise-300">4 位玩家</div>
+            </div>
+          </div>
+
+          <div id="sim-status-badge" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+            探險進行中 — 請設定抉擇並翻牌或撤退
+          </div>
+        </div>
+
+        <!-- 神廟通道卡片展示 -->
+        <div class="glass-card rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-white text-base">神廟通道（已翻開卡牌）</h3>
+            <span class="text-xs text-slate-400">寶石卡餘數會留在卡上；神器需單獨撤退領取</span>
+          </div>
+
+          <div id="sim-path-cards" class="flex flex-wrap gap-3 min-h-[124px] p-3.5 rounded-2xl bg-obsidian-950/75 border border-white/5 items-center">
+            <!-- 動態渲染通道卡牌 -->
+          </div>
+
+          <!-- 快捷測試按鈕列 -->
+          <div class="pt-2 space-y-2.5">
+            <div class="text-xs font-semibold text-slate-400">翻開下一張探索卡（可指定或隨機）：</div>
+            <div class="flex flex-wrap gap-2">
+              <button id="sim-draw-random" type="button" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-incaGold-400 to-amber-500 text-obsidian-950 font-extrabold text-xs sm:text-sm shadow-glowGold hover:brightness-105 transition">
+                隨機翻開探索卡
+              </button>
+              <button id="sim-draw-treasure" type="button" class="px-3.5 py-2.5 rounded-xl bg-turquoise-500/15 hover:bg-turquoise-500/25 text-turquoise-300 border border-turquoise-500/35 font-semibold text-xs sm:text-sm transition">
+                + 寶藏卡 (7分)
+              </button>
+              <button id="sim-draw-artifact" type="button" class="px-3.5 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/35 font-semibold text-xs sm:text-sm transition">
+                + 神器卡
+              </button>
+              <button id="sim-draw-snake" type="button" class="px-3.5 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/35 font-semibold text-xs sm:text-sm transition">
+                + 毒蛇災難卡
+              </button>
+              <button id="sim-draw-spider" type="button" class="px-3.5 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/35 font-semibold text-xs sm:text-sm transition">
+                + 蜘蛛災難卡
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 玩家抉擇與帳篷面板 -->
+        <div class="glass-card rounded-2xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-white text-base">探險者狀態與本步抉擇</h3>
+              <p class="text-xs text-slate-400">切換每位玩家本步要「繼續（火把）」或「撤退（營地）」，然後點擊下方「執行撤退結算」。</p>
+            </div>
+            <button id="sim-resolve-retreat" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-extrabold text-xs sm:text-sm transition">
+              執行「撤退」玩家結算
+            </button>
+          </div>
+
+          <div id="sim-players-grid" class="grid sm:grid-cols-2 gap-3.5">
+            <!-- 動態渲染 4 位玩家 -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 右側：即時事件紀錄與規則解說（5 欄） -->
+      <div class="lg:col-span-5 space-y-6">
+        <div class="glass-card rounded-2xl p-5 flex flex-col h-[540px]">
+          <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-3">
+            <div>
+              <h3 class="font-bold text-white text-base">事件與規則結算紀錄</h3>
+              <p class="text-xs text-slate-400">即時顯示除法餘數、神器歸屬與災難判定</p>
+            </div>
+            <span id="sim-claimed-artifacts-badge" class="text-xs px-2.5 py-1 rounded-lg bg-incaGold-500/15 text-incaGold-300 border border-incaGold-500/30 font-semibold">
+              已領神器：0 張
+            </span>
+          </div>
+
+          <div id="sim-log" class="flex-1 overflow-y-auto space-y-2.5 pr-1 text-xs sm:text-sm">
+            <!-- 動態紀錄 -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 常見易錯規則與實戰建議 -->
+  <section id="edge-cases" class="py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5 mb-10">
+    <div class="mb-8">
+      <span class="text-xs font-bold uppercase tracking-widest text-rose-400">Rules Pitfalls &amp; Pro Tips</span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">新手最容易搞錯的 5 大規則</h2>
+      <p class="text-slate-400 mt-1.5 text-sm sm:text-base">避開這些細節，就能完整體驗《印加寶藏》最精妙的平衡設計。</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div class="glass-card rounded-2xl p-5 border-l-4 border-l-rose-400">
+        <h3 class="font-bold text-white mb-2">1. 只有「第 2 張相同災難」才危險</h3>
+        <p class="text-sm text-slate-300 leading-relaxed">
+          第一張毒蛇出現時，只是警告（可橫放辨識），<strong>不會失去寶石</strong>，也不會結束遠征。只有同一種災難第二次出現時，才會觸發災難並讓在場玩家失去本趟帳篷外寶石。
+        </p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 border-l-4 border-l-incaGold-400">
+        <h3 class="font-bold text-white mb-2">2. 多人同時撤退拿不到神器</h3>
+        <p class="text-sm text-slate-300 leading-relaxed">
+          通道上的神器卡，必須在某一步中<strong>「恰好只有 1 位玩家」選擇撤退</strong>才能拿走。如果同時有 2 位以上玩家撤退，神器會繼續留在通道上。
+        </p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 border-l-4 border-l-turquoise-400">
+        <h3 class="font-bold text-white mb-2">3. 寶石餘數留在卡上，而非銀行</h3>
+        <p class="text-sm text-slate-300 leading-relaxed">
+          例如 5 顆寶石分給 3 位在場玩家，每人拿 1 顆，剩下的 <strong>2 顆留在該張寶藏卡上</strong>。若之後有人撤退，通道上殘留的寶石也會先平分給撤退者（同樣留餘數）。
+        </p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 border-l-4 border-l-amber-400">
+        <h3 class="font-bold text-white mb-2">4. 帳篷內外寶石嚴格區分</h3>
+        <p class="text-sm text-slate-300 leading-relaxed">
+          遠征中拿到的寶石先放帳篷外，只有「撤退回營」才能放進帳篷。被災難擊中時，<strong>帳篷內的寶石完全安全</strong>，只有帳篷外的暫存寶石會歸零。
+        </p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 border-l-4 border-l-purple-400">
+        <h3 class="font-bold text-white mb-2">5. 神器分值是依「被拿走順序」計算</h3>
+        <p class="text-sm text-slate-300 leading-relaxed">
+          整場遊戲被玩家成功帶回帳篷的前 3 張神器各算 <strong>5 分</strong>，從第 4 張起（含第 4、第 5 張）每張算 <strong>10 分</strong>，而不是依遠征回合數決定。
+        </p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 border-l-4 border-l-emerald-400">
+        <h3 class="font-bold text-white mb-2">6. 平手比神器，再平手共享榮耀</h3>
+        <p class="text-sm text-slate-300 leading-relaxed">
+          5 趟遠征結束後結算總分，最高分獲勝；若總分相同，則比較<strong>擁有的神器卡數量</strong>；若仍相同，則並列冠軍或再來一局決勝負。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 bg-obsidian-950/90 py-8 px-4 sm:px-6 lg:px-8 text-center text-xs sm:text-sm text-slate-400">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div>《印加寶藏（Incan Gold）》互動式規則教學與模擬器 · 繁體中文版</div>
+      <div>提示：若所在版本對餘數分配或神器加入時機有微調，可依桌遊說明書微調。</div>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * 印加寶藏 Incan Gold 互動教學與模擬器邏輯
+     * 包含：
+     * 1. 行動版選單切換
+     * 2. 配件物件分類篩選
+     * 3. 完整流程（Flows）探索器資料與渲染
+     * 4. 互動式規則模擬器（寶石平分/餘數、1人vs多人撤退神器、災難第1次/第2次判定、5趟遠征與計分）
+     */
+
+    // ==========================================
+    // 1. 行動版導覽選單
+    // ==========================================
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+    }
+
+    // ==========================================
+    // 2. 配件物件分類篩選
+    // ==========================================
+    const filterButtons = document.querySelectorAll('.obj-filter-btn');
+    const objectCards = document.querySelectorAll('#objects-grid > article');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-obj-filter');
+
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-incaGold-500', 'text-obsidian-950', 'font-bold');
+          b.classList.add('glass-panel', 'text-slate-300', 'font-semibold');
+        });
+        btn.classList.remove('glass-panel', 'text-slate-300', 'font-semibold');
+        btn.classList.add('bg-incaGold-500', 'text-obsidian-950', 'font-bold');
+
+        objectCards.forEach(card => {
+          const cat = card.getAttribute('data-obj-cat');
+          if (filter === 'all' || cat === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // ==========================================
+    // 3. 完整流程（Flows）探索器
+    // ==========================================
+    const FLOW_DATA = {
+      'setup': {
+        badge: 'FLOW 1 · 遊戲設置流程',
+        title: '準備神廟、帳篷與探索牌堆',
+        subtitle: '在開始第 1 趟遠征前完成所有物件擺放與牌堆洗混。',
+        steps: [
+          {
+            step: '步驟 1',
+            heading: '發放玩家物件',
+            desc: '每位玩家拿取 1 座「帳篷」放在面前作為安全區，並準備各自的行動選擇物（火把卡/營地卡或握拳/攤手指示）。'
+          },
+          {
+            step: '步驟 2',
+            heading: '排列神廟卡與神器卡',
+            desc: '將 5 張神廟卡依序排好代表 5 趟遠征；5 張神器卡洗混後備用（每趟遠征開始時加入 1 張至探索牌堆）。'
+          },
+          {
+            step: '步驟 3',
+            heading: '洗混探索牌堆與擺放寶石銀行',
+            desc: '將寶藏卡與 15 張災難卡（5 種災難各 3 張）洗混成探索牌堆；綠松石（1分）、黑曜石（5分）、黃金（10分）放於中央作為寶石銀行。'
+          },
+          {
+            step: '步驟 4',
+            heading: '決定起始玩家／探險隊長',
+            desc: '隨機決定一位玩家持有起始標記，負責翻牌與協助確認平分計算，每趟遠征結束後順時針傳遞。'
+          }
+        ],
+        tip: '小提醒：每趟遠征開始前，上一趟被翻開的寶藏卡與災難卡會放回探索牌堆重洗（但「第 2 次出現並觸發的災難卡」會永久移出遊戲，不會再洗回來！）。'
+      },
+      'start-exp': {
+        badge: 'FLOW 2A · 遠征開始流程',
+        title: '揭示本趟神器並展開新通道',
+        subtitle: '共進行 5 趟遠征，每趟都是一次獨立的冒險循環。',
+        steps: [
+          {
+            step: '步驟 1',
+            heading: '加入該趟遠征的神器卡',
+            desc: '將 1 張神器卡加入探索牌堆並洗混（若上一趟有未領取的神器，先依規則移除，再加入本趟新神器）。'
+          },
+          {
+            step: '步驟 2',
+            heading: '全員進入神廟',
+            desc: '所有玩家本趟初始皆處於「在神廟內」狀態，帳篷外暫存寶石歸零，神廟通道初始為空。'
+          }
+        ],
+        tip: '隨著遠征推進，牌堆中能抽到的神器逐漸增加，但災難卡也會因先前被移出而改變機率分佈，局勢會越來越刺激！'
+      },
+      'choice': {
+        badge: 'FLOW 2B · 秘密抉擇階段',
+        title: '同步決定「繼續深入」或「撤退回營」',
+        subtitle: '所有仍在神廟內的玩家必須同時、秘密做出選擇。',
+        steps: [
+          {
+            step: '步驟 1',
+            heading: '秘密決定行動',
+            desc: '仍在神廟內的玩家在心中決定（或扣住對應卡牌／握緊拳頭）：要「繼續深入（火把）」還是「撤退回營（營地）」。'
+          },
+          {
+            step: '步驟 2',
+            heading: '同步公開抉擇',
+            desc: '大家準備好後同時亮出選擇。已於先前回合撤退的玩家本趟不再參與抉擇與翻牌。'
+          }
+        ],
+        tip: '心理戰關鍵：如果你猜測大家都會繼續，撤退可能讓你獨自抱走神器；但若大家都在等別人撤退，可能最後一起撞上第二張災難！'
+      },
+      'retreat': {
+        badge: 'FLOW 2C · 撤退結算流程',
+        title: '安全回營、平分殘留寶石與神器歸屬',
+        subtitle: '只要有 1 位以上玩家選擇撤退，先結算撤退者的收穫。',
+        steps: [
+          {
+            step: '步驟 1',
+            heading: '平分通道與卡片上殘留的寶石',
+            desc: '將目前通道上各張卡牌殘留的寶石加總，平均分給「本次選擇撤退的玩家」（無條件捨去），除不盡的餘數仍留在原卡上。'
+          },
+          {
+            step: '步驟 2',
+            heading: '判定神器歸屬（關鍵！）',
+            desc: '若「僅有 1 位玩家」在本次撤退，該玩家可以拿走通道上目前所有的神器卡；若「2 位以上玩家」同時撤退，神器卡留在通道上不分配。'
+          },
+          {
+            step: '步驟 3',
+            heading: '寶石與神器入帳篷',
+            desc: '撤退玩家將自己帳篷外暫存的寶石、剛分得的寶石（及拿到的神器）全部收進「帳篷內」，轉為安全分數，本趟不再行動。'
+          }
+        ],
+        tip: '注意：撤退玩家在本趟遠征已經結束，之後即使留在神廟的玩家遇到災難，撤退者的帳篷內寶石也完全不受影響。'
+      },
+      'advance': {
+        badge: 'FLOW 2D · 深入與翻牌流程',
+        title: '翻開下一張探索卡並結算效果',
+        subtitle: '若仍有玩家選擇「繼續深入」，翻開探索牌堆最上方 1 張卡排入通道。',
+        steps: [
+          {
+            step: '寶藏卡',
+            heading: '平分寶石，餘數留卡',
+            desc: '將卡片上的寶石平均分給「仍在神廟內的玩家」（向下取整），每人拿到的放至各自「帳篷外暫存區」，除不盡的餘數留在該寶藏卡上。'
+          },
+          {
+            step: '神器卡',
+            heading: '留在通道等待單獨撤退者',
+            desc: '神器卡暫時放在通道上，不立刻分給任何人，等待未來某一步有「單獨 1 位玩家」撤退時被拿走。'
+          },
+          {
+            step: '災難卡',
+            heading: '第一次警示；第二次觸發災難',
+            desc: '若通道上尚未出現過此種災難，僅作警示並繼續；若通道上「已出現過相同種類災難」，則觸發災難：在場玩家失去本趟帳篷外寶石，通道未領取神器移除，該張第二張災難卡移出遊戲，本趟遠征立即結束。'
+          }
+        ],
+        tip: '當所有玩家都已撤退，或因第二張相同災難提前結束時，本趟遠征即告結束。'
+      },
+      'end-score': {
+        badge: 'FLOW 3 & 4 · 換手與最終計分流程',
+        title: '推進遠征、傳遞隊長與終局算分',
+        subtitle: '完成全部 5 趟遠征後，揭曉最終印加寶藏霸主。',
+        steps: [
+          {
+            step: '換手推進',
+            heading: '進入下一趟遠征（第 1 → 5 趟）',
+            desc: '將起始玩家標記傳給下一位玩家，重整牌堆（保留被移出的第二張災難卡），開始下一趟遠征直到第 5 趟結束。'
+          },
+          {
+            step: '終局計分',
+            heading: '計算帳篷內所有寶石與神器',
+            desc: '綠松石 = 1 分、黑曜石 = 5 分、黃金 = 10 分；帳篷內前 3 張神器各 5 分，第 4 張起各 10 分。'
+          },
+          {
+            step: '判定勝負',
+            heading: '最高分獲勝',
+            desc: '總分最高者獲勝；若最高分平手，則比較神器卡數量較多者獲勝；若仍相同則平手。'
+          }
+        ],
+        tip: '實戰小技巧：第 4、第 5 趟遠征時，神器價值已升至 10 分，且場上累積的餘數寶石往往很可觀，適時見好就收往往能逆轉勝！'
+      }
+    };
+
+    const flowTabButtons = document.querySelectorAll('.flow-tab-btn');
+    const flowDetailPanel = document.getElementById('flow-detail-panel');
+
+    function renderFlowDetail(flowKey) {
+      const data = FLOW_DATA[flowKey];
+      if (!data || !flowDetailPanel) return;
+
+      flowTabButtons.forEach(btn => {
+        const active = btn.getAttribute('data-flow') === flowKey;
+        if (active) {
+          btn.className = 'flow-tab-btn p-3 rounded-xl text-left transition border bg-incaGold-500 text-obsidian-950 border-incaGold-400 font-extrabold shadow-glowGold';
+        } else {
+          btn.className = 'flow-tab-btn p-3 rounded-xl text-left transition border glass-panel text-slate-200 border-white/10 hover:border-white/25 font-semibold';
+        }
+      });
+
+      const stepsHtml = data.steps.map(s => `
+        <div class="rounded-2xl bg-obsidian-950/70 border border-white/10 p-4 space-y-1.5">
+          <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded bg-turquoise-500/15 text-turquoise-300 border border-turquoise-500/25">${s.step}</span>
+          <h4 class="font-bold text-white text-base">${s.heading}</h4>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${s.desc}</p>
+        </div>
+      `).join('');
+
+      flowDetailPanel.innerHTML = `
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-4">
+            <div>
+              <span class="text-xs font-bold text-incaGold-400 tracking-wider uppercase">${data.badge}</span>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-white mt-1">${data.title}</h3>
+              <p class="text-sm text-slate-400 mt-0.5">${data.subtitle}</p>
+            </div>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            ${stepsHtml}
+          </div>
+          <div class="rounded-2xl bg-incaGold-500/10 border border-incaGold-500/25 p-4 text-xs sm:text-sm text-incaGold-200 leading-relaxed">
+            ${data.tip}
+          </div>
+        </div>
+      `;
+    }
+
+    flowTabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        renderFlowDetail(btn.getAttribute('data-flow'));
+      });
+    });
+
+    // 預設顯示 FLOW 1
+    renderFlowDetail('setup');
+
+    // ==========================================
+    // 4. 互動規則模擬器（Simulator）
+    // ==========================================
+    const HAZARD_TYPES = {
+      snake: { name: '毒蛇', icon: '🐍' },
+      spider: { name: '蜘蛛', icon: '🕷️' }
+    };
+
+    const simState = {
+      expedition: 1,
+      maxExpeditions: 5,
+      expeditionEnded: false,
+      claimedArtifactsCount: 0, // 全場已成功領取的神器數（前3張5分，第4張起10分）
+      pathCards: [], // { kind: 'treasure' | 'artifact' | 'hazard', gems?: number, remainder?: number, hazardType?: string, isSecond?: boolean, label: string }
+      players: [
+        { id: 1, name: '探險者 A', tentGems: 0, tentArtifacts: 0, tempGems: 0, inTemple: true, choice: 'torch' },
+        { id: 2, name: '探險者 B', tentGems: 0, tentArtifacts: 0, tempGems: 0, inTemple: true, choice: 'torch' },
+        { id: 3, name: '探險者 C', tentGems: 0, tentArtifacts: 0, tempGems: 0, inTemple: true, choice: 'torch' },
+        { id: 4, name: '探險者 D', tentGems: 0, tentArtifacts: 0, tempGems: 0, inTemple: true, choice: 'torch' }
+      ],
+      logs: []
+    };
+
+    function addLog(msg, tone = 'info') {
+      simState.logs.unshift({ msg, tone, time: new Date().toLocaleTimeString('zh-Hant', { hour12: false, minute: '2-digit', second: '2-digit' }) });
+    }
+
+    function getActivePlayers() {
+      return simState.players.filter(p => p.inTemple);
+    }
+
+    function resetSimulation() {
+      simState.expedition = 1;
+      simState.expeditionEnded = false;
+      simState.claimedArtifactsCount = 0;
+      simState.pathCards = [];
+      simState.logs = [];
+      simState.players.forEach(p => {
+        p.tentGems = 0;
+        p.tentArtifacts = 0;
+        p.tempGems = 0;
+        p.inTemple = true;
+        p.choice = 'torch';
+      });
+      addLog('模擬器已重設，歡迎來到第 1 趟神廟遠征！4 位探險者皆在神廟內。', 'gold');
+      renderSim();
+    }
+
+    function startNextExpedition() {
+      if (simState.expedition >= simState.maxExpeditions) {
+        // 計算最終分數
+        const scoreSummary = simState.players.map(p => {
+          // 簡化示範：依目前總領取數估算神器平均或逐張計分
+          const total = p.tentGems + p.tentArtifacts * 5;
+          return `${p.name}：${total} 分（寶石 ${p.tentGems}、神器 ${p.tentArtifacts} 張）`;
+        }).join('｜');
+        addLog(`已完成全部 5 趟遠征！最終結算：${scoreSummary}`, 'gold');
+        renderSim();
+        return;
+      }
+
+      simState.expedition += 1;
+      simState.expeditionEnded = false;
+      simState.pathCards = [];
+      simState.players.forEach(p => {
+        p.tempGems = 0;
+        p.inTemple = true;
+        p.choice = 'torch';
+      });
+      addLog(`=== 第 ${simState.expedition} 趟遠征開始！通道清空，全員重新進入神廟 ===`, 'gold');
+      renderSim();
+    }
+
+    function drawCard(forcedType = null) {
+      if (simState.expeditionEnded) {
+        addLog('本趟遠征已結束！請點擊「開始下一趟遠征」或「重設模擬器」。', 'warn');
+        renderSim();
+        return;
+      }
+
+      const active = getActivePlayers();
+      if (active.length === 0) {
+        simState.expeditionEnded = true;
+        addLog('所有玩家都已撤退回營，本趟遠征結束。', 'info');
+        renderSim();
+        return;
+      }
+
+      // 決定卡牌類型
+      let type = forcedType;
+      if (!type) {
+        const roll = Math.random();
+        if (roll < 0.5) type = 'treasure';
+        else if (roll < 0.72) type = 'artifact';
+        else if (roll < 0.86) type = 'snake';
+        else type = 'spider';
+      }
+
+      if (type === 'treasure') {
+        const pool = [3, 5, 7, 9, 11];
+        const gems = pool[Math.floor(Math.random() * pool.length)];
+        const share = Math.floor(gems / active.length);
+        const remainder = gems % active.length;
+
+        active.forEach(p => {
+          p.tempGems += share;
+        });
+
+        simState.pathCards.push({
+          kind: 'treasure',
+          label: `寶藏卡 ${gems} 分`,
+          gems,
+          remainder
+        });
+
+        addLog(
+          `翻開【寶藏卡 ${gems} 分】：${active.length} 位在場玩家每人分得 ${share} 分（放帳篷外暫存），餘數 ${remainder} 分留在卡上。`,
+          'turquoise'
+        );
+      } else if (type === 'artifact') {
+        simState.pathCards.push({
+          kind: 'artifact',
+          label: '古老神器卡',
+          claimed: false
+        });
+        addLog('翻開【古老神器卡】：留在神廟通道上，等待「單獨 1 位玩家」撤退時領取！', 'gold');
+      } else {
+        // 災難卡（snake 或 spider）
+        const hInfo = HAZARD_TYPES[type];
+        const alreadyExists = simState.pathCards.some(c => c.kind === 'hazard' && c.hazardType === type);
+
+        if (!alreadyExists) {
+          simState.pathCards.push({
+            kind: 'hazard',
+            hazardType: type,
+            isSecond: false,
+            label: `${hInfo.icon} ${hInfo.name}（第1次）`
+          });
+          addLog(`翻開【${hInfo.name}災難卡（第 1 次）】：僅作警示，目前安全，遠征繼續！`, 'warn');
+        } else {
+          // 第二次出現相同災難 -> 觸發災難！
+          const lostSummary = active.map(p => {
+            const lost = p.tempGems;
+            p.tempGems = 0;
+            return `${p.name} 失去 ${lost} 分`;
+          }).join('、');
+
+          // 移除通道上未領取的神器
+          const removedArtifacts = simState.pathCards.filter(c => c.kind === 'artifact' && !c.claimed).length;
+          simState.pathCards = simState.pathCards.filter(c => !(c.kind === 'artifact' && !c.claimed));
+
+          simState.pathCards.push({
+            kind: 'hazard',
+            hazardType: type,
+            isSecond: true,
+            label: `${hInfo.icon} ${hInfo.name}（第2次·觸發！）`
+          });
+
+          simState.expeditionEnded = true;
+          addLog(
+            `💥【${hInfo.name}災難第 2 次出現】！留在神廟的玩家失去本趟帳篷外寶石（${lostSummary}）${removedArtifacts > 0 ? `，通道上 ${removedArtifacts} 張神器移除` : ''}，本趟遠征立即結束！`,
+            'danger'
+          );
+        }
+      }
+
+      renderSim();
+    }
+
+    function resolveRetreat() {
+      if (simState.expeditionEnded) {
+        addLog('本趟遠征已結束，無法再執行撤退結算。', 'warn');
+        renderSim();
+        return;
+      }
+
+      const active = getActivePlayers();
+      const retreating = active.filter(p => p.choice === 'camp');
+
+      if (retreating.length === 0) {
+        addLog('目前沒有在神廟內的玩家選擇「撤退（營地）」。若要繼續冒險，請翻開下一張探索卡！', 'info');
+        renderSim();
+        return;
+      }
+
+      // 1. 計算通道上各張寶藏卡殘留餘數並平分給撤退者
+      let totalDistributedRemainder = 0;
+      simState.pathCards.forEach(card => {
+        if (card.kind === 'treasure' && card.remainder > 0) {
+          const rShare = Math.floor(card.remainder / retreating.length);
+          const newRem = card.remainder % retreating.length;
+          if (rShare > 0) {
+            retreating.forEach(p => {
+              p.tempGems += rShare;
+            });
+            totalDistributedRemainder += rShare * retreating.length;
+          }
+          card.remainder = newRem;
+        }
+      });
+
+      // 2. 判定神器歸屬：僅 1 位玩家撤退才能拿走通道上所有神器
+      let artifactMsg = '';
+      const unclaimedArtifacts = simState.pathCards.filter(c => c.kind === 'artifact' && !c.claimed);
+      if (unclaimedArtifacts.length > 0) {
+        if (retreating.length === 1) {
+          const soloPlayer = retreating[0];
+          soloPlayer.tentArtifacts += unclaimedArtifacts.length;
+          simState.claimedArtifactsCount += unclaimedArtifacts.length;
+          // 從通道移除已被領取的神器
+          simState.pathCards = simState.pathCards.filter(c => !(c.kind === 'artifact' && !c.claimed));
+          artifactMsg = `；【單獨撤退】${soloPlayer.name} 成功拿走通道上 ${unclaimedArtifacts.length} 張神器！`;
+        } else {
+          artifactMsg = `；因有 ${retreating.length} 位玩家同時撤退，通道上 ${unclaimedArtifacts.length} 張神器留在原處。`;
+        }
+      }
+
+      // 3. 將撤退者帳篷外暫存寶石收進帳篷，並標記離開神廟
+      const savedList = retreating.map(p => {
+        const secured = p.tempGems;
+        p.tentGems += secured;
+        p.tempGems = 0;
+        p.inTemple = false;
+        return `${p.name} 存入 ${secured} 分`;
+      });
+
+      addLog(
+        `🏕️ 撤退結算（${retreating.map(p => p.name).join('、')}）：${totalDistributedRemainder > 0 ? `分得通道餘數共 ${totalDistributedRemainder} 分，` : ''}${savedList.join('、')}${artifactMsg}`,
+        'success'
+      );
+
+      if (getActivePlayers().length === 0) {
+        simState.expeditionEnded = true;
+        addLog('所有探險者皆已返回營地，本趟遠征圓滿結束！', 'gold');
+      }
+
+      renderSim();
+    }
+
+    function renderSim() {
+      const expNumEl = document.getElementById('sim-exp-num');
+      const activeCountEl = document.getElementById('sim-active-count');
+      const statusBadgeEl = document.getElementById('sim-status-badge');
+      const pathCardsEl = document.getElementById('sim-path-cards');
+      const playersGridEl = document.getElementById('sim-players-grid');
+      const logEl = document.getElementById('sim-log');
+      const claimedBadgeEl = document.getElementById('sim-claimed-artifacts-badge');
+
+      const active = getActivePlayers();
+      expNumEl.textContent = `第 ${simState.expedition} / ${simState.maxExpeditions} 趟`;
+      activeCountEl.textContent = `${active.length} 位玩家`;
+      claimedBadgeEl.textContent = `已領神器：${simState.claimedArtifactsCount} 張`;
+
+      if (simState.expeditionEnded) {
+        statusBadgeEl.textContent = '本趟遠征已結束';
+        statusBadgeEl.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30';
+      } else {
+        statusBadgeEl.textContent = '探險進行中';
+        statusBadgeEl.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+      }
+
+      // 渲染通道卡牌
+      if (simState.pathCards.length === 0) {
+        pathCardsEl.innerHTML = `<div class="w-full text-center text-xs sm:text-sm text-slate-500 py-4">通道目前沒有卡牌 — 點擊上方按鈕翻開第一張探索卡</div>`;
+      } else {
+        pathCardsEl.innerHTML = simState.pathCards.map((c, idx) => {
+          if (c.kind === 'treasure') {
+            return `
+              <div class="w-28 sm:w-32 rounded-xl bg-turquoise-950/50 border border-turquoise-400/35 p-3 flex flex-col justify-between shrink-0">
+                <div class="text-[11px] font-bold text-turquoise-300">#${idx + 1} 寶藏卡</div>
+                <div class="text-base font-black text-white my-1">${c.gems} 分</div>
+                <div class="text-[11px] text-amber-300 font-semibold">卡上餘數：${c.remainder}</div>
+              </div>
+            `;
+          }
+          if (c.kind === 'artifact') {
+            return `
+              <div class="w-28 sm:w-32 rounded-xl bg-incaGold-950/50 border border-incaGold-400/40 p-3 flex flex-col justify-between shrink-0">
+                <div class="text-[11px] font-bold text-incaGold-300">#${idx + 1} 神器卡</div>
+                <div class="text-sm font-black text-incaGold-200 my-1">👑 神器</div>
+                <div class="text-[11px] text-slate-300">單獨撤退可拿</div>
+              </div>
+            `;
+          }
+          return `
+            <div class="w-28 sm:w-32 rounded-xl ${c.isSecond ? 'bg-rose-950/70 border-rose-500' : 'bg-rose-950/35 border-rose-500/35'} border p-3 flex flex-col justify-between shrink-0">
+              <div class="text-[11px] font-bold text-rose-300">#${idx + 1} 災難卡</div>
+              <div class="text-sm font-black text-white my-1">${c.label}</div>
+              <div class="text-[11px] ${c.isSecond ? 'text-rose-300 font-bold' : 'text-slate-400'}">${c.isSecond ? '已觸發結束' : '首次警示'}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // 渲染玩家卡片
+      playersGridEl.innerHTML = simState.players.map(p => {
+        const disabled = !p.inTemple || simState.expeditionEnded;
+        return `
+          <div class="rounded-2xl bg-obsidian-950/75 border ${p.inTemple ? 'border-white/10' : 'border-slate-700/50 opacity-75'} p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-white text-sm">${p.name}</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-full font-semibold ${p.inTemple ? 'bg-turquoise-500/15 text-turquoise-300' : 'bg-slate-700/60 text-slate-300'}">
+                ${p.inTemple ? '在神廟中' : '已回營'}
+              </span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 text-center bg-obsidian-900/90 rounded-xl p-2.5 border border-white/5">
+              <div>
+                <div class="text-[10px] text-slate-400">帳篷外暫存</div>
+                <div class="text-sm font-extrabold text-amber-300">${p.tempGems}</div>
+              </div>
+              <div>
+                <div class="text-[10px] text-slate-400">帳篷內安全</div>
+                <div class="text-sm font-extrabold text-turquoise-300">${p.tentGems}</div>
+              </div>
+              <div>
+                <div class="text-[10px] text-slate-400">帳篷神器</div>
+                <div class="text-sm font-extrabold text-incaGold-300">${p.tentArtifacts}</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                data-sim-choice="${p.id}:torch"
+                ${disabled ? 'disabled' : ''}
+                class="sim-choice-btn py-2 px-2.5 rounded-xl text-xs font-bold border transition ${p.choice === 'torch' ? 'bg-incaGold-500 text-obsidian-950 border-incaGold-400' : 'bg-white/5 text-slate-300 border-white/10 hover:bg-white/10'} disabled:opacity-40 disabled:cursor-not-allowed"
+              >
+                🔥 繼續 (火把)
+              </button>
+              <button
+                type="button"
+                data-sim-choice="${p.id}:camp"
+                ${disabled ? 'disabled' : ''}
+                class="sim-choice-btn py-2 px-2.5 rounded-xl text-xs font-bold border transition ${p.choice === 'camp' ? 'bg-turquoise-400 text-obsidian-950 border-turquoise-300' : 'bg-white/5 text-slate-300 border-white/10 hover:bg-white/10'} disabled:opacity-40 disabled:cursor-not-allowed"
+              >
+                ⛺ 撤退 (營地)
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 綁定玩家抉擇按鈕
+      document.querySelectorAll('.sim-choice-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const [idStr, choice] = btn.getAttribute('data-sim-choice').split(':');
+          const player = simState.players.find(pl => pl.id === Number(idStr));
+          if (player && player.inTemple && !simState.expeditionEnded) {
+            player.choice = choice;
+            renderSim();
+          }
+        });
+      });
+
+      // 渲染事件紀錄
+      const toneMap = {
+        info: 'border-slate-600/50 bg-obsidian-900/70 text-slate-200',
+        gold: 'border-incaGold-500/40 bg-incaGold-950/30 text-incaGold-200',
+        turquoise: 'border-turquoise-500/40 bg-turquoise-950/30 text-turquoise-200',
+        success: 'border-emerald-500/40 bg-emerald-950/30 text-emerald-200',
+        warn: 'border-amber-500/40 bg-amber-950/30 text-amber-200',
+        danger: 'border-rose-500/50 bg-rose-950/40 text-rose-200 font-medium'
+      };
+
+      logEl.innerHTML = simState.logs.map(item => `
+        <div class="rounded-xl border p-3 ${toneMap[item.tone] || toneMap.info}">
+          <div class="text-[10px] opacity-70 mb-0.5">${item.time}</div>
+          <div class="leading-relaxed">${item.msg}</div>
+        </div>
+      `).join('');
+    }
+
+    // 綁定模擬器控制按鈕
+    document.getElementById('sim-reset-btn').addEventListener('click', resetSimulation);
+    document.getElementById('sim-new-exp-btn').addEventListener('click', startNextExpedition);
+    document.getElementById('sim-draw-random').addEventListener('click', () => drawCard(null));
+    document.getElementById('sim-draw-treasure').addEventListener('click', () => drawCard('treasure'));
+    document.getElementById('sim-draw-artifact').addEventListener('click', () => drawCard('artifact'));
+    document.getElementById('sim-draw-snake').addEventListener('click', () => drawCard('snake'));
+    document.getElementById('sim-draw-spider').addEventListener('click', () => drawCard('spider'));
+    document.getElementById('sim-resolve-retreat').addEventListener('click', resolveRetreat);
+
+    // 初始化模擬器
+    resetSimulation();
+  </script>
+</body>
+</html>
