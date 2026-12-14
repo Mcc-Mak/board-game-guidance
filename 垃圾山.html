@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>垃圾山 Ab in die Tonne — 現代化互動規則與物件指南</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', '"Inter"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            cardboard: '#F5EFE4',
+            kraft: '#E6DCC8',
+            binSlate: '#1E293B',
+            binDark: '#0F172A',
+            hazard: '#F59E0B',
+            spillCoral: '#EF4444',
+            taskEmerald: '#10B981',
+          },
+          boxShadow: {
+            tactile: '0 6px 0 rgba(15, 23, 42, 0.14), 0 12px 24px rgba(15, 23, 42, 0.08)',
+            tactileSm: '0 3px 0 rgba(15, 23, 42, 0.14), 0 4px 10px rgba(15, 23, 42, 0.06)',
+            tactileActive: '0 2px 0 rgba(15, 23, 42, 0.18), 0 4px 8px rgba(15, 23, 42, 0.08)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Tactile urban landfill / modern tabletop texture & subtle animations */
+    body {
+      background-color: #f5efe4;
+      background-image:
+        radial-gradient(rgba(30, 41, 59, 0.06) 1px, transparent 0),
+        radial-gradient(rgba(245, 158, 11, 0.07) 1px, transparent 0);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    .hazard-stripe {
+      background: repeating-linear-gradient(
+        -45deg,
+        #f59e0b,
+        #f59e0b 10px,
+        #1e293b 10px,
+        #1e293b 20px
+      );
+    }
+
+    .tactile-btn {
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+    }
+
+    .tactile-btn:active {
+      transform: translateY(3px);
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-4px) rotate(1deg); }
+    }
+
+    .float-slow {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e6dcc8;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #64748b;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-amber-300 selection:text-slate-900">
+  <!-- Top Hazard Trim Bar -->
+  <div class="hazard-stripe h-2.5 w-full border-b border-slate-900/20" aria-hidden="true"></div>
+
+  <!-- Sticky Quick Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-cardboard/95 backdrop-blur border-b-2 border-slate-900/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <span class="w-9 h-9 rounded-xl bg-binSlate text-amber-400 flex items-center justify-center shadow-tactileSm group-hover:scale-105 transition-transform">
+          <!-- Inline SVG Bin Icon -->
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 6h18" />
+            <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+            <path d="M5 6l1.5 14a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2L19 6" />
+            <path d="M10 11v6" />
+            <path d="M14 11v6" />
+          </svg>
+        </span>
+        <div>
+          <span class="font-black tracking-tight text-slate-900 text-sm sm:text-base block leading-tight">
+            垃圾山 <span class="text-amber-600">Ab in die Tonne</span>
+          </span>
+          <span class="text-[11px] font-medium text-slate-600 hidden sm:inline">互動規則書 &amp; 物件架構指南</span>
+        </div>
+      </a>
+
+      <nav aria-label="章節導覽" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto py-0.5 text-xs sm:text-sm font-bold">
+        <a href="#overview" class="px-3 py-1.5 rounded-xl bg-white/80 hover:bg-amber-300 text-slate-800 border border-slate-900/15 whitespace-nowrap transition-colors">
+          總覽與人數設定
+        </a>
+        <a href="#objects" class="px-3 py-1.5 rounded-xl bg-white/80 hover:bg-amber-300 text-slate-800 border border-slate-900/15 whitespace-nowrap transition-colors">
+          物件百科 (Objects)
+        </a>
+        <a href="#flow" class="px-3 py-1.5 rounded-xl bg-white/80 hover:bg-amber-300 text-slate-800 border border-slate-900/15 whitespace-nowrap transition-colors">
+          遊戲流程 (Flows)
+        </a>
+        <a href="#simulator" class="px-3 py-1.5 rounded-xl bg-white/80 hover:bg-amber-300 text-slate-800 border border-slate-900/15 whitespace-nowrap transition-colors">
+          出牌順序模擬器
+        </a>
+        <a href="#edge-cases" class="px-3 py-1.5 rounded-xl bg-white/80 hover:bg-amber-300 text-slate-800 border border-slate-900/15 whitespace-nowrap transition-colors">
+          邊界情境與技巧
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-16">
+    <!-- 1. HERO & QUICK OVERVIEW + PLAYER COUNT SELECTOR -->
+    <section id="overview" class="space-y-8">
+      <div class="bg-white rounded-3xl border-2 border-slate-900/15 shadow-tactile p-6 sm:p-10 relative overflow-hidden">
+        <!-- Decorative Corner Badge -->
+        <div class="hidden md:flex items-center gap-2 absolute top-6 right-6 bg-kraft px-3.5 py-1.5 rounded-full border border-slate-900/15 text-xs font-bold text-slate-700">
+          <span>設計師：Carlo A. Rossi</span>
+          <span>•</span>
+          <span>出版：Abacusspiele</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 border border-amber-400/60 text-amber-900 text-xs font-extrabold tracking-wide">
+              <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+              輕策派對疊疊樂 × 同時出牌心理博弈
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-slate-900 leading-[1.15]">
+              垃圾山 <span class="text-amber-500">Ab in die Tonne</span>
+              <span class="block text-xl sm:text-2xl font-bold text-slate-600 mt-2">
+                現代化互動規則與物件全解析
+              </span>
+            </h1>
+
+            <p class="text-slate-700 text-sm sm:text-base leading-relaxed max-w-2xl">
+              大家都知道，沒人想當倒垃圾的那個人！在《垃圾山》中，玩家們秘密出牌決定行動順序，單手把形狀各異的木製垃圾一層層疊進中央垃圾桶。
+              一旦有垃圾掉出桶外，當事人就得收下負分標記；但若能精準堆疊、清空供應區最後一件垃圾，就能拿下高分獎勵！
+            </p>
+
+            <!-- Quick Game Stats -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+              <div class="bg-cardboard rounded-2xl p-3.5 border border-slate-900/10">
+                <div class="text-xs font-bold text-slate-500">建議人數</div>
+                <div class="text-lg sm:text-xl font-black text-slate-900 mt-0.5">2 – 5 人</div>
+              </div>
+              <div class="bg-cardboard rounded-2xl p-3.5 border border-slate-900/10">
+                <div class="text-xs font-bold text-slate-500">遊戲時間</div>
+                <div class="text-lg sm:text-xl font-black text-slate-900 mt-0.5">約 30 分鐘</div>
+              </div>
+              <div class="bg-cardboard rounded-2xl p-3.5 border border-slate-900/10">
+                <div class="text-xs font-bold text-slate-500">適合年齡</div>
+                <div class="text-lg sm:text-xl font-black text-slate-900 mt-0.5">6 歲以上</div>
+              </div>
+              <div class="bg-cardboard rounded-2xl p-3.5 border border-slate-900/10">
+                <div class="text-xs font-bold text-slate-500">回合上限</div>
+                <div class="text-lg sm:text-xl font-black text-slate-900 mt-0.5">最多 10 回合</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Player Count Control Card -->
+          <div class="lg:col-span-5 bg-binSlate text-white rounded-3xl p-6 sm:p-7 border-2 border-slate-900 shadow-tactile space-y-5">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-400">動態設置面板</span>
+                <h2 class="text-xl font-black mt-0.5">選擇遊玩人數</h2>
+              </div>
+              <span class="float-slow text-2xl select-none" aria-hidden="true">🗑️</span>
+            </div>
+
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              切換人數後，全頁的「垃圾桶初始預填數量」與「桶子重置補滿規則」將即時連動更新：
+            </p>
+
+            <!-- 2, 3, 4, 5 Player Buttons -->
+            <div role="group" aria-label="選擇遊玩人數" class="grid grid-cols-4 gap-2.5">
+              <button type="button" data-player-count="2" class="player-count-btn tactile-btn py-3 rounded-2xl font-black text-base border-2 border-amber-400 bg-amber-400 text-slate-950 shadow-tactileSm">
+                2 人
+              </button>
+              <button type="button" data-player-count="3" class="player-count-btn tactile-btn py-3 rounded-2xl font-black text-base border-2 border-slate-600 bg-slate-800 text-slate-200 hover:border-amber-400/70">
+                3 人
+              </button>
+              <button type="button" data-player-count="4" class="player-count-btn tactile-btn py-3 rounded-2xl font-black text-base border-2 border-slate-600 bg-slate-800 text-slate-200 hover:border-amber-400/70">
+                4 人
+              </button>
+              <button type="button" data-player-count="5" class="player-count-btn tactile-btn py-3 rounded-2xl font-black text-base border-2 border-slate-600 bg-slate-800 text-slate-200 hover:border-amber-400/70">
+                5 人
+              </button>
+            </div>
+
+            <!-- Live Player Config Readout -->
+            <div id="player-config-box" class="bg-slate-900/90 rounded-2xl p-4 border border-slate-700 space-y-3">
+              <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+                <span class="text-xs font-bold text-slate-400">目前選定人數</span>
+                <span id="cfg-player-label" class="text-sm font-black text-amber-400">2 位玩家</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-400">初始 / 重置預填</span>
+                <span id="cfg-prefill-summary" class="text-sm font-black text-white">每種各 3 個（共 12 個）</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-400">供應區剩餘可用</span>
+                <span id="cfg-supply-remaining" class="text-sm font-black text-emerald-400">每種各 7 個（共 28 個）</span>
+              </div>
+              <p id="cfg-note" class="text-xs text-slate-300 bg-slate-800/70 rounded-xl p-2.5 leading-relaxed">
+                2 人局垃圾桶起始垃圾較多，一開局就頗有高度，出小牌穩紮穩打或出大牌逼對手犯錯都很關鍵！
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. COMPLETE OBJECT ENCYCLOPEDIA -->
+    <section id="objects" class="space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600">物件完整解析 · GAME OBJECTS</span>
+          <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mt-1">認識《垃圾山》的所有物件</h2>
+        </div>
+        <p class="text-sm text-slate-600 max-w-md">
+          每個實體配件與桌面區域在規則引擎中都有明確狀態與約束條件，理解物件屬性就能掌握堆疊與出牌策略。
+        </p>
+      </div>
+
+      <!-- 2A. TRASH BIN (垃圾桶) -->
+      <div class="bg-white rounded-3xl border-2 border-slate-900/15 shadow-tactile p-6 sm:p-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 flex flex-col items-center justify-center bg-cardboard rounded-2xl p-6 border border-slate-900/10">
+            <!-- Custom SVG Trash Bin Diagram -->
+            <svg viewBox="0 0 240 210" class="w-48 h-44 sm:w-56 sm:h-48" role="img" aria-label="垃圾桶結構示意圖">
+              <defs>
+                <linearGradient id="binBodyGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#334155" />
+                  <stop offset="50%" stop-color="#1E293B" />
+                  <stop offset="100%" stop-color="#0F172A" />
+                </linearGradient>
+              </defs>
+              <!-- Shadow -->
+              <ellipse cx="120" cy="192" rx="76" ry="12" fill="rgba(15,23,42,0.16)" />
+              <!-- Stacked trash hints inside -->
+              <rect x="76" y="68" width="36" height="22" rx="4" transform="rotate(-12 94 79)" fill="#F8FAFC" stroke="#0F172A" stroke-width="2" />
+              <circle cx="136" cy="72" r="13" fill="#EF4444" stroke="#0F172A" stroke-width="2" />
+              <rect x="104" y="54" width="28" height="16" rx="6" transform="rotate(14 118 62)" fill="#94A3B8" stroke="#0F172A" stroke-width="2" />
+              <!-- Bin Main Wall -->
+              <path d="M56 84 L184 84 L168 184 Q166 190 158 190 L82 190 Q74 190 72 184 Z" fill="url(#binBodyGrad)" stroke="#0F172A" stroke-width="2.5" />
+              <!-- 3-Section Assembly Lines -->
+              <line x1="60.5" y1="118" x2="179.5" y2="118" stroke="#64748B" stroke-width="2" stroke-dasharray="5 4" />
+              <line x1="66" y1="153" x2="174" y2="153" stroke="#64748B" stroke-width="2" stroke-dasharray="5 4" />
+              <!-- Rim -->
+              <rect x="48" y="76" width="144" height="12" rx="6" fill="#F59E0B" stroke="#0F172A" stroke-width="2.5" />
+              <!-- Label Tag -->
+              <rect x="82" y="128" width="76" height="20" rx="6" fill="#0F172A" opacity="0.65" />
+              <text x="120" y="142" text-anchor="middle" fill="#FBBF24" font-size="11" font-weight="800">TRASH BIN</text>
+            </svg>
+            <div class="mt-2 text-center">
+              <span class="inline-block px-3 py-1 rounded-full bg-binSlate text-amber-400 text-xs font-extrabold">
+                目前人數預填：<span id="bin-card-prefill">每種各 3 個（共 12 個）</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-4">
+            <div class="flex items-center gap-3">
+              <h3 class="text-2xl font-black text-slate-900">垃圾桶（Trash Bin）</h3>
+              <span class="px-2.5 py-0.5 rounded-lg bg-slate-100 border border-slate-300 text-xs font-bold text-slate-700">
+                中央核心容器 · 1 個
+              </span>
+            </div>
+            <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+              初次開玩前需將 3 個組件拼接組裝成垃圾桶，放在桌面正中央。它是整場遊戲的物理堆疊舞台，承載所有已放入的木製垃圾。
+            </p>
+            <ul class="space-y-2.5 text-sm text-slate-700">
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1 w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
+                <span><strong>初始預填規則：</strong>依遊玩人數將指定數量的垃圾隨意放入桶內（2人：各3個；3人：各2個；4人：各1個；5人：0個空桶）。</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1 w-2 h-2 rounded-full bg-red-500 shrink-0"></span>
+                <span><strong>掉出垃圾重置：</strong>當有人放置垃圾時只要掉出任何 1 個，桶內所有垃圾清空回供應區，再依人數重新預填。</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1 w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+                <span><strong>供應區清空重置：</strong>若供應區被清空且無人掉出垃圾，拿取最高正分標記後，同樣將桶內垃圾清空回供應區並依人數重新預填。</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2B. 4 TRASH TYPES (四種木製垃圾 · 共40個) -->
+      <div class="bg-white rounded-3xl border-2 border-slate-900/15 shadow-tactile p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-5">
+          <div>
+            <h3 class="text-2xl font-black text-slate-900">四種木製垃圾（40 個：每種各 10 個）</h3>
+            <p class="text-sm text-slate-600 mt-1">
+              四種垃圾形狀、重心與接觸面截然不同，會影響卡位、滑動與支撐穩定度。
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs font-extrabold">
+            <span class="px-3 py-1.5 rounded-xl bg-amber-100 text-amber-900 border border-amber-300">
+              ✋ 只能用「單手」放垃圾
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-red-100 text-red-900 border border-red-300">
+              🚫 不可直接用手碰觸或調整已放好的垃圾
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-900 border border-emerald-300">
+              🎯 只能用「正在放的這塊垃圾」去推擠既有垃圾
+            </span>
+          </div>
+        </div>
+
+        <!-- 4 Trash Cards Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+          <!-- 1. 牛奶盒 -->
+          <div class="bg-cardboard rounded-2xl p-5 border-2 border-slate-900/10 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-white text-slate-800 border border-slate-900/15">
+                  10 個 / 總量
+                </span>
+                <span class="text-xs font-bold text-slate-500">方正盒狀</span>
+              </div>
+              <div class="h-24 flex items-center justify-center bg-white/70 rounded-xl border border-slate-900/10 mb-3">
+                <svg viewBox="0 0 80 80" class="w-16 h-16" aria-hidden="true">
+                  <polygon points="24,24 42,14 60,24 42,34" fill="#F1F5F9" stroke="#0F172A" stroke-width="2.2" />
+                  <polygon points="24,24 42,34 42,64 24,54" fill="#E2E8F0" stroke="#0F172A" stroke-width="2.2" />
+                  <polygon points="42,34 60,24 60,54 42,64" fill="#CBD5E1" stroke="#0F172A" stroke-width="2.2" />
+                </svg>
+              </div>
+              <h4 class="text-lg font-black text-slate-900">牛奶盒（Milk Carton）</h4>
+              <p class="text-xs sm:text-sm text-slate-700 mt-1.5 leading-relaxed">
+                平面面積較大、棱角分明，適合用來搭橋或形成相對穩固的平台，但也容易在傾斜面上卡住或頂起其他物件。
+              </p>
+            </div>
+            <div class="text-xs font-bold text-slate-600 pt-2 border-t border-slate-900/10">
+              堆疊特性：平面支撐佳、易卡角
+            </div>
+          </div>
+
+          <!-- 2. 鐵罐 -->
+          <div class="bg-cardboard rounded-2xl p-5 border-2 border-slate-900/10 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-white text-slate-800 border border-slate-900/15">
+                  10 個 / 總量
+                </span>
+                <span class="text-xs font-bold text-slate-500">圓柱罐狀</span>
+              </div>
+              <div class="h-24 flex items-center justify-center bg-white/70 rounded-xl border border-slate-900/10 mb-3">
+                <svg viewBox="0 0 80 80" class="w-16 h-16" aria-hidden="true">
+                  <path d="M24 24 L24 56 A16 7 0 0 0 56 56 L56 24 Z" fill="#94A3B8" stroke="#0F172A" stroke-width="2.2" />
+                  <ellipse cx="40" cy="24" rx="16" ry="7" fill="#CBD5E1" stroke="#0F172A" stroke-width="2.2" />
+                  <ellipse cx="40" cy="24" rx="10" ry="4" fill="none" stroke="#475569" stroke-width="1.5" />
+                </svg>
+              </div>
+              <h4 class="text-lg font-black text-slate-900">鐵罐（Tin Can）</h4>
+              <p class="text-xs sm:text-sm text-slate-700 mt-1.5 leading-relaxed">
+                圓柱形結構可立可躺，側躺時能滾動微調位置，直立時頂部圓面也能作為局部落腳點，是相當萬用的中堅零件。
+              </p>
+            </div>
+            <div class="text-xs font-bold text-slate-600 pt-2 border-t border-slate-900/10">
+              堆疊特性：可立可滾、泛用度高
+            </div>
+          </div>
+
+          <!-- 3. 酒瓶 -->
+          <div class="bg-cardboard rounded-2xl p-5 border-2 border-slate-900/10 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-white text-slate-800 border border-slate-900/15">
+                  10 個 / 總量
+                </span>
+                <span class="text-xs font-bold text-slate-500">細頸瓶狀</span>
+              </div>
+              <div class="h-24 flex items-center justify-center bg-white/70 rounded-xl border border-slate-900/10 mb-3">
+                <svg viewBox="0 0 80 80" class="w-16 h-16" aria-hidden="true">
+                  <rect x="35" y="12" width="10" height="14" rx="2" fill="#38BDF8" stroke="#0F172A" stroke-width="2.2" />
+                  <path d="M35 26 Q26 32 26 40 L26 64 Q26 68 30 68 L50 68 Q54 68 54 64 L54 40 Q54 32 45 26 Z" fill="#0284C7" stroke="#0F172A" stroke-width="2.2" />
+                </svg>
+              </div>
+              <h4 class="text-lg font-black text-slate-900">酒瓶（Bottle）</h4>
+              <p class="text-xs sm:text-sm text-slate-700 mt-1.5 leading-relaxed">
+                細長瓶身與瓶頸能鑽入縫隙充當「楔子」或「橫樑」，但重心較偏、容易滾動或撬動旁邊的高處垃圾。
+              </p>
+            </div>
+            <div class="text-xs font-bold text-slate-600 pt-2 border-t border-slate-900/10">
+              堆疊特性：細長易鑽縫、重心易偏
+            </div>
+          </div>
+
+          <!-- 4. 蘋果核 -->
+          <div class="bg-cardboard rounded-2xl p-5 border-2 border-slate-900/10 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-white text-slate-800 border border-slate-900/15">
+                  10 個 / 總量
+                </span>
+                <span class="text-xs font-bold text-slate-500">不規則核狀</span>
+              </div>
+              <div class="h-24 flex items-center justify-center bg-white/70 rounded-xl border border-slate-900/10 mb-3">
+                <svg viewBox="0 0 80 80" class="w-16 h-16" aria-hidden="true">
+                  <path d="M40 24 L44 14" stroke="#78350F" stroke-width="2.8" stroke-linecap="round" />
+                  <path d="M24 42 C24 28, 35 24, 40 29 C45 24, 56 28, 56 42 C56 56, 46 65, 40 62 C34 65, 24 56, 24 42 Z" fill="#F87171" stroke="#0F172A" stroke-width="2.2" />
+                  <circle cx="40" cy="43" r="3" fill="#FEF08A" />
+                </svg>
+              </div>
+              <h4 class="text-lg font-black text-slate-900">蘋果核（Apple Core）</h4>
+              <p class="text-xs sm:text-sm text-slate-700 mt-1.5 leading-relaxed">
+                輪廓圓潤不規則，既能塞進凹陷處填補空隙，也可能因弧度滑溜而滾落，考驗玩家對落點坡度的判斷。
+              </p>
+            </div>
+            <div class="text-xs font-bold text-slate-600 pt-2 border-t border-slate-900/10">
+              堆疊特性：可填縫隙、弧面易滑動
+            </div>
+          </div>
+        </div>
+
+        <!-- Single-Type Per Turn Rule Callout -->
+        <div class="bg-amber-50 border-2 border-amber-400/70 rounded-2xl p-4 sm:p-5 text-sm text-slate-800">
+          <span class="font-black text-amber-900">📌 單一種類放置規則（Single-Type Rule）：</span>
+          在你的行動回合中，每次放置垃圾時，<strong>必須先選定一種垃圾</strong>；若該回合你還要放更多垃圾，<strong>只要該種類在供應區還有剩，就必須繼續放同一種垃圾</strong>，直到該種類用完或本回合配額放完，才能改放其他種類。
+        </div>
+      </div>
+
+      <!-- 2C. NUMBER CARDS, SCORE TOKENS & PLAYER/TABLE ZONES -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Number Cards -->
+        <div class="bg-white rounded-3xl border-2 border-slate-900/15 shadow-tactile p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-900 text-xs font-black">50 張卡牌</span>
+              <span class="text-xs font-bold text-slate-500">5 色 × 1–10</span>
+            </div>
+            <h3 class="text-xl font-black text-slate-900">數字卡牌（Number Cards）</h3>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              共 5 種顏色套組，每套 10 張（數字 1 到 10）。每人拿取一整套（10 張）洗勻成為個人牌庫，並抽 3 張作為手牌。
+            </p>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-700 pt-1">
+              <li>• <strong>消耗性出牌：</strong>打出的牌整場遊戲不再回收，因此最多進行 <strong>10 個回合</strong>。</li>
+              <li>• <strong>數字決定先後：</strong>所有玩家同時翻開牌後，<strong>數字最小者最先行動</strong>。</li>
+              <li>• <strong>平手看老鼠（Tie-breaker）：</strong>若數字相同，比牌面上<strong>老鼠圖示（🐭）較少</strong>的玩家先行動！</li>
+            </ul>
+          </div>
+          <div class="bg-cardboard rounded-xl p-3 text-xs font-bold text-slate-700 border border-slate-900/10">
+            💡 策略提示：小數字先放垃圾（位子較寬裕，但也可能替別人鋪路），大數字後放垃圾（風險與變數更高）。
+          </div>
+        </div>
+
+        <!-- Score Tokens -->
+        <div class="bg-white rounded-3xl border-2 border-slate-900/15 shadow-tactile p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-900 text-xs font-black">6 枚雙面標記</span>
+              <span class="text-xs font-bold text-slate-500">-1 在最上層</span>
+            </div>
+            <h3 class="text-xl font-black text-slate-900">分數標記（Score Tokens）</h3>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              設置時將 6 枚標記<strong>負面朝上</strong>依序疊放，從最底部的 <strong>-6</strong> 到最頂部的 <strong>-1</strong>（因此 -1 在最上面）。
+            </p>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-700 pt-1">
+              <li>• <strong>掉出垃圾（負分）：</strong>當事人拿走最上方標記，維持<strong>負面朝上</strong>加入自己的得分區（依序為 -1、-2…）。</li>
+              <li>• <strong>清空供應區（正分）：</strong>若在未掉出垃圾的情況下放完供應區最後一件垃圾，拿走最上方標記並<strong>翻面成正分</strong>（+1、+2…）。</li>
+              <li>• <strong>立即結束條件：</strong>當有人拿走最後一枚標記（-6 或 +6）時，遊戲<strong>立刻結束</strong>並結算總分。</li>
+            </ul>
+          </div>
+          <div class="bg-cardboard rounded-xl p-3 text-xs font-bold text-slate-700 border border-slate-900/10">
+            🏆 勝負判定：總分最高者獲勝；沒有任何標記為 0 分，<strong>0 分或負分也可能獲勝</strong>！
+          </div>
+        </div>
+
+        <!-- Player & Table Zones -->
+        <div class="bg-white rounded-3xl border-2 border-slate-900/15 shadow-tactile p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-black">桌面狀態架構</span>
+              <span class="text-xs font-bold text-slate-500">邏輯與區域</span>
+            </div>
+            <h3 class="text-xl font-black text-slate-900">玩家狀態與桌面區域</h3>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              清晰區分每位玩家的私人區域與公共區域，能避免回合進行中漏抽牌或搞混本回合已打出的牌：
+            </p>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-700 pt-1">
+              <li>• <strong>手牌區（Hand）：</strong>每回合開始前補充至<strong>最多 3 張</strong>；每回合秘密挑出 1 張面朝下打出。</li>
+              <li>• <strong>個人牌庫（Draw Deck）：</strong>洗勻後正面朝下放置，每回合結束後抽 1 張補滿手牌。</li>
+              <li>• <strong>本回合出牌區（Played Card）：</strong>秘密放置於面前，待全員選定後同時翻開判定順序。</li>
+              <li>• <strong>公共供應區（Supply Zone）：</strong>垃圾桶旁按 4 種垃圾分類擺放剩餘木件。</li>
+              <li>• <strong>個人得分區與回合數：</strong>累積拿到的正/負分數標記；回合數最多 10 回合。</li>
+            </ul>
+          </div>
+          <div class="bg-cardboard rounded-xl p-3 text-xs font-bold text-slate-700 border border-slate-900/10">
+            🔄 節奏循環：選牌 → 翻牌排序 → 依序放垃圾 → 抽牌進下一輪。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. COMPLETE GAME FLOW WALKTHROUGH & VISUAL FLOWCHART -->
+    <section id="flow" class="space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600">完整遊戲流程 · GAME FLOWS</span>
+          <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mt-1">從開局設置到終局計分的每一步</h2>
+        </div>
+        <p class="text-sm text-slate-600 max-w-md">
+          點擊下方任一流程節點，即可聚焦檢視該階段的詳細行動步驟、判定條件與注意事項。
+        </p>
+      </div>
+
+      <!-- Interactive SVG Flowchart -->
+      <div class="bg-white rounded-3xl border-2 border-slate-900/15 shadow-tactile p-4 sm:p-6 overflow-x-auto">
+        <svg viewBox="0 0 1040 310" class="w-full min-w-[780px] h-auto select-none" role="img" aria-label="垃圾山完整遊戲流程圖">
+          <defs>
+            <marker id="arrowDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B" />
+            </marker>
+            <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444" />
+            </marker>
+            <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981" />
+            </marker>
+          </defs>
+
+          <!-- Main Top Row Flows: 1 -> 2 -> 3 -> 4 -> 7 -->
+          <!-- Step 1: Setup -->
+          <g class="flow-node cursor-pointer" data-flow-step="1">
+            <rect x="16" y="34" width="150" height="74" rx="14" fill="#F5EFE4" stroke="#1E293B" stroke-width="2.2" />
+            <text x="91" y="60" text-anchor="middle" font-size="11" font-weight="800" fill="#B45309">FLOW 01</text>
+            <text x="91" y="80" text-anchor="middle" font-size="14" font-weight="900" fill="#0F172A">遊戲設置</text>
+            <text x="91" y="97" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">預填桶/牌庫/抽3張</text>
+          </g>
+          <line x1="166" y1="71" x2="204" y2="71" stroke="#1E293B" stroke-width="2.2" marker-end="url(#arrowDark)" />
+
+          <!-- Step 2: Secret Card Selection -->
+          <g class="flow-node cursor-pointer" data-flow-step="2">
+            <rect x="210" y="34" width="165" height="74" rx="14" fill="#F5EFE4" stroke="#1E293B" stroke-width="2.2" />
+            <text x="292.5" y="60" text-anchor="middle" font-size="11" font-weight="800" fill="#B45309">FLOW 02</text>
+            <text x="292.5" y="80" text-anchor="middle" font-size="14" font-weight="900" fill="#0F172A">秘密選牌與翻開</text>
+            <text x="292.5" y="97" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">挑1張蓋牌 → 同時翻開</text>
+          </g>
+          <line x1="375" y1="71" x2="413" y2="71" stroke="#1E293B" stroke-width="2.2" marker-end="url(#arrowDark)" />
+
+          <!-- Step 3: Turn Order -->
+          <g class="flow-node cursor-pointer" data-flow-step="3">
+            <rect x="419" y="34" width="175" height="74" rx="14" fill="#F5EFE4" stroke="#1E293B" stroke-width="2.2" />
+            <text x="506.5" y="60" text-anchor="middle" font-size="11" font-weight="800" fill="#B45309">FLOW 03</text>
+            <text x="506.5" y="80" text-anchor="middle" font-size="14" font-weight="900" fill="#0F172A">行動順序判定</text>
+            <text x="506.5" y="97" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">小數字先 · 平手比少鼠</text>
+          </g>
+          <line x1="594" y1="71" x2="632" y2="71" stroke="#1E293B" stroke-width="2.2" marker-end="url(#arrowDark)" />
+
+          <!-- Step 4: Place Trash -->
+          <g class="flow-node cursor-pointer" data-flow-step="4">
+            <rect x="638" y="34" width="175" height="74" rx="14" fill="#FEF3C7" stroke="#1E293B" stroke-width="2.4" />
+            <text x="725.5" y="60" text-anchor="middle" font-size="11" font-weight="800" fill="#B45309">FLOW 04</text>
+            <text x="725.5" y="80" text-anchor="middle" font-size="14" font-weight="900" fill="#0F172A">放置垃圾回合</text>
+            <text x="725.5" y="97" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">單手放垃圾 · 同種放完</text>
+          </g>
+          <line x1="813" y1="71" x2="851" y2="71" stroke="#1E293B" stroke-width="2.2" marker-end="url(#arrowDark)" />
+
+          <!-- Step 7: Round End & Refill -->
+          <g class="flow-node cursor-pointer" data-flow-step="7">
+            <rect x="857" y="34" width="167" height="74" rx="14" fill="#F5EFE4" stroke="#1E293B" stroke-width="2.2" />
+            <text x="940.5" y="60" text-anchor="middle" font-size="11" font-weight="800" fill="#B45309">FLOW 07</text>
+            <text x="940.5" y="80" text-anchor="middle" font-size="14" font-weight="900" fill="#0F172A">回合結束與抽牌</text>
+            <text x="940.5" y="97" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">全員完成 → 抽1張進下輪</text>
+          </g>
+
+          <!-- Branch A (Spill) & Branch B (Supply Empty) below Step 4 -->
+          <!-- Arrow from Step 4 down to Branch A -->
+          <path d="M 685 108 L 685 156 L 310 156 L 310 176" fill="none" stroke="#EF4444" stroke-width="2.2" marker-end="url(#arrowRed)" />
+          <text x="498" y="149" text-anchor="middle" font-size="11" font-weight="800" fill="#DC2626">掉出垃圾！</text>
+
+          <g class="flow-node cursor-pointer" data-flow-step="5">
+            <rect x="180" y="182" width="260" height="82" rx="14" fill="#FEF2F2" stroke="#EF4444" stroke-width="2.2" />
+            <text x="310" y="206" text-anchor="middle" font-size="11" font-weight="800" fill="#DC2626">FLOW 05 · 分支 A</text>
+            <text x="310" y="226" text-anchor="middle" font-size="14" font-weight="900" fill="#7F1D1D">掉出垃圾：拿負分標記並重置桶</text>
+            <text x="310" y="246" text-anchor="middle" font-size="11" font-weight="600" fill="#991B1B">回合立刻結束 → 清空預填 → 剩餘玩家接續</text>
+          </g>
+
+          <!-- Arrow from Step 4 down to Branch B -->
+          <path d="M 765 108 L 765 156 L 610 156 L 610 176" fill="none" stroke="#10B981" stroke-width="2.2" marker-end="url(#arrowGreen)" />
+          <text x="688" y="149" text-anchor="middle" font-size="11" font-weight="800" fill="#059669">供應區清空！</text>
+
+          <g class="flow-node cursor-pointer" data-flow-step="6">
+            <rect x="475" y="182" width="270" height="82" rx="14" fill="#ECFDF5" stroke="#10B981" stroke-width="2.2" />
+            <text x="610" y="206" text-anchor="middle" font-size="11" font-weight="800" fill="#059669">FLOW 06 · 分支 B</text>
+            <text x="610" y="226" text-anchor="middle" font-size="14" font-weight="900" fill="#064E3B">供應區清空：翻正分標記並重置桶</text>
+            <text x="610" y="246" text-anchor="middle" font-size="11" font-weight="600" fill="#065F46">拿頂部標記翻面(+分) → 清空預填 → 繼續</text>
+          </g>
+
+          <!-- Step 8: Game End & Scoring -->
+          <line x1="745" y1="223" x2="782" y2="223" stroke="#1E293B" stroke-width="2.2" marker-end="url(#arrowDark)" />
+          <g class="flow-node cursor-pointer" data-flow-step="8">
+            <rect x="788" y="182" width="236" height="82" rx="14" fill="#1E293B" stroke="#0F172A" stroke-width="2.2" />
+            <text x="906" y="206" text-anchor="middle" font-size="11" font-weight="800" fill="#FBBF24">FLOW 08 · 終局結算</text>
+            <text x="906" y="226" text-anchor="middle" font-size="14" font-weight="900" fill="#FFFFFF">遊戲結束與計分</text>
+            <text x="906" y="246" text-anchor="middle" font-size="11" font-weight="600" fill="#CBD5E1">第10輪完 或 拿走最後標記 → 最高分勝</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Detailed 8 Flow Cards Grid -->
+      <div id="flow-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Flow 1 -->
+        <article data-flow-detail="1" class="flow-detail-card bg-white rounded-2xl border-2 border-slate-900/15 p-5 shadow-tactileSm transition-all">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-black px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900">流程 01 · SETUP</span>
+            <span class="text-xs font-bold text-slate-400">開局準備</span>
+          </div>
+          <h3 class="text-lg font-black text-slate-900">1. 遊戲設置</h3>
+          <p class="text-sm text-slate-700 mt-1.5 leading-relaxed">
+            將組裝好的垃圾桶放於桌面中央，依人數放入初始垃圾（目前設定：<strong id="flow1-prefill">每種各 3 個（共 12 個）</strong>）。其餘木製垃圾依 4 種分類放在桶旁作為供應區；6 枚分數標記負面朝上由下而上排成 -6 到 -1（-1 在最上）。每位玩家拿取 1 套 10 張數字牌洗勻成牌庫並抽 3 張手牌。
+          </p>
+        </article>
+
+        <!-- Flow 2 -->
+        <article data-flow-detail="2" class="flow-detail-card bg-white rounded-2xl border-2 border-slate-900/15 p-5 shadow-tactileSm transition-all">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-black px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900">流程 02 · REVEAL</span>
+            <span class="text-xs font-bold text-slate-400">每回合起手</span>
+          </div>
+          <h3 class="text-lg font-black text-slate-900">2. 秘密選牌與翻開</h3>
+          <p class="text-sm text-slate-700 mt-1.5 leading-relaxed">
+            每個回合開始時，所有玩家同時從自己的 3 張手牌中挑選 1 張，<strong>面朝下</strong>放在自己面前。當所有人都選定並蓋好牌後，大家<strong>同時翻開</strong>各自打出的卡牌。
+          </p>
+        </article>
+
+        <!-- Flow 3 -->
+        <article data-flow-detail="3" class="flow-detail-card bg-white rounded-2xl border-2 border-slate-900/15 p-5 shadow-tactileSm transition-all">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-black px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900">流程 03 · ORDER</span>
+            <span class="text-xs font-bold text-slate-400">順序判定</span>
+          </div>
+          <h3 class="text-lg font-black text-slate-900">3. 行動順序判定（含平手規則）</h3>
+          <p class="text-sm text-slate-700 mt-1.5 leading-relaxed">
+            依翻開的卡牌<strong>數字由小到大</strong>決定行動順序（例如 2 比 7 先行動）。若兩名或以上玩家打出<strong>相同數字</strong>，則比較牌面上的<strong>老鼠圖示數量</strong>：<strong>老鼠較少者先行動</strong>。
+          </p>
+        </article>
+
+        <!-- Flow 4 -->
+        <article data-flow-detail="4" class="flow-detail-card bg-white rounded-2xl border-2 border-slate-900/15 p-5 shadow-tactileSm transition-all">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-black px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900">流程 04 · PLACEMENT</span>
+            <span class="text-xs font-bold text-slate-400">核心行動</span>
+          </div>
+          <h3 class="text-lg font-black text-slate-900">4. 放置垃圾回合</h3>
+          <p class="text-sm text-slate-700 mt-1.5 leading-relaxed">
+            輪到你時，只能使用<strong>單手</strong>將垃圾逐一放入桶中。每次放垃圾前選定一種垃圾；只要該種類在供應區還有剩，就必須先放完該種垃圾才可改放其他種類。<strong>嚴禁用手碰觸或挪動已放好的垃圾</strong>，只能用「正在放的那塊垃圾」去推擠既有垃圾。
+          </p>
+        </article>
+
+        <!-- Flow 5 -->
+        <article data-flow-detail="5" class="flow-detail-card bg-white rounded-2xl border-2 border-red-300 p-5 shadow-tactileSm transition-all">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-black px-2.5 py-1 rounded-lg bg-red-100 text-red-900">流程 05 · SPILL</span>
+            <span class="text-xs font-bold text-red-600">失誤分支</span>
+          </div>
+          <h3 class="text-lg font-black text-slate-900">5. 分支 A：掉出垃圾</h3>
+          <p class="text-sm text-slate-700 mt-1.5 leading-relaxed">
+            在放置垃圾過程中只要有<strong>任何 1 個垃圾掉出桶外</strong>，你的回合<strong>立刻結束</strong>。你拿走分數標記堆最上方的一枚（維持負面朝上，如 -1），隨後將桶內垃圾清空回供應區，並依人數重新預填（目前設定：<strong id="flow5-prefill">每種各 3 個（共 12 個）</strong>）。
+          </p>
+        </article>
+
+        <!-- Flow 6 -->
+        <article data-flow-detail="6" class="flow-detail-card bg-white rounded-2xl border-2 border-emerald-300 p-5 shadow-tactileSm transition-all">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-black px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-900">流程 06 · EMPTY SUPPLY</span>
+            <span class="text-xs font-bold text-emerald-700">高光分支</span>
+          </div>
+          <h3 class="text-lg font-black text-slate-900">6. 分支 B：供應區清空</h3>
+          <p class="text-sm text-slate-700 mt-1.5 leading-relaxed">
+            若供應區所有垃圾都被放入桶中且未掉出垃圾，拿取分數標記堆最上方的一枚並<strong>翻面成正分</strong>歸你所有（例如 +1）。接著清空垃圾桶回供應區並依人數重新預填；若本回合還有尚未行動的玩家，或你尚有未完配額，則依規則接續完成。
+          </p>
+        </article>
+
+        <!-- Flow 7 -->
+        <article data-flow-detail="7" class="flow-detail-card bg-white rounded-2xl border-2 border-slate-900/15 p-5 shadow-tactileSm transition-all">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-black px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900">流程 07 · NEXT ROUND</span>
+            <span class="text-xs font-bold text-slate-400">輪替收尾</span>
+          </div>
+          <h3 class="text-lg font-black text-slate-900">7. 回合結束與抽牌</h3>
+          <p class="text-sm text-slate-700 mt-1.5 leading-relaxed">
+            當本回合所有玩家都完成垃圾放置後，當前回合結束。每位玩家從自己的個人牌庫抽 <strong>1 張牌</strong>補回手牌（第 10 回合打完後牌庫與手牌皆已耗盡，無牌可抽），準備進入下一回合。
+          </p>
+        </article>
+
+        <!-- Flow 8 -->
+        <article data-flow-detail="8" class="flow-detail-card bg-white rounded-2xl border-2 border-slate-900/15 p-5 shadow-tactileSm transition-all">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-black px-2.5 py-1 rounded-lg bg-slate-800 text-amber-400">流程 08 · SCORING</span>
+            <span class="text-xs font-bold text-slate-500">終局結算</span>
+          </div>
+          <h3 class="text-lg font-black text-slate-900">8. 遊戲結束與計分</h3>
+          <p class="text-sm text-slate-700 mt-1.5 leading-relaxed">
+            滿足以下任一條件即結束遊戲：<strong>（1）第 10 回合結束、全員打出最後 1 張牌</strong>；或<strong>（2）有玩家拿走最後一枚分數標記（-6 或 +6）</strong>，遊戲立刻結束。加總各自持有的標記分數（無標記者為 0 分），分數最高者獲勝（0 分或負分也可能奪冠；同分則並列獲勝）。
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE TURN ORDER & TIE-BREAKER SIMULATOR -->
+    <section id="simulator" class="bg-white rounded-3xl border-2 border-slate-900/15 shadow-tactile p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-5">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600">互動推演工具 · SIMULATOR</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">出牌順序與「平手比老鼠」模擬器</h2>
+        </div>
+        <button type="button" id="sim-randomize-btn" class="tactile-btn self-start md:self-auto px-4 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm border-2 border-slate-900 shadow-tactileSm">
+          🎲 隨機生成一組出牌
+        </button>
+      </div>
+
+      <p class="text-sm text-slate-700 leading-relaxed">
+        調整下方 4 位玩家打出的<strong>卡牌數字（1–10）</strong>與牌面<strong>老鼠圖示數量（0–3 隻）</strong>，觀察系統如何依「數字由小到大 → 老鼠較少者優先」排序行動先後：
+      </p>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Input Controls (7 cols) -->
+        <div id="sim-inputs" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Populated & controlled via JS -->
+        </div>
+
+        <!-- Ranked Output (5 cols) -->
+        <div class="lg:col-span-5 bg-binSlate text-white rounded-2xl p-5 sm:p-6 border-2 border-slate-900 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-black text-amber-400">本回合行動順序結果</h3>
+            <span class="text-xs font-bold text-slate-300">低數字 → 少老鼠</span>
+          </div>
+          <ol id="sim-ranking-list" class="space-y-2.5">
+            <!-- Populated via JS -->
+          </ol>
+          <p class="text-xs text-slate-300 bg-slate-900/80 rounded-xl p-3 border border-slate-700 leading-relaxed">
+            規則提醒：數字越小越早行動；若數字相同，老鼠較少（🐭）的牌排在前面。若兩張牌連數字與老鼠數都完全相同，桌面實際遊玩時可由玩家協調或依順時針順序處理。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. EDGE CASES & PRO TIPS -->
+    <section id="edge-cases" class="space-y-6">
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600">邊界情境與實戰技巧 · EDGE CASES &amp; TIPS</span>
+        <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mt-1">新手最常問的 5 個關鍵情境</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="bg-white rounded-2xl border-2 border-slate-900/15 p-5 shadow-tactileSm space-y-2">
+          <span class="inline-block text-xs font-black px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">情境 01</span>
+          <h3 class="text-base font-black text-slate-900">放最後一個垃圾時掉出來怎麼算？</h3>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            只要在放置過程中發生垃圾掉出桶外，就是<strong>掉出垃圾</strong>！該玩家立刻結束回合、拿取最上方負分標記（負面朝上），並將垃圾桶清空再依人數預填，不會拿到正分獎勵。
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl border-2 border-slate-900/15 p-5 shadow-tactileSm space-y-2">
+          <span class="inline-block text-xs font-black px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">情境 02</span>
+          <h3 class="text-base font-black text-slate-900">桶子重置後，本回合還沒輪到的人還要放嗎？</h3>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            要！重置垃圾桶並依人數預填後，當前回合尚未行動的玩家仍會依序進行他們的放置行動，直到本回合所有玩家都完成放置，才進入回合結束與抽牌。
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl border-2 border-slate-900/15 p-5 shadow-tactileSm space-y-2">
+          <span class="inline-block text-xs font-black px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">情境 03</span>
+          <h3 class="text-base font-black text-slate-900">可以「先放一個牛奶盒、再放一個鐵罐」嗎？</h3>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            不行。你每次挑選垃圾時，若該種類在供應區還有剩，就必須先放完該種類才能換另一種垃圾；這讓「挑哪一種垃圾起手」變成重要的戰術考量。
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl border-2 border-slate-900/15 p-5 shadow-tactileSm space-y-2">
+          <span class="inline-block text-xs font-black px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">情境 04</span>
+          <h3 class="text-base font-black text-slate-900">最後一枚分數標記被拿走時，回合還繼續嗎？</h3>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            不繼續。只要有玩家拿走最後一枚標記（-6 或 +6），遊戲<strong>立刻結束</strong>，所有玩家直接結算各自手上的標記總分。
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl border-2 border-slate-900/15 p-5 shadow-tactileSm space-y-2">
+          <span class="inline-block text-xs font-black px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">情境 05</span>
+          <h3 class="text-base font-black text-slate-900">全場都是負分也能贏嗎？</h3>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            可以！《垃圾山》比的是<strong>總分最高</strong>。若大家都在疊疊樂中吃下負分，只要你的總分比其他人都高（例如 -3 贏過 -5，或 0 分贏過 -2 分），你就是贏家。
+          </p>
+        </div>
+
+        <div class="bg-binSlate text-white rounded-2xl border-2 border-slate-900 p-5 shadow-tactileSm space-y-2">
+          <span class="inline-block text-xs font-black px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950">實戰心法</span>
+          <h3 class="text-base font-black text-amber-400">控牌節奏：留小牌保命、出大牌逼宮</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            手牌只有 3 張，每張牌都只有一次機會。當桶內垃圾搖搖欲墜時，適時打出較大數字讓對手先去冒險；當你想穩穩卡位或搶攻清空供應區時，則用小數字搶先出手。
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-16 bg-binSlate text-slate-300 border-t-4 border-amber-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+      <div>
+        <strong class="text-white font-black">垃圾山 Ab in die Tonne</strong> — 互動規則與物件架構指南（繁體中文版）
+      </div>
+      <div class="text-slate-400">
+        原著遊戲設計：Carlo A. Rossi • 出版：Abacusspiele • 頁內互動模擬僅供規則學習與教學使用
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Logic Script -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Player count configuration mapping (2 to 5 players)
+      const PLAYER_CONFIGS = {
+        2: {
+          label: '2 位玩家',
+          perType: 3,
+          totalPrefill: 12,
+          summary: '每種各 3 個（共 12 個）',
+          supplyRemaining: '每種各 7 個（共 28 個）',
+          note: '2 人局垃圾桶起始垃圾較多，一開局就頗有高度，出小牌穩紮穩打或出大牌逼對手犯錯都很關鍵！',
+        },
+        3: {
+          label: '3 位玩家',
+          perType: 2,
+          totalPrefill: 8,
+          summary: '每種各 2 個（共 8 個）',
+          supplyRemaining: '每種各 8 個（共 32 個）',
+          note: '3 人局節奏明快，垃圾桶從中等高度開始堆疊，心理猜牌與單手卡位的平衡感極佳。',
+        },
+        4: {
+          label: '4 位玩家',
+          perType: 1,
+          totalPrefill: 4,
+          summary: '每種各 1 個（共 4 個）',
+          supplyRemaining: '每種各 9 個（共 36 個）',
+          note: '4 人局起手只有 4 個垃圾打底，前幾輪空間較寬裕，但後期四人輪番疊高後崩塌往往就在一瞬間！',
+        },
+        5: {
+          label: '5 位玩家',
+          perType: 0,
+          totalPrefill: 0,
+          summary: '0 個（空桶開始）',
+          supplyRemaining: '每種各 10 個（共 40 個）',
+          note: '5 人局垃圾桶從全空開始，全員 40 個垃圾都在供應區；人數多、變數大，最容易出現連鎖推擠與驚險逆轉。',
+        },
+      };
+
+      let currentPlayerCount = 2;
+
+      // Update UI texts dependent on player count
+      function applyPlayerCount(count) {
+        if (!PLAYER_CONFIGS[count]) return;
+        currentPlayerCount = count;
+        const cfg = PLAYER_CONFIGS[count];
+
+        // Update active button styles
+        document.querySelectorAll('.player-count-btn').forEach((btn) => {
+          const btnCount = Number(btn.getAttribute('data-player-count'));
+          if (btnCount === count) {
+            btn.className =
+              'player-count-btn tactile-btn py-3 rounded-2xl font-black text-base border-2 border-amber-400 bg-amber-400 text-slate-950 shadow-tactileSm';
+          } else {
+            btn.className =
+              'player-count-btn tactile-btn py-3 rounded-2xl font-black text-base border-2 border-slate-600 bg-slate-800 text-slate-200 hover:border-amber-400/70';
+          }
+        });
+
+        const labelEl = document.getElementById('cfg-player-label');
+        const prefillEl = document.getElementById('cfg-prefill-summary');
+        const supplyEl = document.getElementById('cfg-supply-remaining');
+        const noteEl = document.getElementById('cfg-note');
+        const binCardPrefillEl = document.getElementById('bin-card-prefill');
+        const flow1PrefillEl = document.getElementById('flow1-prefill');
+        const flow5PrefillEl = document.getElementById('flow5-prefill');
+
+        if (labelEl) labelEl.textContent = cfg.label;
+        if (prefillEl) prefillEl.textContent = cfg.summary;
+        if (supplyEl) supplyEl.textContent = cfg.supplyRemaining;
+        if (noteEl) noteEl.textContent = cfg.note;
+        if (binCardPrefillEl) binCardPrefillEl.textContent = cfg.summary;
+        if (flow1PrefillEl) flow1PrefillEl.textContent = cfg.summary;
+        if (flow5PrefillEl) flow5PrefillEl.textContent = cfg.summary;
+      }
+
+      // Bind player count buttons
+      document.querySelectorAll('.player-count-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const count = Number(btn.getAttribute('data-player-count'));
+          applyPlayerCount(count);
+        });
+      });
+
+      // Interactive Flowchart Step Highlighting
+      function highlightFlowStep(stepId) {
+        document.querySelectorAll('.flow-detail-card').forEach((card) => {
+          const cardStep = card.getAttribute('data-flow-detail');
+          if (cardStep === String(stepId)) {
+            card.classList.add('ring-4', 'ring-amber-400', 'border-slate-900', 'bg-amber-50/50');
+          } else {
+            card.classList.remove('ring-4', 'ring-amber-400', 'border-slate-900', 'bg-amber-50/50');
+          }
+        });
+      }
+
+      document.querySelectorAll('.flow-node').forEach((node) => {
+        node.addEventListener('click', () => {
+          const step = node.getAttribute('data-flow-step');
+          highlightFlowStep(step);
+          const targetCard = document.querySelector(`.flow-detail-card[data-flow-detail="${step}"]`);
+          if (targetCard) {
+            targetCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        });
+      });
+
+      // Turn Order & Tie-Breaker Simulator State
+      const simPlayers = [
+        { id: 'P1', name: '玩家 A', colorBadge: 'bg-sky-500', value: 4, mice: 2 },
+        { id: 'P2', name: '玩家 B', colorBadge: 'bg-rose-500', value: 4, mice: 1 },
+        { id: 'P3', name: '玩家 C', colorBadge: 'bg-emerald-500', value: 2, mice: 3 },
+        { id: 'P4', name: '玩家 D', colorBadge: 'bg-amber-500', value: 7, mice: 0 },
+      ];
+
+      function renderSimulatorInputs() {
+        const container = document.getElementById('sim-inputs');
+        if (!container) return;
+
+        container.innerHTML = simPlayers
+          .map(
+            (p, idx) => `
+          <div class="bg-cardboard rounded-2xl p-4 border-2 border-slate-900/10 space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full ${p.colorBadge}"></span>
+                <span class="font-black text-slate-900 text-sm">${p.name}</span>
+              </div>
+              <span class="text-xs font-bold text-slate-500">出牌設定</span>
+            </div>
+
+            <div>
+              <label for="sim-val-${idx}" class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                <span>卡牌數字</span>
+                <span class="text-slate-950 font-black">${p.value}</span>
+              </label>
+              <input
+                id="sim-val-${idx}"
+                type="range"
+                min="1"
+                max="10"
+                value="${p.value}"
+                data-sim-idx="${idx}"
+                data-sim-field="value"
+                class="sim-control w-full accent-slate-900 cursor-pointer"
+              />
+            </div>
+
+            <div>
+              <label for="sim-mice-${idx}" class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                <span>牌面老鼠數（🐭）</span>
+                <span class="text-slate-950 font-black">${p.mice} 隻</span>
+              </label>
+              <input
+                id="sim-mice-${idx}"
+                type="range"
+                min="0"
+                max="3"
+                value="${p.mice}"
+                data-sim-idx="${idx}"
+                data-sim-field="mice"
+                class="sim-control w-full accent-amber-500 cursor-pointer"
+              />
+            </div>
+          </div>
+        `
+          )
+          .join('');
+
+        // Attach change/input listeners
+        container.querySelectorAll('.sim-control').forEach((input) => {
+          input.addEventListener('input', (e) => {
+            const idx = Number(e.target.getAttribute('data-sim-idx'));
+            const field = e.target.getAttribute('data-sim-field');
+            const val = Number(e.target.value);
+            if (simPlayers[idx] && (field === 'value' || field === 'mice')) {
+              simPlayers[idx][field] = val;
+              renderSimulatorInputs();
+              renderSimulatorRanking();
+            }
+          });
+        });
+      }
+
+      function renderSimulatorRanking() {
+        const listEl = document.getElementById('sim-ranking-list');
+        if (!listEl) return;
+
+        // Sort by ascending card value, then ascending mice count (fewer mice goes first)
+        const sorted = simPlayers
+          .map((p, originalIndex) => ({ ...p, originalIndex }))
+          .sort((a, b) => {
+            if (a.value !== b.value) return a.value - b.value;
+            if (a.mice !== b.mice) return a.mice - b.mice;
+            return a.originalIndex - b.originalIndex;
+          });
+
+        // Count how many players share the same card value to highlight tie-breakers
+        const valueCounts = {};
+        sorted.forEach((item) => {
+          valueCounts[item.value] = (valueCounts[item.value] || 0) + 1;
+        });
+
+        listEl.innerHTML = sorted
+          .map((item, rankIdx) => {
+            const isTiedNumber = valueCounts[item.value] > 1;
+            const miceIcons = item.mice > 0 ? '🐭'.repeat(item.mice) : '無老鼠';
+            return `
+            <li class="flex items-center justify-between bg-slate-900/90 border ${
+              isTiedNumber ? 'border-amber-400/70' : 'border-slate-700'
+            } rounded-xl px-3.5 py-2.5">
+              <div class="flex items-center gap-3">
+                <span class="w-6 h-6 rounded-lg ${
+                  rankIdx === 0 ? 'bg-amber-400 text-slate-950' : 'bg-slate-700 text-white'
+                } font-black text-xs flex items-center justify-center">
+                  ${rankIdx + 1}
+                </span>
+                <div>
+                  <div class="text-sm font-black text-white flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full ${item.colorBadge}"></span>
+                    <span>${item.name}</span>
+                  </div>
+                  <div class="text-[11px] text-slate-400">
+                    數字 <strong class="text-amber-300">${item.value}</strong> · ${miceIcons} (${item.mice})
+                  </div>
+                </div>
+              </div>
+              ${
+                isTiedNumber
+                  ? '<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/40">平手比老鼠</span>'
+                  : '<span class="text-[10px] font-bold text-slate-500">依數字排序</span>'
+              }
+            </li>
+          `;
+          })
+          .join('');
+      }
+
+      // Randomize cards button
+      const randomizeBtn = document.getElementById('sim-randomize-btn');
+      if (randomizeBtn) {
+        randomizeBtn.addEventListener('click', () => {
+          simPlayers.forEach((p) => {
+            p.value = Math.floor(Math.random() * 10) + 1;
+            p.mice = Math.floor(Math.random() * 4);
+          });
+          renderSimulatorInputs();
+          renderSimulatorRanking();
+        });
+      }
+
+      // Initialize app state on load
+      window.addEventListener('DOMContentLoaded', () => {
+        applyPlayerCount(2);
+        renderSimulatorInputs();
+        renderSimulatorRanking();
+      });
+    })();
+  </script>
+</body>
+</html>
