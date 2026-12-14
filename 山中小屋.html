@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>山中小屋 Betrayal at House on the Hill — 完整規則與互動教學指南</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Inter:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['"Noto Serif TC"', 'Cinzel', 'serif'],
+            display: ['Cinzel', '"Noto Serif TC"', 'serif'],
+          },
+          colors: {
+            obsidian: '#0a0a0c',
+            charcoal: '#121318',
+            slateDark: '#1a1c24',
+            crimson: {
+              500: '#ef4444',
+              600: '#dc2626',
+              700: '#b91c1c',
+              800: '#991b1b',
+              900: '#7f1d1d',
+              950: '#450a0a',
+            },
+            amberGlow: '#f59e0b',
+          },
+          boxShadow: {
+            'crimson-glow': '0 0 25px -5px rgba(220, 38, 38, 0.35)',
+            'amber-glow': '0 0 20px -5px rgba(245, 158, 11, 0.25)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0a0a0c;
+      color: #e4e4e7;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(127, 29, 29, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(180, 83, 9, 0.08) 0%, transparent 45%);
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0a0a0c;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272a;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #991b1b;
+    }
+    /* Dice roll shake animation */
+    @keyframes diceShake {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-14deg) scale(1.08); }
+      40% { transform: rotate(12deg) scale(1.08); }
+      60% { transform: rotate(-10deg) scale(1.05); }
+      80% { transform: rotate(8deg) scale(1.05); }
+    }
+    .animate-dice {
+      animation: diceShake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+    /* Subtle glass border */
+    .gothic-card {
+      background: linear-gradient(145deg, rgba(24, 25, 32, 0.92), rgba(14, 15, 20, 0.96));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+    }
+    .gothic-card:hover {
+      border-color: rgba(220, 38, 38, 0.35);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-crimson-800 selection:text-white">
+
+  <!-- Top Reading Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 h-1 z-50 bg-zinc-900">
+    <div id="scroll-progress" class="h-full bg-gradient-to-r from-crimson-700 via-red-500 to-amber-500 w-0 transition-all duration-150"></div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-1 z-40 mx-auto max-w-7xl px-3 sm:px-6">
+    <nav class="mt-2 rounded-2xl gothic-card px-4 py-3 flex items-center justify-between shadow-2xl">
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-crimson-700 to-crimson-950 border border-crimson-500/40 flex items-center justify-center shadow-crimson-glow group-hover:scale-105 transition">
+          <!-- Mansion Icon SVG -->
+          <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M4 21V10l8-6 8 6v11M9 21v-6h6v6M10 10h4" />
+          </svg>
+        </div>
+        <div>
+          <span class="font-serif font-bold text-base sm:text-lg tracking-wider text-zinc-100 block leading-none">山中小屋</span>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-crimson-400 font-semibold">Betrayal Guide</span>
+        </div>
+      </a>
+
+      <!-- Desktop Menu -->
+      <div class="hidden md:flex items-center gap-1 lg:gap-2 text-sm font-medium">
+        <a href="#overview" class="px-3 py-2 rounded-xl text-zinc-300 hover:text-white hover:bg-white/5 transition">遊戲概覽</a>
+        <a href="#objects" class="px-3 py-2 rounded-xl text-zinc-300 hover:text-white hover:bg-white/5 transition">核心物件百科</a>
+        <a href="#flows" class="px-3 py-2 rounded-xl text-zinc-300 hover:text-white hover:bg-white/5 transition">完整流程詳解</a>
+        <a href="#simulator" class="px-3 py-2 rounded-xl text-zinc-300 hover:text-white hover:bg-white/5 transition">作祟檢定模擬器</a>
+        <a href="#faq" class="px-3 py-2 rounded-xl text-zinc-300 hover:text-white hover:bg-white/5 transition">常見規則 Q&A</a>
+      </div>
+
+      <!-- Quick Action Button -->
+      <div class="flex items-center gap-2">
+        <a href="#simulator" class="px-3.5 py-2 rounded-xl bg-crimson-700 hover:bg-crimson-600 text-white text-xs sm:text-sm font-semibold shadow-crimson-glow transition flex items-center gap-1.5">
+          <span>🎲 擲骰模擬</span>
+        </a>
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" aria-label="開啟選單" class="md:hidden p-2 rounded-xl text-zinc-300 hover:bg-white/10">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden mt-2 rounded-2xl gothic-card p-3 space-y-1 shadow-2xl">
+      <a href="#overview" class="block px-4 py-2.5 rounded-xl text-sm text-zinc-200 hover:bg-white/5">遊戲概覽與雙階段架構</a>
+      <a href="#objects" class="block px-4 py-2.5 rounded-xl text-sm text-zinc-200 hover:bg-white/5">核心物件百科 (Objects)</a>
+      <a href="#flows" class="block px-4 py-2.5 rounded-xl text-sm text-zinc-200 hover:bg-white/5">完整遊戲流程 (Flows)</a>
+      <a href="#simulator" class="block px-4 py-2.5 rounded-xl text-sm text-amber-400 font-semibold hover:bg-white/5">作祟檢定與擲骰模擬器</a>
+      <a href="#faq" class="block px-4 py-2.5 rounded-xl text-sm text-zinc-200 hover:bg-white/5">常見規則 Q&A</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="relative pt-10 pb-16 sm:pt-16 sm:pb-24 px-4 sm:px-6 max-w-7xl mx-auto overflow-hidden">
+    <div class="text-center max-w-4xl mx-auto">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-crimson-950/80 border border-crimson-700/40 text-crimson-300 text-xs sm:text-sm font-medium mb-6">
+        <span class="w-2 h-2 rounded-full bg-crimson-500 animate-pulse"></span>
+        <span>3–6 人半合作懸疑恐怖桌遊 · 完整圖解與互動規則書</span>
+      </div>
+
+      <h1 class="font-serif font-black text-3xl sm:text-5xl lg:text-6xl text-white tracking-tight leading-tight mb-6">
+        踏入山中小屋，<br class="sm:hidden" />
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-crimson-400 to-amber-400">
+          直到有人背叛彼此
+        </span>
+      </h1>
+
+      <p class="text-zinc-400 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto mb-8">
+        《山中小屋》(Betrayal at House on the Hill) 是一款結合「隨機地圖探索」與「隱藏叛徒劇本」的經典敘事桌遊。本指南將透過模組化的 <strong class="text-zinc-200">物件解析 (Objects)</strong> 與 <strong class="text-zinc-200">流程拆解 (Flows)</strong>，帶你徹底掌握大宅的每一個致命細節。
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+        <a href="#flows" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-gradient-to-r from-crimson-700 to-crimson-600 hover:from-crimson-600 hover:to-crimson-500 text-white font-semibold shadow-crimson-glow transition flex items-center justify-center gap-2">
+          <span>開始學習遊戲流程</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </a>
+        <a href="#objects" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-zinc-900/90 hover:bg-zinc-800 border border-zinc-700/80 text-zinc-200 font-semibold transition flex items-center justify-center gap-2">
+          <span>瀏覽 6 大核心物件</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Core Paradigm Cards (Overview) -->
+    <div id="overview" class="mt-14 sm:mt-20 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+      <div class="gothic-card rounded-2xl p-6 transition duration-300">
+        <div class="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 mb-4 font-serif font-bold text-lg">I</div>
+        <h3 class="font-serif font-bold text-lg text-white mb-2">前半場：合作探索與建築</h3>
+        <p class="text-sm text-zinc-400 leading-relaxed">
+          所有玩家都是探險隊成員，共同探索未知的地下室、一樓與二樓。此時<span class="text-amber-300 font-medium">沒有人會死亡</span>，大家各自強化屬性、收集強力物品，並累積觸發靈異的「預兆」。
+        </p>
+      </div>
+
+      <div class="gothic-card rounded-2xl p-6 transition duration-300 relative overflow-hidden">
+        <div class="absolute -right-6 -top-6 w-24 h-24 bg-crimson-600/10 rounded-full blur-xl"></div>
+        <div class="w-11 h-11 rounded-xl bg-crimson-500/15 border border-crimson-500/40 flex items-center justify-center text-crimson-400 mb-4 font-serif font-bold text-lg">⚡</div>
+        <h3 class="font-serif font-bold text-lg text-white mb-2">轉折點：作祟爆發 (The Haunt)</h3>
+        <p class="text-sm text-zinc-400 leading-relaxed">
+          每當抽到「預兆卡」便需進行作祟檢定。一旦檢定失敗，根據「預兆＋所在房間」對照作祟表，從 50 個劇本中開啟專屬噩夢——<span class="text-crimson-400 font-medium">隊友之一將化身為叛徒！</span>
+        </p>
+      </div>
+
+      <div class="gothic-card rounded-2xl p-6 transition duration-300">
+        <div class="w-11 h-11 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 mb-4 font-serif font-bold text-lg">II</div>
+        <h3 class="font-serif font-bold text-lg text-white mb-2">後半場：非對稱生死決戰</h3>
+        <p class="text-sm text-zinc-400 leading-relaxed">
+          叛徒與生存者各自閱讀專屬劇本，獲得截然不同的勝利目標與隱藏資訊。<span class="text-red-400 font-medium">死亡規則正式解鎖</span>，雙方在親手拼湊出的迷宮中展開生死博弈。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Core Objects Explorer -->
+  <section id="objects" class="py-16 sm:py-20 px-4 sm:px-6 max-w-7xl mx-auto border-t border-white/5">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-crimson-400">Game Components & Objects</span>
+        <h2 class="font-serif font-bold text-2xl sm:text-4xl text-white mt-1">核心物件完整百科</h2>
+        <p class="text-zinc-400 text-sm sm:text-base mt-2 max-w-2xl">
+          點擊下方分類頁籤，深入了解構成《山中小屋》運作邏輯的六大核心實體物件與隱藏規則。
+        </p>
+      </div>
+
+      <!-- Search Filter Input -->
+      <div class="relative w-full md:w-72">
+        <input id="object-search" type="text" placeholder="搜尋關鍵字（如：骷髏頭、牛頭、偷竊）..." 
+          class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-zinc-900/90 border border-zinc-700/80 text-sm text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-crimson-500 transition" />
+        <svg class="w-4 h-4 text-zinc-500 absolute left-3.5 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Interactive Tabs -->
+    <div class="flex overflow-x-auto pb-2 mb-6 gap-2 no-scrollbar" role="tablist">
+      <button data-tab="explorers" class="obj-tab active shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-2 bg-crimson-700 text-white shadow-crimson-glow">
+        <span>👤 探險者角色卡</span>
+      </button>
+      <button data-tab="tiles" class="obj-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-2 bg-zinc-900/80 text-zinc-400 hover:text-white border border-white/5">
+        <span>🏛️ 房間板塊系統</span>
+      </button>
+      <button data-tab="cards" class="obj-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-2 bg-zinc-900/80 text-zinc-400 hover:text-white border border-white/5">
+        <span>🃏 三大卡牌系統</span>
+      </button>
+      <button data-tab="dice" class="obj-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-2 bg-zinc-900/80 text-zinc-400 hover:text-white border border-white/5">
+        <span>🎲 特製六面骰</span>
+      </button>
+      <button data-tab="rulebooks" class="obj-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-2 bg-zinc-900/80 text-zinc-400 hover:text-white border border-white/5">
+        <span>📖 雙劇本手冊</span>
+      </button>
+      <button data-tab="tokens" class="obj-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-2 bg-zinc-900/80 text-zinc-400 hover:text-white border border-white/5">
+        <span>♟️ 指示物與怪物標記</span>
+      </button>
+    </div>
+
+    <!-- Tab Panels Container -->
+    <div id="object-panels" class="space-y-6">
+      
+      <!-- Panel 1: Explorers -->
+      <div id="panel-explorers" class="obj-panel grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 gothic-card rounded-2xl p-6 sm:p-8 space-y-5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif font-bold text-xl sm:text-2xl text-white">探險者角色卡 (Explorers)</h3>
+            <span class="px-3 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold">6 張雙面卡 · 共 12 位角色</span>
+          </div>
+          <p class="text-sm sm:text-base text-zinc-300 leading-relaxed">
+            每位玩家選擇一張五邊形角色卡並決定正面或背面角色（同張卡的兩面不可同時出場）。角色卡的四條邊分別代表四大核心屬性，使用塑膠夾子夾在對應數字上追蹤數值變化。
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-zinc-900/80 border border-red-500/20">
+              <div class="flex items-center gap-2 text-red-400 font-bold text-sm mb-1">
+                <span>⚔️ 力量 (Might)</span>
+                <span class="text-xs font-normal text-zinc-500">物理屬性</span>
+              </div>
+              <p class="text-xs text-zinc-400 leading-relaxed">決定物理攻擊時的擲骰數量、物理防禦力，以及開啟重門或搬運重物的檢定。</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-zinc-900/80 border border-amber-500/20">
+              <div class="flex items-center gap-2 text-amber-400 font-bold text-sm mb-1">
+                <span>👢 速度 (Speed)</span>
+                <span class="text-xs font-normal text-zinc-500">物理屬性</span>
+              </div>
+              <p class="text-xs text-zinc-400 leading-relaxed">決定每回合可移動的「最大步數」，以及躲避陷阱、逃離坍塌時的敏捷檢定。</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-zinc-900/80 border border-blue-500/20">
+              <div class="flex items-center gap-2 text-blue-400 font-bold text-sm mb-1">
+                <span>🧠 理智 (Sanity)</span>
+                <span class="text-xs font-normal text-zinc-500">心智屬性</span>
+              </div>
+              <p class="text-xs text-zinc-400 leading-relaxed">抵抗恐懼、靈異幻覺與精神攻擊的防線；部分超自然預兆需以理智發動攻擊。</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-zinc-900/80 border border-purple-500/20">
+              <div class="flex items-center gap-2 text-purple-400 font-bold text-sm mb-1">
+                <span>📚 知識 (Knowledge)</span>
+                <span class="text-xs font-normal text-zinc-500">心智屬性</span>
+              </div>
+              <p class="text-xs text-zinc-400 leading-relaxed">解讀古籍、研究神秘儀式、操作機關與執行劇本特殊任務的核心能力。</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-crimson-950/40 border border-crimson-700/40 space-y-2">
+            <h4 class="text-sm font-bold text-crimson-300 flex items-center gap-2">
+              <span>💀 屬性升降與「骷髏頭死亡線」規則</span>
+            </h4>
+            <ul class="text-xs sm:text-sm text-zinc-300 space-y-1.5 list-disc list-inside">
+              <li><strong class="text-emerald-400">綠色標記數字</strong>：遊戲開始時的初始屬性值。</li>
+              <li><strong class="text-amber-300">格數計算非點數計算</strong>：效果說「力量 +2」是指將夾子<strong class="underline">往高處移動 2 格</strong>（每格數字跳動幅度不同，上限為最頂端數字，超出無效）。</li>
+              <li><strong class="text-red-400">骷髏頭死亡機制</strong>：
+                <span class="block pl-5 text-zinc-400 mt-1">
+                  • <strong>作祟發生前（第一階段）</strong>：任何屬性降到最低也不會死亡，夾子只會停留在骷髏頭上方最後一格。<br/>
+                  • <strong>作祟爆發後（第二階段）</strong>：只要任一項屬性降至 <span class="text-red-400 font-bold">💀 骷髏頭</span> 位置，該角色立即死亡！
+                </span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Interactive Character Card Visualizer -->
+        <div class="lg:col-span-5 gothic-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs uppercase tracking-wider text-zinc-400 font-semibold">互動屬性刻度預覽</span>
+              <span class="text-xs text-amber-400">點擊加減測試升降</span>
+            </div>
+            <div class="p-5 rounded-2xl bg-zinc-950 border border-zinc-800 space-y-4">
+              <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+                <div>
+                  <h4 class="font-serif font-bold text-lg text-white">布蘭登·賈斯珀 (Brandon Jaspers)</h4>
+                  <p class="text-xs text-zinc-400">12歲 · 露營男孩 · 擅長速度與敏捷探索</p>
+                </div>
+                <label class="inline-flex items-center gap-1.5 text-xs cursor-pointer bg-zinc-900 px-2.5 py-1.5 rounded-lg border border-zinc-700">
+                  <input type="checkbox" id="sim-haunt-active" class="accent-crimson-600" />
+                  <span class="text-zinc-300">作祟已爆發</span>
+                </label>
+              </div>
+
+              <!-- Interactive Stat Trackers -->
+              <div id="stat-trackers" class="space-y-3"></div>
+            </div>
+          </div>
+
+          <p class="text-xs text-zinc-500 mt-4 leading-relaxed">
+            💡 提示：留意角色卡上的數列分佈並非線性！例如某些角色從初始值下降 1 格可能數值不變（如 4 → 4），但接近骷髏頭時會急遽暴跌（如 4 → 2 → 💀）。
+          </p>
+        </div>
+      </div>
+
+      <!-- Panel 2: Room Tiles -->
+      <div id="panel-tiles" class="obj-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 gothic-card rounded-2xl p-6 sm:p-8 space-y-5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif font-bold text-xl sm:text-2xl text-white">房間板塊系統 (Room Tiles)</h3>
+            <span class="px-3 py-1 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-semibold">45 張隨機拼接板塊</span>
+          </div>
+          <p class="text-sm sm:text-base text-zinc-300 leading-relaxed">
+            大宅的結構在每次遊戲中都會動態生成。每張房間板塊背面標示了該房間所屬的樓層，探索時只能從對應樓層的牌疊抽取。
+          </p>
+
+          <!-- Three Floors -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="p-4 rounded-xl bg-zinc-900/90 border border-zinc-700/70">
+              <span class="text-xs font-bold text-indigo-400 uppercase">Basement</span>
+              <h4 class="font-bold text-white text-base mt-0.5">地下室</h4>
+              <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">陰暗潮濕、充滿機關與墜落陷阱。初期無法直接走樓梯進入，需透過「煤礦滑道」、特定事件或「神秘升降梯」抵達。</p>
+            </div>
+            <div class="p-4 rounded-xl bg-zinc-900/90 border border-zinc-700/70">
+              <span class="text-xs font-bold text-emerald-400 uppercase">Ground Floor</span>
+              <h4 class="font-bold text-white text-base mt-0.5">一樓（地面層）</h4>
+              <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">遊戲起始樓層，包含預設放置的「大廳 (Entrance Hall)」、「門廳 (Foyer)」與「大樓梯 (Grand Staircase)」。</p>
+            </div>
+            <div class="p-4 rounded-xl bg-zinc-900/90 border border-zinc-700/70">
+              <span class="text-xs font-bold text-amber-400 uppercase">Upper Floor</span>
+              <h4 class="font-bold text-white text-base mt-0.5">二樓（上層）</h4>
+              <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">可由一樓「大樓梯」直接走上「二樓平台 (Upper Landing)」。擁有許多臥室、陽台與儀式閣樓。</p>
+            </div>
+          </div>
+
+          <!-- Room Symbols -->
+          <div class="space-y-2.5">
+            <h4 class="text-sm font-bold text-zinc-200">房間特殊符號（首次發現時觸發）：</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="p-3.5 rounded-xl bg-emerald-950/30 border border-emerald-700/30 flex items-start gap-3">
+                <span class="text-2xl">🌀</span>
+                <div>
+                  <div class="text-sm font-bold text-emerald-300">事件 (Event)</div>
+                  <p class="text-xs text-zinc-400 mt-0.5">綠色螺旋符號。抽一張事件卡並立即結算。</p>
+                </div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-amber-950/30 border border-amber-700/30 flex items-start gap-3">
+                <span class="text-2xl">🐂</span>
+                <div>
+                  <div class="text-sm font-bold text-amber-300">物品 (Item)</div>
+                  <p class="text-xs text-zinc-400 mt-0.5">金色牛頭符號。抽一張物品卡並納入裝備。</p>
+                </div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-purple-950/30 border border-purple-700/30 flex items-start gap-3">
+                <span class="text-2xl">🐦‍⬛</span>
+                <div>
+                  <div class="text-sm font-bold text-purple-300">預兆 (Omen)</div>
+                  <p class="text-xs text-zinc-400 mt-0.5">紫色烏鴉符號。抽一張預兆卡，回合結束需作祟檢定！</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Placement Rules Card -->
+        <div class="lg:col-span-5 gothic-card rounded-2xl p-6 space-y-4">
+          <h4 class="font-serif font-bold text-lg text-white border-b border-white/10 pb-3">門道對齊與強制打通規則</h4>
+          <ul class="space-y-3 text-xs sm:text-sm text-zinc-300">
+            <li class="flex gap-2.5">
+              <span class="text-crimson-400 font-bold">01.</span>
+              <span><strong>門道必須對接門道</strong>：放置新板塊時，必須讓新板塊的門對準你走過來的那扇門（一樓大門前門永遠封閉不可逃出）。</span>
+            </li>
+            <li class="flex gap-2.5">
+              <span class="text-crimson-400 font-bold">02.</span>
+              <span><strong>盡量避免死路</strong>：如果有多個方向可旋轉放置，應優先選擇不會將其他門道完全堵死的擺法。</span>
+            </li>
+            <li class="flex gap-2.5">
+              <span class="text-crimson-400 font-bold">03.</span>
+              <span><strong>無門可接時的「強制打通牆壁」</strong>：若該樓層所有尚未開啟的門道都已無法連接任何新板塊（建築空間被徹底封死），但仍有新房間被發現時，可將新板塊接在任意現有房間的「實心牆壁」旁，視為打通了一扇新門！</span>
+            </li>
+            <li class="flex gap-2.5">
+              <span class="text-crimson-400 font-bold">04.</span>
+              <span><strong>神秘升降梯 (Mystic Elevator)</strong>：每次進入時擲 2 顆骰子，依點數移動至地下室(0)、一樓(1-2)、二樓(3-4)或任選樓層(4+)，可連接該樓層任意空位。</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Panel 3: Cards -->
+      <div id="panel-cards" class="obj-panel hidden grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Item Card -->
+        <div class="gothic-card rounded-2xl p-6 border-t-4 border-t-amber-500 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-md bg-amber-500/15 text-amber-400 text-xs font-bold">🐂 物品卡 (Items)</span>
+              <span class="text-xs text-zinc-500">共 22 張</span>
+            </div>
+            <h3 class="font-serif font-bold text-xl text-white mb-2">物質裝備與武器</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed mb-4">
+              包含左輪手槍、斧頭、腎上腺素注射器、兔腳幸運符等。物品沒有攜帶上限，只要你拿得動就能全部帶在身上。
+            </p>
+            <div class="space-y-2 text-xs text-zinc-300 bg-zinc-900/70 p-4 rounded-xl">
+              <p>• <strong>使用時機</strong>：回合中任意時間點皆可使用，但<span class="text-amber-300">每件物品每回合限用一次</span>。</p>
+              <p>• <strong>交易與丟棄</strong>：同房間的兩位探險者可互相給予或交換物品；你也可以隨時將物品丟在當前房間（其他玩家路過可撿起）。</p>
+              <p>• <strong>戰鬥搶奪（偷竊）</strong>：當你在物理戰鬥中對敵人造成 <span class="text-red-400 font-bold">2 點或以上物理傷害</span>時，可選擇放棄造成傷害，改為直接搶走對方身上 1 件可交易的物品或預兆！</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Omen Card -->
+        <div class="gothic-card rounded-2xl p-6 border-t-4 border-t-purple-500 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-md bg-purple-500/15 text-purple-400 text-xs font-bold">🐦‍⬛ 預兆卡 (Omens)</span>
+              <span class="text-xs text-zinc-500">共 13 張</span>
+            </div>
+            <h3 class="font-serif font-bold text-xl text-white mb-2">被詛咒的器物與異象</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed mb-4">
+              如「水晶球」、「面具」、「瘋漢」、「女孩」或「狗」。大多兼具強力持續能力與伴隨而來的精神侵蝕。
+            </p>
+            <div class="space-y-2 text-xs text-zinc-300 bg-zinc-900/70 p-4 rounded-xl">
+              <p>• <strong>強制檢定核心</strong>：只要抽到預兆卡（即使作祟尚未發生），在<span class="text-purple-300 font-bold">該回合結束時必須進行「作祟檢定」</span>。</p>
+              <p>• <strong>持有規則</strong>：預兆卡同物品卡一樣可交易、丟棄或被搶奪（部分伴隨 NPC 如「狗」或「女孩」有特殊跟隨規則，不可被搶奪）。</p>
+              <p>• <strong>劇本關鍵</strong>：作祟爆發後，許多預兆卡會成為封印儀式或擊殺怪物的唯一關鍵道具。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event Card -->
+        <div class="gothic-card rounded-2xl p-6 border-t-4 border-t-emerald-500 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-400 text-xs font-bold">🌀 事件卡 (Events)</span>
+              <span class="text-xs text-zinc-500">共 45 張</span>
+            </div>
+            <h3 class="font-serif font-bold text-xl text-white mb-2">突發靈異與環境衝擊</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed mb-4">
+              踏入未知房間時遭遇的突發狀況，例如地面塌陷、鬼手抓腳、牆壁滲血或低語幻覺。
+            </p>
+            <div class="space-y-2 text-xs text-zinc-300 bg-zinc-900/70 p-4 rounded-xl">
+              <p>• <strong>立即結算</strong>：大聲朗讀卡片內容並立即執行效果，結算完畢後放入事件棄牌堆。</p>
+              <p>• <strong>屬性檢定</strong>：大多數事件要求擲對應屬性的骰子（例如「進行一次理智 4+ 檢定」），成功獲得屬性獎勵，失敗則遭受傷害或陷入負面狀態。</p>
+              <p>• <strong>作祟後仍有效</strong>：即使在作祟爆發後，英雄或叛徒首次踏入帶有事件符號的新房間時，依然必須抽事件卡！</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 4: Custom Dice -->
+      <div id="panel-dice" class="obj-panel hidden gothic-card rounded-2xl p-6 sm:p-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <span class="px-3 py-1 rounded-lg bg-crimson-500/15 border border-crimson-500/30 text-crimson-400 text-xs font-semibold">全遊戲唯一隨機數來源 · 8 顆特製六面骰</span>
+            <h3 class="font-serif font-bold text-2xl text-white">特製六面骰 (Custom Dice)</h3>
+            <p class="text-sm sm:text-base text-zinc-300 leading-relaxed">
+              《山中小屋》不使用傳統 1–6 點的骰子，而是配備 <strong class="text-white">8 顆特製六面骰</strong>。每顆骰子的六個面上僅刻有 <span class="text-amber-400 font-bold">0、1、2</span> 三種數字（各出現兩次）。
+            </p>
+            <div class="grid grid-cols-3 gap-3 pt-2">
+              <div class="p-4 rounded-xl bg-zinc-900 border border-zinc-800 text-center">
+                <div class="text-2xl font-display font-black text-zinc-500">0</div>
+                <div class="text-xs text-zinc-400 mt-1">空白面 (2面)</div>
+                <div class="text-[11px] text-zinc-500">機率 33.3%</div>
+              </div>
+              <div class="p-4 rounded-xl bg-zinc-900 border border-zinc-800 text-center">
+                <div class="text-2xl font-display font-black text-zinc-200">1</div>
+                <div class="text-xs text-zinc-400 mt-1">一點面 (2面)</div>
+                <div class="text-[11px] text-zinc-500">機率 33.3%</div>
+              </div>
+              <div class="p-4 rounded-xl bg-zinc-900 border border-amber-500/30 text-center">
+                <div class="text-2xl font-display font-black text-amber-400">2</div>
+                <div class="text-xs text-amber-300 mt-1">兩點面 (2面)</div>
+                <div class="text-[11px] text-zinc-500">機率 33.3%</div>
+              </div>
+            </div>
+            <div class="p-4 rounded-xl bg-zinc-900/90 border border-white/10 text-xs sm:text-sm text-zinc-300 space-y-1.5">
+              <p>🎯 <strong>核心運算公式</strong>：當需要進行某項屬性檢定（例如「力量檢定」）時，查看你角色卡夾子目前指向的<span class="text-amber-300 font-semibold">力量數值</span>（如數值為 5），便拿起 <span class="text-amber-300 font-semibold">5 顆骰子</span>擲出並加總點數（期望值 = 屬性值 × 1.0）。</p>
+              <p>⚠️ <strong>上限限制</strong>：無論物品或技能如何加成，單次檢定最多只能擲出遊戲附帶的 <strong class="text-white">8 顆骰子</strong>。</p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-zinc-950/90 rounded-2xl p-6 border border-zinc-800 text-center space-y-4">
+            <h4 class="font-serif font-bold text-lg text-white">骰面分佈視覺化</h4>
+            <div class="flex justify-center gap-3 flex-wrap py-2">
+              <div class="w-14 h-14 rounded-xl bg-zinc-900 border-2 border-zinc-700 flex items-center justify-center text-2xl font-bold text-zinc-500 shadow-inner">0</div>
+              <div class="w-14 h-14 rounded-xl bg-zinc-900 border-2 border-zinc-700 flex items-center justify-center text-2xl font-bold text-zinc-500 shadow-inner">0</div>
+              <div class="w-14 h-14 rounded-xl bg-zinc-900 border-2 border-zinc-500 flex items-center justify-center text-2xl font-bold text-white shadow-md">1</div>
+              <div class="w-14 h-14 rounded-xl bg-zinc-900 border-2 border-zinc-500 flex items-center justify-center text-2xl font-bold text-white shadow-md">1</div>
+              <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-amber-500/20 to-crimson-600/20 border-2 border-amber-500 flex items-center justify-center text-2xl font-bold text-amber-400 shadow-amber-glow">2</div>
+              <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-amber-500/20 to-crimson-600/20 border-2 border-amber-500 flex items-center justify-center text-2xl font-bold text-amber-400 shadow-amber-glow">2</div>
+            </div>
+            <p class="text-xs text-zinc-400">
+              每顆骰子平均期望值恰好為 <strong class="text-white">1.0 點</strong>，最大為 2 點，最小為 0 點。這意味著即使擁有 8 顆骰子，運氣極差時仍可能擲出 0 點！
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 5: Rulebooks -->
+      <div id="panel-rulebooks" class="obj-panel hidden grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="gothic-card rounded-2xl p-6 sm:p-8 border border-crimson-700/40 relative overflow-hidden">
+          <div class="absolute top-0 right-0 px-3 py-1 bg-crimson-800 text-white text-xs font-bold rounded-bl-xl">叛徒專屬 · 嚴禁偷看</div>
+          <h3 class="font-serif font-bold text-2xl text-crimson-400 mb-3">📕 《叛徒手冊》Traitor's Tome</h3>
+          <p class="text-sm text-zinc-300 leading-relaxed mb-4">
+            作祟爆發後，由被指派為「叛徒」的玩家帶離遊戲桌，前往另一個房間或角落獨自閱讀的秘密劇本。
+          </p>
+          <ul class="space-y-2 text-xs sm:text-sm text-zinc-400">
+            <li>• <strong>專屬勝利條件</strong>：通常為消滅所有英雄、完成黑暗獻祭或阻止英雄逃脫。</li>
+            <li>• <strong>怪物控制權</strong>：詳載召喚出的怪物數值（速度、力量、理智）、特殊移動方式及免疫能力。</li>
+            <li>• <strong>資訊不對稱</strong>：叛徒不需要向英雄公開自己的勝利條件或怪物的弱點，只能回答規則允許的公開問題。</li>
+          </ul>
+        </div>
+
+        <div class="gothic-card rounded-2xl p-6 sm:p-8 border border-sky-700/40 relative overflow-hidden">
+          <div class="absolute top-0 right-0 px-3 py-1 bg-sky-800 text-white text-xs font-bold rounded-bl-xl">英雄共有 · 公開討論</div>
+          <h3 class="font-serif font-bold text-2xl text-sky-400 mb-3">📘 《生存者手冊》Secrets of Survival</h3>
+          <p class="text-sm text-zinc-300 leading-relaxed mb-4">
+            留在桌上的其餘玩家（英雄方）共同翻閱的手冊，記載了如何在這場噩夢中存活並擊敗叛徒的線索。
+          </p>
+          <ul class="space-y-2 text-xs sm:text-sm text-zinc-400">
+            <li>• <strong>求生目標</strong>：例如尋找特定聖物淨化房間、摧毀怪物巢穴，或合力擊殺變異的叛徒。</li>
+            <li>• <strong>特殊檢定機制</strong>：提供英雄執行儀式或合成武器的屬性檢定公式。</li>
+            <li>• <strong>協作與保密</strong>：英雄之間可以自由討論戰術，但手冊內容<span class="text-sky-300">嚴禁給叛徒看到</span>。</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Panel 6: Tokens & Monsters -->
+      <div id="panel-tokens" class="obj-panel hidden gothic-card rounded-2xl p-6 sm:p-8">
+        <h3 class="font-serif font-bold text-2xl text-white mb-2">指示物與怪物標記 (Tokens & Monsters)</h3>
+        <p class="text-sm text-zinc-400 mb-6">隨遊戲進程與劇本展開而放置在版圖上的實體標記，用以追蹤狀態、怪物位置與環境變化。</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-4 rounded-xl bg-zinc-900/90 border border-zinc-800">
+            <div class="text-xl mb-2">🧍</div>
+            <h4 class="font-bold text-white text-sm">探險者模型 & 屬性夾</h4>
+            <p class="text-xs text-zinc-400 mt-1">6 個對應角色顏色的塑膠微縮模型，以及 24 個黑色塑膠滑動夾子（每位角色 4 個）。</p>
+          </div>
+          <div class="p-4 rounded-xl bg-zinc-900/90 border border-zinc-800">
+            <div class="text-xl mb-2">👹</div>
+            <h4 class="font-bold text-white text-sm">大 / 小型怪物指示物</h4>
+            <p class="text-xs text-zinc-400 mt-1">紅色圓形標記（小型怪物如殭屍、蝙蝠群）與大型五邊形標記（如巨龍、科學怪人），受擊倒地時翻面為「昏迷」狀態。</p>
+          </div>
+          <div class="p-4 rounded-xl bg-zinc-900/90 border border-zinc-800">
+            <div class="text-xl mb-2">🌀</div>
+            <h4 class="font-bold text-white text-sm">特殊房間與事件標記</h4>
+            <p class="text-xs text-zinc-400 mt-1">包含「密道 (Secret Passage)」、「滑道 (Slide)」、「祝福 (Blessing)」、「煙霧 (Smoke)」與「牆壁開關」等圓形雙面指示物。</p>
+          </div>
+          <div class="p-4 rounded-xl bg-zinc-900/90 border border-zinc-800">
+            <div class="text-xl mb-2">🔢</div>
+            <h4 class="font-bold text-white text-sm">回合 / 計數指示物</h4>
+            <p class="text-xs text-zinc-400 mt-1">三角形數字標記（1–12），用於追蹤劇本倒數計時、炸彈引爆回合數或儀式完成進度。</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Section 3: Complete Game Flows (Interactive Stepper) -->
+  <section id="flows" class="py-16 sm:py-20 px-4 sm:px-6 max-w-7xl mx-auto border-t border-white/5">
+    <div class="mb-10">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber-400">Step-by-Step Gameplay Loop</span>
+      <h2 class="font-serif font-bold text-2xl sm:text-4xl text-white mt-1">完整遊戲流程解析 (Flows)</h2>
+      <p class="text-zinc-400 text-sm sm:text-base mt-2 max-w-2xl">
+        《山中小屋》的遊戲流程嚴謹分為四大階段。點擊下方階段卡片，逐步檢視每個子步驟的執行順序與新手易犯誤區。
+      </p>
+    </div>
+
+    <!-- Phase Selector Buttons -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
+      <button data-phase="0" class="phase-btn active text-left p-4 rounded-2xl bg-gradient-to-br from-crimson-900/70 to-zinc-900 border border-crimson-500/60 shadow-crimson-glow transition">
+        <div class="text-xs font-bold text-crimson-300 uppercase">Phase 0</div>
+        <div class="font-serif font-bold text-base sm:text-lg text-white mt-0.5">遊戲設置</div>
+        <div class="text-xs text-zinc-400 mt-1">Setup & 起始大宅</div>
+      </button>
+
+      <button data-phase="1" class="phase-btn text-left p-4 rounded-2xl gothic-card hover:border-white/20 transition">
+        <div class="text-xs font-bold text-amber-400 uppercase">Phase 1</div>
+        <div class="font-serif font-bold text-base sm:text-lg text-white mt-0.5">探索期（作祟前）</div>
+        <div class="text-xs text-zinc-400 mt-1">移動 · 發現 · 作祟檢定</div>
+      </button>
+
+      <button data-phase="2" class="phase-btn text-left p-4 rounded-2xl gothic-card hover:border-white/20 transition">
+        <div class="text-xs font-bold text-purple-400 uppercase">Phase 2</div>
+        <div class="font-serif font-bold text-base sm:text-lg text-white mt-0.5">作祟爆發與隔離</div>
+        <div class="text-xs text-zinc-400 mt-1">查表 · 閱讀劇本 · 重排順位</div>
+      </button>
+
+      <button data-phase="3" class="phase-btn text-left p-4 rounded-2xl gothic-card hover:border-white/20 transition">
+        <div class="text-xs font-bold text-red-400 uppercase">Phase 3</div>
+        <div class="font-serif font-bold text-base sm:text-lg text-white mt-0.5">對決期（作祟後）</div>
+        <div class="text-xs text-zinc-400 mt-1">戰鬥傷害 · 死亡 · 勝利</div>
+      </button>
+    </div>
+
+    <!-- Phase Content Display -->
+    <div id="phase-content" class="gothic-card rounded-3xl p-6 sm:p-10 shadow-2xl">
+      <!-- Dynamic Content Injected via JS -->
+    </div>
+  </section>
+
+  <!-- Section 4: Interactive Haunt Roll & Dice Simulator -->
+  <section id="simulator" class="py-16 sm:py-20 px-4 sm:px-6 max-w-7xl mx-auto border-t border-white/5">
+    <div class="mb-10">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-crimson-400">Interactive Lab</span>
+      <h2 class="font-serif font-bold text-2xl sm:text-4xl text-white mt-1">作祟檢定與特製骰模擬器</h2>
+      <p class="text-zinc-400 text-sm sm:text-base mt-2 max-w-2xl">
+        親手體驗《山中小屋》標誌性的 <code class="px-1.5 py-0.5 rounded bg-zinc-800 text-amber-300">0 / 1 / 2</code> 骰子機率，並測試不同「場上預兆卡總數」下作祟爆發的驚險瞬間。
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Left: Haunt Roll Simulator -->
+      <div class="lg:col-span-7 gothic-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/10">
+            <div>
+              <h3 class="font-serif font-bold text-xl text-white">👻 作祟檢定模擬器 (Haunt Roll)</h3>
+              <p class="text-xs text-zinc-400 mt-0.5">規則：擲 6 顆骰子，若總和 <strong class="text-crimson-400">嚴格小於 (&lt;)</strong> 場上預兆總數，作祟爆發！</p>
+            </div>
+            <span id="haunt-prob-badge" class="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold">
+              爆發機率：0.0%
+            </span>
+          </div>
+
+          <!-- Omen Count Slider -->
+          <div class="mt-6 space-y-2">
+            <div class="flex justify-between items-center">
+              <label for="omen-count" class="text-sm font-semibold text-zinc-200">場上已翻開的「預兆卡」總數（含剛抽到的這張）：</label>
+              <span id="omen-count-val" class="text-2xl font-display font-black text-purple-400">3 張</span>
+            </div>
+            <input id="omen-count" type="range" min="1" max="13" value="3" class="w-full accent-crimson-600 cursor-pointer h-2 bg-zinc-800 rounded-lg" />
+            <div class="flex justify-between text-[11px] text-zinc-500">
+              <span>1 張 (不可能爆發)</span>
+              <span>4 張 (開始危險)</span>
+              <span>7 張 (極高風險)</span>
+              <span>13 張 (必爆)</span>
+            </div>
+          </div>
+
+          <!-- 6 Dice Visual Display -->
+          <div class="mt-6">
+            <div class="text-xs text-zinc-400 mb-2">固定擲出 6 顆骰子結果：</div>
+            <div id="haunt-dice-container" class="grid grid-cols-6 gap-2 sm:gap-3">
+              <div class="aspect-square rounded-2xl bg-zinc-900 border border-zinc-700 flex items-center justify-center text-2xl sm:text-3xl font-display font-bold text-zinc-300">?</div>
+              <div class="aspect-square rounded-2xl bg-zinc-900 border border-zinc-700 flex items-center justify-center text-2xl sm:text-3xl font-display font-bold text-zinc-300">?</div>
+              <div class="aspect-square rounded-2xl bg-zinc-900 border border-zinc-700 flex items-center justify-center text-2xl sm:text-3xl font-display font-bold text-zinc-300">?</div>
+              <div class="aspect-square rounded-2xl bg-zinc-900 border border-zinc-700 flex items-center justify-center text-2xl sm:text-3xl font-display font-bold text-zinc-300">?</div>
+              <div class="aspect-square rounded-2xl bg-zinc-900 border border-zinc-700 flex items-center justify-center text-2xl sm:text-3xl font-display font-bold text-zinc-300">?</div>
+              <div class="aspect-square rounded-2xl bg-zinc-900 border border-zinc-700 flex items-center justify-center text-2xl sm:text-3xl font-display font-bold text-zinc-300">?</div>
+            </div>
+          </div>
+
+          <!-- Result Banner -->
+          <div id="haunt-result-box" class="mt-6 p-4 rounded-2xl bg-zinc-900/90 border border-zinc-800 text-center">
+            <p class="text-sm text-zinc-400">點擊下方按鈕進行回合結束時的作祟檢定</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <button id="roll-haunt-btn" class="flex-1 py-3.5 px-6 rounded-2xl bg-gradient-to-r from-crimson-700 to-crimson-600 hover:from-crimson-600 hover:to-crimson-500 text-white font-bold shadow-crimson-glow transition cursor-pointer">
+            🎲 執行作祟檢定 (擲 6 骰)
+          </button>
+        </div>
+
+        <!-- Edition Note -->
+        <div class="p-3.5 rounded-xl bg-zinc-950/80 border border-white/5 text-xs text-zinc-400 leading-relaxed">
+          <strong class="text-zinc-200">📌 版本規則差異註記：</strong>本模擬器採用最經典的<strong>第二版（及繁體中文版）規則</strong>：固定擲 6 顆骰子，總和 <code class="text-crimson-400">&lt; 場上預兆總數</code> 即觸發作祟（例如場上 5 張預兆時，擲出 0–4 點即爆發，擲出 5 點以上安全）。<br/>
+          <span class="text-zinc-500">*若遊玩 2022 年英文第三版 (3rd Edition)，規則改為「擲出等於當前預兆數量的骰子，總和 ≥ 5 即爆發」。</span>
+        </div>
+      </div>
+
+      <!-- Right: General Attribute Check Simulator -->
+      <div class="lg:col-span-5 gothic-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
+        <div>
+          <div class="pb-4 border-b border-white/10">
+            <h3 class="font-serif font-bold text-xl text-white">⚔️ 屬性 / 戰鬥擲骰器</h3>
+            <p class="text-xs text-zinc-400 mt-0.5">選擇 1–8 顆骰子進行事件檢定或物理/心智戰鬥比拼</p>
+          </div>
+
+          <div class="mt-6 space-y-3">
+            <div class="flex justify-between items-center">
+              <label for="attr-dice-count" class="text-sm font-semibold text-zinc-200">角色當前屬性值（骰子數量）：</label>
+              <span id="attr-dice-val" class="text-2xl font-display font-black text-amber-400">4 顆</span>
+            </div>
+            <input id="attr-dice-count" type="range" min="1" max="8" value="4" class="w-full accent-amber-500 cursor-pointer h-2 bg-zinc-800 rounded-lg" />
+          </div>
+
+          <div id="attr-dice-container" class="mt-6 grid grid-cols-4 gap-2.5">
+            <!-- Populated dynamically -->
+          </div>
+
+          <div id="attr-result-box" class="mt-6 p-4 rounded-2xl bg-zinc-900/90 border border-zinc-800 text-center">
+            <div class="text-xs text-zinc-400">檢定總點數</div>
+            <div class="text-3xl font-display font-black text-white mt-1">—</div>
+          </div>
+        </div>
+
+        <button id="roll-attr-btn" class="w-full py-3.5 px-6 rounded-2xl bg-zinc-800 hover:bg-zinc-700 border border-amber-500/40 text-amber-300 font-bold transition cursor-pointer">
+          ⚡ 擲出屬性檢定骰
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: FAQ Accordion -->
+  <section id="faq" class="py-16 sm:py-20 px-4 sm:px-6 max-w-5xl mx-auto border-t border-white/5">
+    <div class="text-center mb-10">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-crimson-400">Edge Cases & Clarifications</span>
+      <h2 class="font-serif font-bold text-2xl sm:text-4xl text-white mt-1">新手最常問的 6 大關鍵規則 Q&A</h2>
+    </div>
+
+    <div id="faq-list" class="space-y-3">
+      <!-- FAQ items generated via JS -->
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 bg-zinc-950/80 py-10 px-4 sm:px-6 mt-12">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+      <div class="flex items-center gap-2">
+        <span class="font-serif font-bold text-zinc-300">山中小屋 Betrayal at House on the Hill</span>
+        <span>· 玩家社群互動教學指南</span>
+      </div>
+      <div>
+        願你的速度永遠夠快，願你抽到的預兆永遠不會在今夜甦醒。
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Application Logic -->
+  <script>
+    // 1. Scroll Progress Bar & Mobile Navigation
+    const scrollProgress = document.getElementById('scroll-progress');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      scrollProgress.style.width = `${pct}%`;
+    });
+
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // 2. Objects Explorer Tabs & Search Filter
+    const objTabs = document.querySelectorAll('.obj-tab');
+    const objPanels = document.querySelectorAll('.obj-panel');
+
+    objTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.tab;
+        objTabs.forEach(t => {
+          t.classList.remove('active', 'bg-crimson-700', 'text-white', 'shadow-crimson-glow');
+          t.classList.add('bg-zinc-900/80', 'text-zinc-400');
+        });
+        tab.classList.add('active', 'bg-crimson-700', 'text-white', 'shadow-crimson-glow');
+        tab.classList.remove('bg-zinc-900/80', 'text-zinc-400');
+
+        objPanels.forEach(panel => {
+          panel.classList.toggle('hidden', panel.id !== `panel-${target}`);
+        });
+      });
+    });
+
+    // Search Filter across Object Panels
+    const objectSearch = document.getElementById('object-search');
+    objectSearch.addEventListener('input', (e) => {
+      const query = e.target.value.trim().toLowerCase();
+      if (!query) return;
+      for (const panel of objPanels) {
+        if (panel.textContent.toLowerCase().includes(query)) {
+          const tabName = panel.id.replace('panel-', '');
+          const matchingTab = document.querySelector(`.obj-tab[data-tab="${tabName}"]`);
+          if (matchingTab) matchingTab.click();
+          break;
+        }
+      }
+    });
+
+    // 3. Interactive Explorer Stat Trackers (Brandon Jaspers)
+    const characterStats = [
+      { key: 'might', label: '力量 Might', color: 'text-red-400', track: ['💀', 2, 3, 3, 4, 5, 6, 6, 7], startIdx: 4, currentIdx: 4 },
+      { key: 'speed', label: '速度 Speed', color: 'text-amber-400', track: ['💀', 3, 4, 4, 4, 5, 6, 7, 8], startIdx: 3, currentIdx: 3 },
+      { key: 'sanity', label: '理智 Sanity', color: 'text-blue-400', track: ['💀', 3, 3, 3, 4, 5, 6, 7, 8], startIdx: 4, currentIdx: 4 },
+      { key: 'knowledge', label: '知識 Knowledge', color: 'text-purple-400', track: ['💀', 1, 3, 3, 5, 5, 6, 6, 7], startIdx: 3, currentIdx: 3 },
+    ];
+
+    const statTrackersContainer = document.getElementById('stat-trackers');
+    const hauntActiveCheckbox = document.getElementById('sim-haunt-active');
+
+    function renderStatTrackers() {
+      const isHaunt = hauntActiveCheckbox.checked;
+      statTrackersContainer.innerHTML = characterStats.map((stat, sIdx) => {
+        const isDead = isHaunt && stat.currentIdx === 0;
+        return `
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold ${stat.color}">${stat.label}</span>
+              <div class="flex items-center gap-1.5">
+                ${isDead ? '<span class="px-2 py-0.5 rounded bg-red-600 text-white font-bold animate-pulse">角色死亡！</span>' : ''}
+                <button onclick="adjustStat(${sIdx}, -1)" class="w-6 h-6 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-bold">-</button>
+                <button onclick="adjustStat(${sIdx}, 1)" class="w-6 h-6 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-bold">+</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-9 gap-1 text-center text-xs font-bold">
+              ${stat.track.map((val, idx) => {
+                const isSelected = idx === stat.currentIdx;
+                const isStart = idx === stat.startIdx;
+                let cellStyle = 'bg-zinc-900 text-zinc-500 border border-zinc-800';
+                if (isStart) cellStyle = 'bg-emerald-950/60 text-emerald-400 border border-emerald-500/40';
+                if (isSelected) {
+                  cellStyle = idx === 0 
+                    ? 'bg-red-600 text-white border-2 border-red-300 scale-105 shadow-crimson-glow' 
+                    : 'bg-amber-500 text-zinc-950 border-2 border-white scale-105 shadow-md';
+                }
+                return `<div class="py-1.5 rounded-lg transition-all ${cellStyle}">${val}</div>`;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.adjustStat = function(statIndex, delta) {
+      const isHaunt = hauntActiveCheckbox.checked;
+      const stat = characterStats[statIndex];
+      const minIndex = isHaunt ? 0 : 1; // Before haunt, cannot reach skull (index 0)
+      const nextIdx = Math.max(minIndex, Math.min(stat.track.length - 1, stat.currentIdx + delta));
+      stat.currentIdx = nextIdx;
+      renderStatTrackers();
+    };
+
+    hauntActiveCheckbox.addEventListener('change', () => {
+      if (!hauntActiveCheckbox.checked) {
+        characterStats.forEach(s => { if (s.currentIdx === 0) s.currentIdx = 1; });
+      }
+      renderStatTrackers();
+    });
+    renderStatTrackers();
+
+    // 4. Complete Game Flows Data & Interactive Stepper
+    const phasesData = [
+      {
+        badge: 'Phase 0 · 遊戲設置 (Setup)',
+        title: '踏入大宅前的準備工作',
+        summary: '在第一回合開始前，玩家需建立初始大宅結構並配置角色與牌庫。',
+        steps: [
+          {
+            num: '01',
+            title: '挑選探險者並夾上屬性夾',
+            desc: '每位玩家選一張角色卡並決定使用正面或背面人物，將 4 個黑色塑膠夾夾在對應的「綠色初始數值」上，並拿取同色角色模型。'
+          },
+          {
+            num: '02',
+            title: '擺放初始起始板塊',
+            desc: '將「大廳 (Entrance Hall)」、「門廳 (Foyer)」與「大樓梯 (Grand Staircase)」三張相連的起始板塊放在桌面中央一樓區域；另外將「二樓平台 (Upper Landing)」放在一旁作為二樓起點。所有玩家模型放入大廳。'
+          },
+          {
+            num: '03',
+            title: '洗勻房間與三大卡牌庫',
+            desc: '將剩餘房間板塊面朝下洗勻成一疊；分別洗勻「事件卡」、「物品卡」與「預兆卡」三疊牌庫；將《叛徒手冊》與《生存者手冊》放在桌面旁備用。'
+          },
+          {
+            num: '04',
+            title: '決定起始玩家',
+            desc: '由「角色生日最接近今天」的玩家擔任起始玩家，依順時針方向輪流進行回合。'
+          }
+        ],
+        proTip: '新手提示：遊戲開始時不要把「地下室」板塊提前翻出來！地下室必須等有人觸發滑道、事件或搭乘神秘升降梯時才會開啟。'
+      },
+      {
+        badge: 'Phase 1 · 探索期 (Exploration Phase)',
+        title: '作祟發生前的探索與積累',
+        summary: '在作祟檢定失敗之前，所有玩家都是同一陣線的探險隊。每位玩家的回合依序執行以下動作：',
+        steps: [
+          {
+            num: '1. 移動 (Move)',
+            desc: '你本回合最多可移動「等於當前速度 (Speed) 數值」的步數（每穿過一扇門進入相鄰房間消耗 1 點移動力）。注意：進入或離開有「敵對單位」的房間時，每個敵對單位需額外多消耗 +1 點移動力（探索期無敵對單位，但作祟後非常重要！）。'
+          },
+          {
+            num: '2. 發現新房間 (Discovering a New Room)',
+            desc: '當你穿過一扇尚未連接房間的門道時，從房間牌庫頂端一張張翻開，直到找到一張「符合當前樓層」的板塊並對齊門道擺放。只要發現新房間，你本回合的移動立即強制結束（即使還有剩餘速度步數）！'
+          },
+          {
+            num: '3. 結算房間符號與卡牌',
+            desc: '若新發現的房間印有特殊符號（🌀事件 / 🐂物品 / 🐦‍⬛預兆），立即抽取對應牌庫最上方一張牌並結算（抽物品獲得裝備；抽事件立即擲骰結算；抽預兆獲得預兆並準備作祟檢定）。已探索過的房間再次經過時不再抽牌。'
+          },
+          {
+            num: '4. 使用物品與交易 (任意時機)',
+            desc: '在回合中的任何時候（移動前、移動中或結算後），你都可以使用身上的物品卡（每張卡每回合限用 1 次），或與同一房間的其他探險者自由交易、給予物品。'
+          },
+          {
+            num: '5. 作祟檢定 (Haunt Roll - 回合結束時)',
+            desc: '如果你在本回合中抽到了「預兆卡」，在回合結束時必須擲 6 顆特製骰子。若點數總和「嚴格小於 (<)」場上已翻開的預兆卡總數，作祟立即爆發！'
+          }
+        ],
+        proTip: '關鍵規則：就算你本回合抽了預兆卡、且作祟檢定沒有失敗，你依然不能繼續移動——因為發現新房間時移動就已經結束了。'
+      },
+      {
+        badge: 'Phase 2 · 作祟爆發階段 (The Haunt)',
+        title: '背叛降臨與秘密隔離閱讀',
+        summary: '一旦作祟檢定失敗，遊戲氛圍瞬間逆轉！請嚴格按照以下四個步驟進行轉場：',
+        steps: [
+          {
+            num: '01',
+            title: '停止當前玩家剩餘回合',
+            desc: '觸發作祟的玩家回合立即結束（不再進行後續動作）。'
+          },
+          {
+            num: '02',
+            title: '交叉比對作祟表 (Haunt Chart)',
+            desc: '翻開《叛徒手冊》前面的作祟對照表，以「剛剛觸發作祟的那張預兆卡名稱」與「該玩家所在的房間名稱」進行交叉比對，找出對應的「劇本編號」與「叛徒是誰」（例如：作祟觸發者、知識最高者、或是最年輕的角色等）。'
+          },
+          {
+            num: '03',
+            title: '雙方隔離閱讀專屬劇本',
+            desc: '叛徒拿取《叛徒手冊》離開房間獨自閱讀該劇本；其餘所有玩家成為「英雄 / 生存者」，共同閱讀《生存者手冊》的同編號劇本。雙方有約 3–5 分鐘時間閱讀目標、放置劇本指示物並秘密規劃戰術。'
+          },
+          {
+            num: '04',
+            title: '重新排列回合順序',
+            desc: '叛徒回到桌邊後，原本的順位作廢！由「叛徒左手邊的第一位英雄」開始順時針進行所有英雄的回合，等到所有英雄都行動完畢後，最後才輪到「叛徒與怪物」的回合。'
+          }
+        ],
+        proTip: '特別情況：極少數劇本（如「隱藏叛徒」劇本）會指示無人離開房間，大家一起閱讀《生存者手冊》並在暗中互相猜忌！'
+      },
+      {
+        badge: 'Phase 3 · 對決期 (Combat & Victory)',
+        title: '生死搏鬥、怪物行動與勝利條件',
+        summary: '進入後半場，骷髏頭死亡線正式啟動，所有規則進入全面對抗模式：',
+        steps: [
+          {
+            num: '1. 死亡機制正式解鎖',
+            desc: '作祟爆發後，無論英雄或叛徒，只要四項屬性中的任何一項降至「💀 骷髏頭」標記，該角色立即死亡！死亡角色將所有攜帶的物品與預兆留在原地房間，並將模型倒放（部分劇本會規定叛徒死後仍可繼續操控怪物）。'
+          },
+          {
+            num: '2. 戰鬥與傷害結算 (Combat)',
+            desc: '每回合限發動一次攻擊（針對同房間的敵人）。雙方同時擲出對應屬性的骰子比大小：物理攻擊比「力量」，精神攻擊比「理智」或「知識」（視武器/技能而定）。點數高者獲勝，差值即為傷害點數！受物理傷害者可自由分配扣減「力量」或「速度」格數；受心智傷害者可自由分配扣減「理智」或「知識」格數（平手則雙方無傷）。'
+          },
+          {
+            num: '3. 怪物行動規則',
+            desc: '在叛徒回合結束後，由叛徒操控所有場上怪物移動與攻擊。怪物無視房間符號（不會抽事件/物品/預兆卡）、不受敵對單位阻擋移動懲罰，且受到傷害時不會扣屬性，而是依劇本規定「昏迷（倒地跳過下回合）」或直接被消滅。'
+          },
+          {
+            num: '4. 達成勝利條件',
+            desc: '當英雄方率先完成《生存者手冊》的求生任務，或叛徒率先達成《叛徒手冊》的毀滅目標時，遊戲立即結束並宣告該陣營獲勝！'
+          }
+        ],
+        proTip: '戰鬥技巧：如果你在物理攻擊中贏了對手 2 點以上，別忘了你可以選擇「放棄造成傷害」，改為直接搶走對方身上最關鍵的那張預兆卡！'
+      }
+    ];
+
+    const phaseBtns = document.querySelectorAll('.phase-btn');
+    const phaseContent = document.getElementById('phase-content');
+
+    function renderPhase(index) {
+      const data = phasesData[index];
+      phaseContent.innerHTML = `
+        <div class="space-y-6">
+          <div class="border-b border-white/10 pb-5">
+            <span class="inline-block px-3 py-1 rounded-full bg-crimson-500/15 border border-crimson-500/30 text-crimson-300 text-xs font-bold mb-2">${data.badge}</span>
+            <h3 class="font-serif font-bold text-2xl sm:text-3xl text-white">${data.title}</h3>
+            <p class="text-sm sm:text-base text-zinc-400 mt-2">${data.summary}</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${data.steps.map(step => `
+              <div class="p-5 rounded-2xl bg-zinc-900/80 border border-white/5 hover:border-crimson-500/30 transition">
+                <div class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-1">${step.num}</div>
+                <h4 class="font-bold text-base sm:text-lg text-white mb-2">${step.title}</h4>
+                <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">${step.desc}</p>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="p-4 rounded-2xl bg-amber-950/30 border border-amber-500/30 flex items-start gap-3">
+            <span class="text-xl">💡</span>
+            <p class="text-xs sm:text-sm text-amber-200/90 leading-relaxed">${data.proTip}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    phaseBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.dataset.phase, 10);
+        phaseBtns.forEach(b => {
+          b.classList.remove('active', 'bg-gradient-to-br', 'from-crimson-900/70', 'to-zinc-900', 'border-crimson-500/60', 'shadow-crimson-glow');
+          b.classList.add('gothic-card');
+        });
+        btn.classList.remove('gothic-card');
+        btn.classList.add('active', 'bg-gradient-to-br', 'from-crimson-900/70', 'to-zinc-900', 'border-crimson-500/60', 'shadow-crimson-glow');
+        renderPhase(idx);
+      });
+    });
+    renderPhase(0);
+
+    // 5. Haunt Roll & Attribute Dice Simulators
+    const dieFaces = [0, 0, 1, 1, 2, 2];
+    function rollCustomDie() {
+      return dieFaces[Math.floor(Math.random() * dieFaces.length)];
+    }
+
+    // Exact Haunt Probability Calculator (6 dice of {0,1,2})
+    function calcHauntProbability(omenCount) {
+      let totalOutcomes = Math.pow(3, 6); // 729 equally likely combinations of {0,1,2}
+      let hauntOutcomes = 0;
+      function backtrack(dieIdx, currentSum) {
+        if (dieIdx === 6) {
+          if (currentSum < omenCount) hauntOutcomes++;
+          return;
+        }
+        for (let val = 0; val <= 2; val++) {
+          backtrack(dieIdx + 1, currentSum + val);
+        }
+      }
+      backtrack(0, 0);
+      return ((hauntOutcomes / totalOutcomes) * 100).toFixed(1);
+    }
+
+    const omenSlider = document.getElementById('omen-count');
+    const omenCountVal = document.getElementById('omen-count-val');
+    const hauntProbBadge = document.getElementById('haunt-prob-badge');
+    const hauntDiceContainer = document.getElementById('haunt-dice-container');
+    const hauntResultBox = document.getElementById('haunt-result-box');
+    const rollHauntBtn = document.getElementById('roll-haunt-btn');
+
+    function updateOmenUI() {
+      const count = parseInt(omenSlider.value, 10);
+      omenCountVal.textContent = `${count} 張`;
+      const prob = calcHauntProbability(count);
+      hauntProbBadge.textContent = `爆發機率：${prob}%`;
+    }
+    omenSlider.addEventListener('input', updateOmenUI);
+    updateOmenUI();
+
+    rollHauntBtn.addEventListener('click', () => {
+      const omenCount = parseInt(omenSlider.value, 10);
+      const rolls = Array.from({ length: 6 }, () => rollCustomDie());
+      const sum = rolls.reduce((a, b) => a + b, 0);
+      const isHaunt = sum < omenCount;
+
+      hauntDiceContainer.innerHTML = rolls.map(val => {
+        const valStyle = val === 2 
+          ? 'border-amber-500 text-amber-400 bg-amber-500/10' 
+          : val === 1 
+            ? 'border-zinc-500 text-white bg-zinc-900' 
+            : 'border-zinc-800 text-zinc-500 bg-zinc-950';
+        return `<div class="animate-dice aspect-square rounded-2xl border-2 ${valStyle} flex items-center justify-center text-2xl sm:text-3xl font-display font-bold shadow-md">${val}</div>`;
+      }).join('');
+
+      if (isHaunt) {
+        hauntResultBox.className = 'mt-6 p-4 rounded-2xl bg-crimson-950/80 border border-crimson-500 text-center shadow-crimson-glow';
+        hauntResultBox.innerHTML = `
+          <div class="text-lg sm:text-xl font-serif font-black text-crimson-400">⚡ 作祟爆發！(總和 ${sum} 點 &lt; 預兆 ${omenCount} 張)</div>
+          <p class="text-xs sm:text-sm text-zinc-200 mt-1">大宅深處傳來毛骨悚然的尖叫——立即翻開作祟表尋找叛徒！</p>
+        `;
+      } else {
+        hauntResultBox.className = 'mt-6 p-4 rounded-2xl bg-emerald-950/50 border border-emerald-500/40 text-center';
+        hauntResultBox.innerHTML = `
+          <div class="text-lg sm:text-xl font-serif font-bold text-emerald-400">🛡️ 平安無事 (總和 ${sum} 點 ≥ 預兆 ${omenCount} 張)</div>
+          <p class="text-xs sm:text-sm text-zinc-300 mt-1">陰影暫時退去，換下一位探險者行動。</p>
+        `;
+      }
+    });
+
+    // General Attribute Dice Roller
+    const attrSlider = document.getElementById('attr-dice-count');
+    const attrDiceVal = document.getElementById('attr-dice-val');
+    const attrDiceContainer = document.getElementById('attr-dice-container');
+    const attrResultBox = document.getElementById('attr-result-box');
+    const rollAttrBtn = document.getElementById('roll-attr-btn');
+
+    function renderPlaceholderAttrDice() {
+      const count = parseInt(attrSlider.value, 10);
+      attrDiceVal.textContent = `${count} 顆`;
+      attrDiceContainer.innerHTML = Array.from({ length: count }, () => `
+        <div class="aspect-square rounded-xl bg-zinc-900 border border-zinc-700 flex items-center justify-center text-xl font-display font-bold text-zinc-400">?</div>
+      `).join('');
+    }
+    attrSlider.addEventListener('input', renderPlaceholderAttrDice);
+    renderPlaceholderAttrDice();
+
+    rollAttrBtn.addEventListener('click', () => {
+      const count = parseInt(attrSlider.value, 10);
+      const rolls = Array.from({ length: count }, () => rollCustomDie());
+      const sum = rolls.reduce((a, b) => a + b, 0);
+
+      attrDiceContainer.innerHTML = rolls.map(val => {
+        const valStyle = val === 2 
+          ? 'border-amber-500 text-amber-400 bg-amber-500/10' 
+          : val === 1 
+            ? 'border-zinc-500 text-white bg-zinc-900' 
+            : 'border-zinc-800 text-zinc-500 bg-zinc-950';
+        return `<div class="animate-dice aspect-square rounded-xl border-2 ${valStyle} flex items-center justify-center text-xl font-display font-bold">${val}</div>`;
+      }).join('');
+
+      attrResultBox.innerHTML = `
+        <div class="text-xs text-zinc-400">共擲出 ${count} 顆骰子 · 總點數</div>
+        <div class="text-3xl font-display font-black text-amber-400 mt-1">${sum} 點</div>
+      `;
+    });
+
+    // 6. FAQ Accordion
+    const faqs = [
+      {
+        q: 'Q1：作祟爆發後，英雄或叛徒還能繼續探索未翻開的新房間嗎？',
+        a: '可以！作祟爆發後，大宅的探索規則依然有效。任何人走進未開門的門道時，都必須翻開新房間板塊並立即停止該回合移動；若新房間有事件、物品或預兆符號，也必須正常抽牌結算（只是抽到預兆卡後不再需要進行作祟檢定）。'
+      },
+      {
+        q: 'Q2：被困在地下室找不到樓梯上樓怎麼辦？',
+        a: '地下室初期沒有直接連通一樓的固定樓梯。你可以透過以下方式離開地下室：(1) 探索到地下室的「煤礦滑道」或「地下湖泊」等特殊通道；(2) 找到「神秘升降梯」擲骰上樓；(3) 探索到「樓梯間 (Stairs from Basement)」板塊，它會直接連接到一樓的「門廳 (Foyer)」。'
+      },
+      {
+        q: 'Q3：如果房間牌庫的某一層（例如地下室）全部抽光了怎麼辦？',
+        a: '如果某一樓層的房間板塊全部被翻開耗盡，該樓層就無法再開啟任何新門道（所有未連接的門道視為封死）。但該樓層的空間已足夠龐大，遊戲可正常繼續。'
+      },
+      {
+        q: 'Q4：怪物在回合中會受到房間的「事件」或「陷阱」影響嗎？',
+        a: '不會。怪物在移動時完全無視房間上的事件、物品、預兆符號，也不會觸發需要進行屬性檢定的房間負面效果（如「焦油坑」、「坍塌房間」等），除非劇本手冊中有特別明文規定。'
+      },
+      {
+        q: 'Q5：已經昏迷（Stunned）的怪物還能阻止英雄移動嗎？',
+        a: '不能！只有「清醒站立」的敵對單位（怪物或叛徒）在同房間時，才會對經過的英雄造成每個單位額外 +1 移動力的阻擋懲罰。處於昏迷翻面狀態的怪物不具阻擋效果。'
+      },
+      {
+        q: 'Q6：叛徒在作祟爆發前，能不能故意把好物品都丟掉或故意去踩陷阱自殘？',
+        a: '規則上禁止「惡意破壞體驗」，且在作祟檢定失敗並查表之前，沒有人知道誰會成為叛徒！一旦作祟爆發、叛徒身份確定後，該玩家的回合便立即結束，因此不存在「提前自殘」的合法操作空間。'
+      }
+    ];
+
+    const faqList = document.getElementById('faq-list');
+    faqList.innerHTML = faqs.map((item, idx) => `
+      <div class="gothic-card rounded-2xl overflow-hidden">
+        <button onclick="toggleFaq(${idx})" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-white/[0.02] transition cursor-pointer">
+          <span class="font-bold text-sm sm:text-base text-zinc-100">${item.q}</span>
+          <svg id="faq-icon-${idx}" class="w-5 h-5 text-crimson-400 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        <div id="faq-ans-${idx}" class="hidden px-6 pb-5 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-white/5 pt-3">
+          ${item.a}
+        </div>
+      </div>
+    `).join('');
+
+    window.toggleFaq = function(idx) {
+      const ans = document.getElementById(`faq-ans-${idx}`);
+      const icon = document.getElementById(`faq-icon-${idx}`);
+      const isHidden = ans.classList.contains('hidden');
+      ans.classList.toggle('hidden', !isHidden);
+      icon.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+    };
+  </script>
+</body>
+</html>
