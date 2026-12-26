@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>桌遊教學｜富爸爸上帝（Rich Dad God）</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-light: #334155;
+      --primary: #f59e0b;
+      --primary-hover: #fbbf24;
+      --accent: #38bdf8;
+      --success: #10b981;
+      --danger: #ef4444;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --radius: 14px;
+      --border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang HK", "Microsoft JhengHei", sans-serif;
+      background: radial-gradient(circle at top right, #1e293b, #0f172a 60%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    header {
+      padding: 3rem 1.5rem 2rem;
+      text-align: center;
+      border-bottom: var(--border);
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(10px);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--primary);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      padding: 0.25rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    header h1 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    header p {
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 0.75rem auto 0;
+      font-size: 1rem;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 1rem;
+      position: sticky;
+      top: 0;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: var(--border);
+      z-index: 100;
+    }
+
+    nav button {
+      background: var(--surface);
+      color: var(--text-muted);
+      border: var(--border);
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    nav button:hover, nav button.active {
+      background: var(--primary);
+      color: #0f172a;
+      border-color: var(--primary);
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+    section.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--primary);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+      color: #fff;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 6px;
+      background: var(--surface-light);
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    /* Timeline Flow */
+    .timeline {
+      position: relative;
+      padding-left: 1.8rem;
+      margin-top: 1rem;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--surface-light);
+    }
+    .step {
+      position: relative;
+      background: var(--surface);
+      border: var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .step::before {
+      content: attr(data-step);
+      position: absolute;
+      left: -2.35rem;
+      top: 1rem;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step h4 { color: var(--accent); margin-bottom: 0.35rem; }
+
+    /* Interactive Checklist */
+    .checklist label {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.65rem 0.85rem;
+      background: rgba(15, 23, 42, 0.4);
+      border-radius: 8px;
+      margin-bottom: 0.5rem;
+      cursor: pointer;
+    }
+    .checklist input:checked + span {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    /* Simulator */
+    .sim-box {
+      background: var(--surface);
+      border: var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-top: 1rem;
+    }
+    .sim-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+    }
+    .stat {
+      background: rgba(15, 23, 42, 0.6);
+      padding: 0.75rem;
+      border-radius: 10px;
+      text-align: center;
+    }
+    .stat .val { font-size: 1.4rem; font-weight: 800; color: var(--primary); }
+    .sim-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1rem; }
+    .btn {
+      background: var(--surface-light);
+      color: #fff;
+      border: none;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.15s;
+    }
+    .btn:hover { background: #475569; }
+    .btn-primary { background: var(--primary); color: #0f172a; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .log {
+      background: #0b1120;
+      border-radius: 8px;
+      padding: 0.85rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      max-height: 180px;
+      overflow-y: auto;
+      color: #cbd5e1;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      padding: 2rem 1rem;
+      font-size: 0.85rem;
+      border-top: var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <span class="badge">信仰理財 × 人生抉擇桌遊</span>
+  <h1>《富爸爸上帝》完全互動教學</h1>
+  <p>以現代化介面拆解遊戲中每一個 <strong>Object（配件與數值物件）</strong> 與 <strong>Flow（回合流程與結算機制）</strong>，讓新手 3 分鐘上手、主持輕鬆帶玩。</p>
+</header>
+
+<nav>
+  <button class="active" onclick="showTab('overview', this)">🎯 遊戲核心</button>
+  <button onclick="showTab('objects', this)">🧩 物件圖鑑 (Objects)</button>
+  <button onclick="showTab('setup', this)">🛠️ 開局設置</button>
+  <button onclick="showTab('flows', this)">🔄 完整流程 (Flows)</button>
+  <button onclick="showTab('simulator', this)">🎮 回合模擬器</button>
+</nav>
+
+<main>
+  <!-- 1. Overview -->
+  <section id="overview" class="active">
+    <h2>🎯 遊戲核心目標與世界觀</h2>
+    <div class="grid">
+      <div class="card">
+        <span class="tag">核心精神</span>
+        <h3>不只追求財富自由</h3>
+        <p>玩家扮演人生旅途上的「管家」，在有限的回合中管理<strong>現金（金錢）</strong>、<strong>時間／健康</strong>、<strong>家庭／關係</strong>與<strong>信仰／奉獻</strong>，體驗「富足」不只是銀行數字，而是如何回應上帝的呼召。</p>
+      </div>
+      <div class="card">
+        <span class="tag">勝利條件</span>
+        <h3>平衡與呼召達成</h3>
+        <p>遊戲結束時，玩家必須先檢視是否完成個人<strong>「人生呼召卡」</strong>目標，再綜合計算：</p>
+        <ul style="margin-left:1.2rem; margin-top:0.4rem; color:var(--text-muted);">
+          <li>被動收入是否覆蓋生活支出（財務穩健）</li>
+          <li>奉獻／祝福他人的累積貢獻</li>
+          <li>身心靈與家庭的平安指數</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag">基本資訊</span>
+        <h3>建議人數與時長</h3>
+        <p><strong>人數：</strong>3–6 人（建議 4–5 人互動最佳）<br>
+           <strong>時長：</strong>60–90 分鐘<br>
+           <strong>角色：</strong>含 1 位銀行家／主持（可兼任玩家）</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Objects -->
+  <section id="objects">
+    <h2>🧩 遊戲物件圖鑑（Objects）</h2>
+    <p style="color:var(--text-muted); margin-bottom:1.2rem;">每個物件在遊戲狀態流轉中都扮演特定角色，以下按「圖板與標記」、「卡牌系統」及「數值資源」分類說明。</p>
+    <div class="grid">
+      <div class="card">
+        <span class="tag">核心物件</span>
+        <h3>遊戲圖板（人生賽道）</h3>
+        <p>分為<strong>「日常循環圈」</strong>（工作、開支、小機會、市場波動、意外）與<strong>「進階／呼召圈」</strong>（大型投資、公益祝福、屬靈成長）。</p>
+      </div>
+      <div class="card">
+        <span class="tag">角色物件</span>
+        <h3>玩家棋子與職業／人生卡</h3>
+        <p>每位玩家開局抽取一張職業或人生背景卡，定義初始<strong>薪資</strong>、<strong>固定支出</strong>、<strong>初始現金</strong>與<strong>專屬天賦</strong>。</p>
+      </div>
+      <div class="card">
+        <span class="tag">財務物件</span>
+        <h3>現金紙幣 & 資產負債表</h3>
+        <p>追蹤玩家的現金流（收入 − 支出）。表上清楚區分：<strong>主動收入（工作）</strong>、<strong>被動收入（投資／資產）</strong>、<strong>負債</strong>與<strong>奉獻紀錄</strong>。</p>
+      </div>
+      <div class="card">
+        <span class="tag">卡牌系統</span>
+        <h3>機會卡（小／大）</h3>
+        <p>提供投資、創業、學習或副業機會。購買後可增加被動收入或帶來一次性的資本利得，但也伴隨風險與時間成本。</p>
+      </div>
+      <div class="card">
+        <span class="tag">卡牌系統</span>
+        <h3>市場／意外事件卡</h3>
+        <p>模擬經濟景氣、通膨、醫療開支或突發危機，讓玩家練習<strong>預備緊急預備金</strong>與調整資產配置。</p>
+      </div>
+      <div class="card">
+        <span class="tag">卡牌系統</span>
+        <h3>恩典／呼召卡（富爸爸上帝）</h3>
+        <p>本遊戲最具特色的物件：觸發<strong>十一奉獻</strong>、<strong>施予祝福</strong>、<strong>安息日休息</strong>或<strong>跨出信心一步</strong>的抉擇，並帶來長遠的平安或驚喜回饋。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Setup -->
+  <section id="setup">
+    <h2>🛠️ 開局設置檢核清單（Setup Checklist）</h2>
+    <p style="color:var(--text-muted); margin-bottom:1rem;">點擊項目打勾，確認遊戲開始前所有物件都已就緒：</p>
+    <div class="card checklist">
+      <label><input type="checkbox"> <span>展開遊戲圖板，將「機會卡」、「市場／意外卡」、「恩典／呼召卡」分別洗牌後置於對應卡槽。</span></label>
+      <label><input type="checkbox"> <span>選出 1 位玩家擔任「銀行家／管家助理」，負責發放現金、收取支出與主持事件卡。</span></label>
+      <label><input type="checkbox"> <span>每位玩家抽取 1 張「職業／人生卡」與 1 張隱藏的「人生呼召卡」。</span></label>
+      <label><input type="checkbox"> <span>發放資產負債表、鉛筆與對應顏色的玩家棋子（置於「起點／發薪日」格）。</span></label>
+      <label><input type="checkbox"> <span>依照職業卡發放初始現金（含首期儲蓄），並確認每位玩家的「每月淨現金流」。</span></label>
+      <label><input type="checkbox"> <span>擲骰決定起始玩家，順時針進行遊戲。</span></label>
+    </div>
+  </section>
+
+  <!-- 4. Flows -->
+  <section id="flows">
+    <h2>🔄 完整回合流程（Game Flows）</h2>
+    <div class="timeline">
+      <div class="step" data-step="1">
+        <h4>擲骰與移動（Move Phase）</h4>
+        <p>輪到自己時擲骰並順時針移動對應格數。若<strong>經過或停在「發薪日」</strong>，立即領取本月淨現金流（主動收入＋被動收入−總支出）。</p>
+      </div>
+      <div class="step" data-step="2">
+        <h4>十一奉獻與管家抉擇（Stewardship Flow）</h4>
+        <p>每次領薪時，玩家可決定是否提撥<strong>10% 作為奉獻</strong>（或自由奉獻）：奉獻會減少當下現金，但可累積「祝福／平安指數」並獲得抽恩典卡的資格。</p>
+      </div>
+      <div class="step" data-step="3">
+        <h4>觸發格子事件（Action Flow）</h4>
+        <p>根據停留格子抽取對應卡牌：<strong>機會卡</strong>（決定買進、放棄或與他人合作）、<strong>意外／市場卡</strong>（依卡面結算現金增減）、<strong>安息格</strong>（恢復精力／家庭值，可選擇停一回合反思）。</p>
+      </div>
+      <div class="step" data-step="4">
+        <h4>資產負債表更新（State Update）</h4>
+        <p>將本回合的買賣、還債、奉獻與收入即時寫入個人表單，並由銀行家核對現金。若現金不足以支付支出，必須<strong>變賣資產</strong>或<strong>舉債</strong>。</p>
+      </div>
+      <div class="step" data-step="5">
+        <h4>回合結束與進階檢定（End Check）</h4>
+        <p>檢視是否滿足<strong>「財務穩健＋呼召條件」</strong>；若達到條件，即可宣告進入最終結算或晉升「呼召圈」迎接更大祝福與挑戰。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Simulator -->
+  <section id="simulator">
+    <h2>🎮 簡易單回合模擬器</h2>
+    <p style="color:var(--text-muted);">點選按鈕實際體驗《富爸爸上帝》的「領薪 → 奉獻 → 投資／恩典」現金流與數值變化：</p>
+    <div class="sim-box">
+      <div class="sim-stats">
+        <div class="stat"><div>現金餘額</div><div class="val" id="s-cash">$2,000</div></div>
+        <div class="stat"><div>被動收入</div><div class="val" id="s-passive">$200</div></div>
+        <div class="stat"><div>平安／祝福值</div><div class="val" id="s-bless">1</div></div>
+        <div class="stat"><div>回合計數</div><div class="val" id="s-turn">1</div></div>
+      </div>
+      <div class="sim-actions">
+        <button class="btn btn-primary" onclick="simAction('payday')">💰 經過發薪日 (+$1,000)</button>
+        <button class="btn" onclick="simAction('tithe')">🙏 十一奉獻 (-$100 / +2 祝福)</button>
+        <button class="btn" onclick="simAction('invest')">📈 買入小機會 (-$800 / +$150 被動)</button>
+        <button class="btn" onclick="simAction('grace')">✨ 抽恩典／意外卡</button>
+        <button class="btn" onclick="simReset()">🔄 重置</button>
+      </div>
+      <div class="log" id="sim-log">系統就緒：點擊上方按鈕模擬回合流程...</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  互動教學設計｜適用於桌遊《富爸爸上帝》現場帶領與線上查閱
+</footer>
+
+<script>
+  function showTab(id, btn) {
+    document.querySelectorAll('main section').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  let state = { cash: 2000, passive: 200, bless: 1, turn: 1 };
+  const logEl = document.getElementById('sim-log');
+
+  function updateUI(msg) {
+    document.getElementById('s-cash').textContent = `$${state.cash}`;
+    document.getElementById('s-passive').textContent = `$${state.passive}`;
+    document.getElementById('s-bless').textContent = state.bless;
+    document.getElementById('s-turn').textContent = state.turn;
+    const line = document.createElement('div');
+    line.textContent = `[回合 ${state.turn}] ${msg}`;
+    logEl.prepend(line);
+  }
+
+  function simAction(type) {
+    if (type === 'payday') {
+      const gain = 1000 + state.passive;
+      state.cash += gain;
+      state.turn++;
+      updateUI(`經過發薪日！薪資 $1,000 + 被動收入 $${state.passive} = +$${gain}`);
+    } else if (type === 'tithe') {
+      if (state.cash < 100) return updateUI('現金不足，無法奉獻。');
+      state.cash -= 100;
+      state.bless += 2;
+      updateUI('完成奉獻 -$100，平安／祝福值 +2！');
+    } else if (type === 'invest') {
+      if (state.cash < 800) return updateUI('現金不足 $800，無法投資小機會。');
+      state.cash -= 800;
+      state.passive += 150;
+      updateUI('投資小機會成功！現金 -$800，未來每回合被動收入 +$150。');
+    } else if (type === 'grace') {
+      const events = [
+        () => { state.cash += 300; state.bless += 1; updateUI('恩典卡：親友支持與意外之財 +$300，祝福 +1！'); },
+        () => { state.cash = Math.max(0, state.cash - 250); updateUI('意外卡：突發家庭維修支出 -$250，幸好有預備金。'); },
+        () => { state.bless += 2; updateUI('恩典卡：安息日深度休息，平安／祝福值 +2！'); }
+      ];
+      events[Math.floor(Math.random() * events.length)]();
+    }
+  }
+
+  function simReset() {
+    state = { cash: 2000, passive: 200, bless: 1, turn: 1 };
+    logEl.innerHTML = '已重置模擬器狀態。';
+    document.getElementById('s-cash').textContent = '$2,000';
+    document.getElementById('s-passive').textContent = '$200';
+    document.getElementById('s-bless').textContent = '1';
+    document.getElementById('s-turn').textContent = '1';
+  }
+</script>
+</body>
+</html>
