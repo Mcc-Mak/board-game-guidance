@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>《使徒聯盟》Apostles League — 互動教學與規則導覽</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Serif TC & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        serif: ['"Noto Serif TC"', 'serif'],
+                    },
+                    colors: {
+                        obsidian: '#0f1115',
+                        slatewarm: '#181a20',
+                        parchment: '#f3ead8',
+                        gold: {
+                            400: '#e2c16b',
+                            500: '#c9a246',
+                            600: '#a67f2b',
+                        },
+                        apostle: {
+                            400: '#60a5fa',
+                            500: '#2563eb',
+                            900: '#172554',
+                        },
+                        betrayer: {
+                            400: '#f87171',
+                            500: '#dc2626',
+                            900: '#450a0a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0f1115;
+            background-image: 
+                radial-gradient(circle at 15% 10%, rgba(201, 162, 70, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 30%, rgba(37, 99, 235, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 50% 80%, rgba(220, 38, 38, 0.06) 0%, transparent 50%);
+            color: #f3ead8;
+        }
+        .glass-card {
+            background: rgba(24, 26, 32, 0.72);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(201, 162, 70, 0.18);
+        }
+        .glass-card:hover {
+            border-color: rgba(201, 162, 70, 0.45);
+        }
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #f3ead8 0%, #e2c16b 50%, #a67f2b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .step-active {
+            border-color: #e2c16b;
+            background: rgba(201, 162, 70, 0.14);
+            box-shadow: 0 0 24px rgba(201, 162, 70, 0.15);
+        }
+        /* 自訂捲軸 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f1115;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2f3340;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #c9a246;
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-gold-500/30 selection:text-gold-400">
+
+    <!-- 頂部固定導覽列 -->
+    <header class="sticky top-0 z-50 border-b border-gold-500/15 bg-obsidian/85 backdrop-blur-md">
+        <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+            <a href="#top" class="flex items-center gap-2.5 group">
+                <div class="flex h-9 w-9 items-center justify-center rounded-xl border border-gold-500/40 bg-gold-500/10 text-gold-400 transition group-hover:scale-105">
+                    <i class="fa-solid fa-cross text-sm"></i>
+                </div>
+                <div>
+                    <span class="font-serif text-lg font-bold tracking-wide text-parchment">使徒聯盟</span>
+                    <span class="hidden text-xs text-gold-400/80 sm:inline ml-2 tracking-widest uppercase">Apostles League</span>
+                </div>
+            </a>
+
+            <!-- 桌面導覽連結 -->
+            <nav class="hidden md:flex items-center gap-1 rounded-full border border-white/10 bg-white/5 p-1 text-sm">
+                <a href="#overview" class="rounded-full px-4 py-1.5 text-parchment/80 transition hover:bg-white/10 hover:text-gold-400">概覽</a>
+                <a href="#objects" class="rounded-full px-4 py-1.5 text-parchment/80 transition hover:bg-white/10 hover:text-gold-400">物件圖鑑</a>
+                <a href="#flow" class="rounded-full px-4 py-1.5 text-parchment/80 transition hover:bg-white/10 hover:text-gold-400">遊戲流程</a>
+                <a href="#tools" class="rounded-full px-4 py-1.5 text-parchment/80 transition hover:bg-white/10 hover:text-gold-400">配置與腳本</a>
+            </nav>
+
+            <a href="#tools" class="rounded-xl bg-gold-500/20 border border-gold-500/40 px-3.5 py-2 text-xs sm:text-sm font-medium text-gold-400 transition hover:bg-gold-500/30">
+                <i class="fa-solid fa-calculator mr-1.5"></i>快速開局工具
+            </a>
+        </div>
+    </header>
+
+    <main id="top" class="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
+
+        <!-- Hero 概覽區 -->
+        <section id="overview" class="py-12 sm:py-20 text-center">
+            <div class="inline-flex items-center gap-2 rounded-full border border-gold-500/30 bg-gold-500/10 px-4 py-1.5 text-xs font-medium tracking-wider text-gold-400 mb-6">
+                <i class="fa-solid fa-users"></i> 隱藏身份陣營推理桌遊 • 完整互動教學
+            </div>
+            <h1 class="font-serif text-4xl sm:text-6xl font-black tracking-tight gold-gradient-text mb-6 leading-tight">
+                桌遊《使徒聯盟》
+            </h1>
+            <p class="mx-auto max-w-2xl text-base sm:text-lg text-parchment/75 leading-relaxed mb-10">
+                融合經典陣營推理機制（類似《阿瓦隆／抵抗組織》）的策略遊戲。<br class="hidden sm:inline">
+                在光暗交織的宣教旅程中，忠誠的使徒必須識破潛伏的叛徒，完成三次宣教任務；而猶大與法利賽人則試圖在暗中破壞一切。
+            </p>
+
+            <!-- 遊戲基本資訊卡片 -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto mb-10">
+                <div class="glass-card rounded-2xl p-4 sm:p-5 text-center">
+                    <i class="fa-solid fa-user-group text-gold-400 text-xl mb-2"></i>
+                    <div class="text-xs text-parchment/60 mb-1">遊玩人數</div>
+                    <div class="font-serif text-lg sm:text-xl font-bold text-parchment">5 – 10 人</div>
+                </div>
+                <div class="glass-card rounded-2xl p-4 sm:p-5 text-center">
+                    <i class="fa-regular fa-clock text-gold-400 text-xl mb-2"></i>
+                    <div class="text-xs text-parchment/60 mb-1">遊戲時間</div>
+                    <div class="font-serif text-lg sm:text-xl font-bold text-parchment">30 – 45 分</div>
+                </div>
+                <div class="glass-card rounded-2xl p-4 sm:p-5 text-center border-apostle-500/30">
+                    <i class="fa-solid fa-sun text-apostle-400 text-xl mb-2"></i>
+                    <div class="text-xs text-apostle-400/80 mb-1">光明／使徒陣營</div>
+                    <div class="font-serif text-sm sm:text-base font-bold text-parchment">完成 3 次任務</div>
+                </div>
+                <div class="glass-card rounded-2xl p-4 sm:p-5 text-center border-betrayer-500/30">
+                    <i class="fa-solid fa-moon text-betrayer-400 text-xl mb-2"></i>
+                    <div class="text-xs text-betrayer-400/80 mb-1">黑暗／叛徒陣營</div>
+                    <div class="font-serif text-sm sm:text-base font-bold text-parchment">破壞 3 次任務</div>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-3">
+                <a href="#flow" class="rounded-xl bg-gold-500 px-6 py-3 text-sm font-bold text-obsidian shadow-lg shadow-gold-500/20 transition hover:bg-gold-400">
+                    <i class="fa-solid fa-play mr-2"></i>開始逐步流程教學
+                </a>
+                <a href="#objects" class="rounded-xl border border-gold-500/30 bg-white/5 px-6 py-3 text-sm font-semibold text-parchment transition hover:bg-white/10">
+                    <i class="fa-solid fa-layer-group mr-2"></i>瀏覽物件圖鑑
+                </a>
+            </div>
+        </section>
+
+        <!-- Object 物件圖鑑與互動說明區 -->
+        <section id="objects" class="py-12 border-t border-white/10">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                <div>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-parchment flex items-center gap-3">
+                        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-gold-500/20 text-gold-400 text-sm">
+                            <i class="fa-solid fa-box-open"></i>
+                        </span>
+                        Object 物件圖鑑
+                    </h2>
+                    <p class="mt-2 text-sm text-parchment/65">點擊任意卡片可展開詳細規則與策略提示。可使用下方按鈕篩選類別。</p>
+                </div>
+
+                <!-- 篩選器 -->
+                <div class="flex flex-wrap gap-2" id="object-filters">
+                    <button data-filter="all" class="filter-btn active rounded-full border border-gold-500 bg-gold-500/20 px-4 py-1.5 text-xs font-medium text-gold-400 transition">全部</button>
+                    <button data-filter="card" class="filter-btn rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-medium text-parchment/75 transition hover:border-gold-500/50">卡牌</button>
+                    <button data-filter="token" class="filter-btn rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-medium text-parchment/75 transition hover:border-gold-500/50">標記</button>
+                    <button data-filter="board" class="filter-btn rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-medium text-parchment/75 transition hover:border-gold-500/50">圖板</button>
+                </div>
+            </div>
+
+            <!-- 物件網格 (由 JS 動態渲染) -->
+            <div id="objects-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+        </section>
+
+        <!-- Flow 遊戲流程圖與互動步驟模擬 -->
+        <section id="flow" class="py-12 border-t border-white/10">
+            <div class="mb-8">
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-parchment flex items-center gap-3">
+                    <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-gold-500/20 text-gold-400 text-sm">
+                        <i class="fa-solid fa-diagram-project"></i>
+                    </span>
+                    Flow 完整遊戲流程模擬
+                </h2>
+                <p class="mt-2 text-sm text-parchment/65">點擊任一步驟，或使用「上一步 / 下一步」按鈕，逐步掌握每回合的進行方式。</p>
+            </div>
+
+            <!-- 步驟時間軸導覽條 -->
+            <div id="flow-tabs" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 mb-6"></div>
+
+            <!-- 當前步驟詳細卡片 -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 border-gold-500/30">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-5 mb-6">
+                    <div class="flex items-center gap-4">
+                        <div id="flow-icon-box" class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gold-500/20 text-gold-400 text-2xl border border-gold-500/40"></div>
+                        <div>
+                            <div id="flow-step-label" class="text-xs font-bold tracking-widest uppercase text-gold-400 mb-1"></div>
+                            <h3 id="flow-title" class="font-serif text-xl sm:text-2xl font-bold text-parchment"></h3>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 self-end sm:self-center">
+                        <button id="prev-step" class="rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-sm text-parchment transition hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed">
+                            <i class="fa-solid fa-arrow-left mr-1.5"></i>上一步
+                        </button>
+                        <button id="next-step" class="rounded-xl bg-gold-500 px-4 py-2 text-sm font-bold text-obsidian transition hover:bg-gold-400 disabled:opacity-30 disabled:cursor-not-allowed">
+                            下一步<i class="fa-solid fa-arrow-right ml-1.5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="lg:col-span-2 space-y-4">
+                        <div>
+                            <h4 class="text-xs font-semibold uppercase tracking-wider text-parchment/50 mb-2">階段說明</h4>
+                            <p id="flow-desc" class="text-sm sm:text-base text-parchment/90 leading-relaxed"></p>
+                        </div>
+                        <div>
+                            <h4 class="text-xs font-semibold uppercase tracking-wider text-parchment/50 mb-2">關鍵動作</h4>
+                            <ul id="flow-actions" class="space-y-2 text-sm text-parchment/85"></ul>
+                        </div>
+                    </div>
+                    <div class="rounded-2xl bg-black/30 border border-white/10 p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-2 text-gold-400 text-xs font-bold uppercase tracking-wider mb-2">
+                                <i class="fa-solid fa-lightbulb"></i> 主持人與玩家提示
+                            </div>
+                            <p id="flow-tip" class="text-sm text-parchment/75 leading-relaxed"></p>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-white/10">
+                            <div class="text-xs text-parchment/50 mb-1">涉及物件</div>
+                            <div id="flow-objects" class="flex flex-wrap gap-1.5"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 互動工具：人數配置計算器 & 夜晚主持腳本 -->
+        <section id="tools" class="py-12 border-t border-white/10">
+            <div class="mb-8">
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-parchment flex items-center gap-3">
+                    <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-gold-500/20 text-gold-400 text-sm">
+                        <i class="fa-solid fa-sliders"></i>
+                    </span>
+                    互動開局工具與主持腳本
+                </h2>
+                <p class="mt-2 text-sm text-parchment/65">開局前選擇人數即可查看陣營比例與 5 回合出隊需求，並可直接跟著清單主持夜晚閉眼階段。</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- 工具 1：人數配置計算器 -->
+                <div class="glass-card rounded-3xl p-6">
+                    <div class="flex items-center justify-between mb-5">
+                        <h3 class="font-serif text-lg font-bold text-parchment">
+                            <i class="fa-solid fa-users-gear text-gold-400 mr-2"></i>人數配置計算器
+                        </h3>
+                        <span id="player-count-badge" class="rounded-full bg-gold-500/20 border border-gold-500/40 px-3 py-1 text-xs font-bold text-gold-400">7 人局</span>
+                    </div>
+
+                    <!-- 人數按鈕 -->
+                    <div class="grid grid-cols-6 gap-2 mb-6" id="player-selector">
+                        <button data-count="5" class="count-btn rounded-xl border border-white/15 bg-white/5 py-2.5 text-sm font-bold text-parchment transition hover:border-gold-500/50">5</button>
+                        <button data-count="6" class="count-btn rounded-xl border border-white/15 bg-white/5 py-2.5 text-sm font-bold text-parchment transition hover:border-gold-500/50">6</button>
+                        <button data-count="7" class="count-btn active rounded-xl border border-gold-500 bg-gold-500/20 py-2.5 text-sm font-bold text-gold-400 transition">7</button>
+                        <button data-count="8" class="count-btn rounded-xl border border-white/15 bg-white/5 py-2.5 text-sm font-bold text-parchment transition hover:border-gold-500/50">8</button>
+                        <button data-count="9" class="count-btn rounded-xl border border-white/15 bg-white/5 py-2.5 text-sm font-bold text-parchment transition hover:border-gold-500/50">9</button>
+                        <button data-count="10" class="count-btn rounded-xl border border-white/15 bg-white/5 py-2.5 text-sm font-bold text-parchment transition hover:border-gold-500/50">10</button>
+                    </div>
+
+                    <!-- 陣營比例 -->
+                    <div class="grid grid-cols-2 gap-3 mb-6">
+                        <div class="rounded-2xl border border-apostle-500/30 bg-apostle-900/40 p-4 text-center">
+                            <div class="text-xs text-apostle-400 font-medium mb-1">光明／使徒陣營</div>
+                            <div id="good-count" class="font-serif text-3xl font-black text-parchment">4</div>
+                        </div>
+                        <div class="rounded-2xl border border-betrayer-500/30 bg-betrayer-900/40 p-4 text-center">
+                            <div class="text-xs text-betrayer-400 font-medium mb-1">黑暗／叛徒陣營</div>
+                            <div id="evil-count" class="font-serif text-3xl font-black text-parchment">3</div>
+                        </div>
+                    </div>
+
+                    <!-- 5 次任務出隊表 -->
+                    <h4 class="text-xs font-semibold uppercase tracking-wider text-parchment/50 mb-3">5 回合宣教任務所需人數</h4>
+                    <div id="mission-track-display" class="grid grid-cols-5 gap-2"></div>
+                    <p id="two-fail-note" class="mt-4 text-xs text-betrayer-400/90 flex items-center gap-1.5"></p>
+                </div>
+
+                <!-- 工具 2：夜晚主持腳本 -->
+                <div class="glass-card rounded-3xl p-6 flex flex-col">
+                    <div class="flex items-center justify-between mb-5">
+                        <h3 class="font-serif text-lg font-bold text-parchment">
+                            <i class="fa-solid fa-microphone-lines text-gold-400 mr-2"></i>夜晚主持帶場腳本
+                        </h3>
+                        <button id="reset-script" class="text-xs text-parchment/50 hover:text-gold-400 transition">
+                            <i class="fa-solid fa-rotate-right mr-1"></i>重置勾選
+                        </button>
+                    </div>
+                    <p class="text-xs text-parchment/60 mb-4">點擊每一項念白即可標記為「已完成」，方便主持人流暢帶場不漏步驟。</p>
+                    <div id="host-script-list" class="space-y-2.5 flex-1"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="border-t border-white/10 bg-obsidian/90 py-8 text-center text-xs text-parchment/50">
+        <div class="mx-auto max-w-6xl px-4">
+            <p class="font-serif text-parchment/70 mb-1">《使徒聯盟》Apostles League 互動教學頁面</p>
+            <p>本頁面為單一 HTML 靜態教學文件，可直接部署至 GitHub Pages 使用。</p>
+        </div>
+    </footer>
+
+    <!-- Object 詳細說明彈跳視窗 (Modal) -->
+    <div id="object-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+        <div class="glass-card relative w-full max-w-lg rounded-3xl p-6 sm:p-8 border-gold-500/40 shadow-2xl">
+            <button id="close-modal" class="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-white/5 text-parchment/70 transition hover:bg-white/15 hover:text-white">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="flex items-center gap-4 mb-5">
+                <div id="modal-icon" class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-2xl"></div>
+                <div>
+                    <div id="modal-badge" class="inline-block rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider mb-1"></div>
+                    <h3 id="modal-title" class="font-serif text-2xl font-bold text-parchment"></h3>
+                </div>
+            </div>
+            <p id="modal-desc" class="text-sm sm:text-base text-parchment/85 leading-relaxed mb-5"></p>
+            <div class="rounded-2xl bg-black/35 border border-white/10 p-4">
+                <div class="text-xs font-bold text-gold-400 uppercase tracking-wider mb-1.5">
+                    <i class="fa-solid fa-chess-knight mr-1.5"></i>策略與注意事項
+                </div>
+                <p id="modal-strategy" class="text-sm text-parchment/75 leading-relaxed"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===========================
+        // 資料定義：Objects 物件圖鑑
+        // ===========================
+        const OBJECTS_DATA = [
+            {
+                id: 'apostle',
+                category: 'card',
+                categoryLabel: '身份牌 • 光明',
+                badgeClass: 'bg-apostle-500/20 text-apostle-400',
+                iconBg: 'bg-apostle-900/60 border border-apostle-500/40 text-apostle-400',
+                icon: 'fa-solid fa-dove',
+                title: '使徒（忠誠好人）',
+                short: '光明陣營基礎角色，執行任務時必須打出「成功」。',
+                desc: '不知道誰是隊友、也不知道誰是叛徒。你必須透過觀察他人的投票紀錄、發言邏輯與任務結果，推敲出真正的盟友與潛伏的叛徒。',
+                strategy: '切記在投票前積極參與討論，並留意那些「反對合理隊伍」或「任務失敗時急著甩鍋」的玩家。'
+            },
+            {
+                id: 'prophet',
+                category: 'card',
+                categoryLabel: '身份牌 • 光明特殊',
+                badgeClass: 'bg-gold-500/20 text-gold-400',
+                iconBg: 'bg-gold-500/20 border border-gold-500/50 text-gold-400',
+                icon: 'fa-solid fa-eye',
+                title: '彼得／先知（關鍵好人）',
+                short: '在夜晚睜眼得知所有叛徒的身份，但必須低調隱藏自己。',
+                desc: '如同《阿瓦隆》的梅林。你知道誰是猶大與法利賽人，但若好人完成 3 次任務後，叛徒能成功「指認／刺殺」出先知，則改由黑暗陣營逆轉獲勝！',
+                strategy: '不要過度精準地直接點出所有叛徒，適時假裝猶豫、借用其他使徒的觀點來引導投票，避免暴露身份。'
+            },
+            {
+                id: 'betrayer',
+                category: 'card',
+                categoryLabel: '身份牌 • 黑暗',
+                badgeClass: 'bg-betrayer-500/20 text-betrayer-400',
+                iconBg: 'bg-betrayer-900/60 border border-betrayer-500/40 text-betrayer-400',
+                icon: 'fa-solid fa-mask',
+                title: '猶大／法利賽人（叛徒）',
+                short: '黑暗陣營核心，夜晚互相相認，暗中破壞宣教任務。',
+                desc: '執行任務時，叛徒可自由選擇打出「成功」或「失敗」。除了想辦法讓 3 次任務失敗外，也要在過程中觀察誰像「先知」。',
+                strategy: '前期偶爾打出「成功」可以博取好人信任（俗稱「潛水」），等到關鍵回合再出手破壞，效果最好。'
+            },
+            {
+                id: 'special-adv',
+                category: 'card',
+                categoryLabel: '身份牌 • 進階擴充',
+                badgeClass: 'bg-purple-500/20 text-purple-300',
+                iconBg: 'bg-purple-900/40 border border-purple-500/40 text-purple-300',
+                icon: 'fa-solid fa-shield-halved',
+                title: '進階擴充角色',
+                short: '如「護衛者／派西維爾」與「偽裝者／莫甘娜」等進階變化。',
+                desc: '適合熟悉基本規則後的玩家加入。護衛者可在夜晚看見先知（若同時有偽裝者則會看見兩位人選），增添更多心理博弈與身份混淆。',
+                strategy: '建議新手先用基礎配置玩過 2–3 局後，再逐步加入進階擴充角色以維持遊戲平衡。'
+            },
+            {
+                id: 'mission-cards',
+                category: 'card',
+                categoryLabel: '任務牌',
+                badgeClass: 'bg-gold-500/20 text-gold-400',
+                iconBg: 'bg-slatewarm border border-gold-500/30 text-gold-400',
+                icon: 'fa-solid fa-scroll',
+                title: '宣教成功／失敗牌',
+                short: '執行任務的秘密投票牌，由當回合出隊的隊員打出。',
+                desc: '每位出隊隊員會拿到一組「成功」與「失敗」牌。好人陣營【必須】打出成功牌；叛徒則可選擇打出成功或失敗。收回洗牌後再公開結果。',
+                strategy: '只要出現 1 張失敗牌（特定 7 人以上第 4 任務需 2 張），該次宣教任務即判定為失敗。'
+            },
+            {
+                id: 'vote-tokens',
+                category: 'token',
+                categoryLabel: '投票標記',
+                badgeClass: 'bg-emerald-500/20 text-emerald-400',
+                iconBg: 'bg-emerald-900/30 border border-emerald-500/40 text-emerald-400',
+                icon: 'fa-solid fa-check-double',
+                title: '贊成／反對投票牌',
+                short: '全體玩家同時亮出，決定領袖提名的隊伍是否成行。',
+                desc: '每位玩家擁有「贊成（Approve）」與「反對（Reject）」各一張。當贊成票嚴格過半數時，隊伍出發；否則提案遭否決。',
+                strategy: '投票紀錄是最真實的資訊！好人不要隨便贊成自己沒在內且有疑慮的隊伍。'
+            },
+            {
+                id: 'leader-token',
+                category: 'token',
+                categoryLabel: '流程標記',
+                badgeClass: 'bg-amber-500/20 text-amber-400',
+                iconBg: 'bg-amber-900/30 border border-amber-500/40 text-amber-400',
+                icon: 'fa-solid fa-crown',
+                title: '領袖標記',
+                short: '標示本回合負責提名宣教隊員的玩家。',
+                desc: '每回合結束（無論投票是否通過、任務是否完成），領袖標記皆會順時針傳遞給下一位玩家。',
+                strategy: '領袖擁有極大話語權，能決定要把哪些嫌疑犯或自己人放上車測試。'
+            },
+            {
+                id: 'mission-track',
+                category: 'board',
+                categoryLabel: '核心圖板',
+                badgeClass: 'bg-apostle-500/20 text-apostle-400',
+                iconBg: 'bg-apostle-900/40 border border-apostle-500/40 text-apostle-400',
+                icon: 'fa-solid fa-route',
+                title: '任務計分板（5 回合）',
+                short: '記錄 5 次宣教任務的成敗與每回合所需出隊人數。',
+                desc: '依遊玩人數選擇對應的任務軌道。每次任務結束後，放置藍色（成功）或紅色（失敗）標記。先累計 3 次成功或 3 次失敗即分出階段勝負。',
+                strategy: '注意 7 人以上的「第 4 個任務」通常標示需要 2 張失敗牌才會失敗，是叛徒最棘手的關卡。'
+            },
+            {
+                id: 'vote-track',
+                category: 'board',
+                categoryLabel: '風險圖板',
+                badgeClass: 'bg-betrayer-500/20 text-betrayer-400',
+                iconBg: 'bg-betrayer-900/40 border border-betrayer-500/40 text-betrayer-400',
+                icon: 'fa-solid fa-triangle-exclamation',
+                title: '投票軌跡標記',
+                short: '記錄連續否決提案的次數，達第 5 次叛徒直接獲勝！',
+                desc: '每當領袖的提名被投票否決，投票軌跡前進 1 格；只要有一次提案通過並執行任務，該軌跡即重置歸零。',
+                strategy: '當軌跡來到第 4 格（強制投票前）時，好人通常必須謹慎考量，避免因連續否決 5 次而直接輸掉遊戲。'
+            }
+        ];
+
+        // ===========================
+        // 資料定義：Flow 遊戲流程
+        // ===========================
+        const FLOW_STEPS = [
+            {
+                step: 'STEP 1',
+                shortTitle: '準備',
+                title: '遊戲準備（Setup）',
+                icon: 'fa-solid fa-box',
+                desc: '依照遊玩人數選擇對應的任務計分板與身份牌組合，發放投票牌並隨機決定首位領袖。',
+                actions: [
+                    '依下方「人數配置計算器」挑選對應的好人與壞人身份牌。',
+                    '洗混身份牌後每人暗抽一張，確認自己身份後蓋放於面前。',
+                    '發給每位玩家「贊成」與「反對」投票牌各一張。',
+                    '隨機將「領袖標記」交給一位玩家。'
+                ],
+                tip: '提醒所有玩家身份牌只能自己看，且遊戲過程中不可翻開給他人證明身份。',
+                objects: ['身份牌', '贊成/反對牌', '領袖標記', '任務計分板']
+            },
+            {
+                step: 'STEP 2',
+                shortTitle: '夜晚',
+                title: '夜晚／閉眼確認階段',
+                icon: 'fa-solid fa-moon',
+                desc: '在主持人引導下，叛徒彼此相認，而特殊好人（如先知）確認叛徒的身份。',
+                actions: [
+                    '所有人閉上眼睛，並將雙手握拳伸出放在桌面上。',
+                    '叛徒睜眼互相確認隊友，確認完畢後閉眼。',
+                    '叛徒舉起大拇指（維持閉眼），先知睜眼確認叛徒位置。',
+                    '先知閉眼、叛徒放下拇指，最後所有人一起睜眼。'
+                ],
+                tip: '主持人可在每個步驟間多停頓 3–5 秒，並稍微移動音量，避免玩家靠聲音猜測位置。',
+                objects: ['身份牌', '夜晚主持腳本']
+            },
+            {
+                step: 'STEP 3',
+                shortTitle: '回合',
+                title: '回合開始（Round Start）',
+                icon: 'fa-solid fa-flag',
+                desc: '確認當前處於第幾次宣教任務，以及本回合需要派出幾名隊員。',
+                actions: [
+                    '領袖檢視任務計分板上的當前進度格。',
+                    '大聲宣布本回合任務需要「幾位隊員」。',
+                    '若為 7 人局以上的第 4 個任務，特別提醒需 2 張失敗牌才算失敗。'
+                ],
+                tip: '好人可以趁此階段回顧上一回合的投票紀錄，整理目前的可疑名單。',
+                objects: ['任務計分板', '領袖標記']
+            },
+            {
+                step: 'STEP 4',
+                shortTitle: '提名',
+                title: '提名階段（Team Proposal）',
+                icon: 'fa-solid fa-hand-pointer',
+                desc: '領袖自由挑選本回合執行任務的隊員名單（可以包含自己，也可以不含自己）。',
+                actions: [
+                    '與全體玩家進行公開討論與辯論。',
+                    '領袖最終拍板指定所需數量的玩家組成宣教隊伍。',
+                    '提案確認後，準備進入全員公開投票。'
+                ],
+                tip: '沒有固定發言順序，但主持人可適時控管時間（例如 2–3 分鐘），維持節奏緊湊。',
+                objects: ['領袖標記']
+            },
+            {
+                step: 'STEP 5',
+                shortTitle: '投票',
+                title: '公開投票階段（Voting）',
+                icon: 'fa-solid fa-check-to-slot',
+                desc: '所有玩家同時亮出贊成或反對牌，決定這支隊伍是否出發執行任務。',
+                actions: [
+                    '每人暗選一張贊成或反對牌，倒數後同時翻開。',
+                    '若贊成票【嚴格過半數】，提案通過，進入執行任務階段，且投票軌跡歸零。',
+                    '若平手或反對較多，提案否決！投票軌跡 +1 格，領袖順時針換下一位，回到 Step 4。'
+                ],
+                tip: '警告：若連續 5 次提案都遭否決，黑暗／叛徒陣營直接獲勝！',
+                objects: ['贊成/反對牌', '投票軌跡標記', '領袖標記']
+            },
+            {
+                step: 'STEP 6',
+                shortTitle: '任務',
+                title: '執行任務階段（Mission）',
+                icon: 'fa-solid fa-envelope-open-text',
+                desc: '出隊隊員秘密打出成功或失敗牌，揭曉本次宣教任務的結果。',
+                actions: [
+                    '每位出隊隊員取得「成功」與「失敗」牌各一張。',
+                    '秘密選擇一張正面朝下交給領袖（好人必出成功，叛徒可任選）。',
+                    '領袖將收到的牌完全洗混後翻開公開，並更新任務計分板。',
+                    '回合結束，領袖標記順時針傳給下一位玩家。'
+                ],
+                tip: '切記要將牌徹底洗混，絕對不能讓他人看出是誰打出了失敗牌。',
+                objects: ['宣教成功/失敗牌', '任務計分板']
+            },
+            {
+                step: 'STEP 7',
+                shortTitle: '勝負',
+                title: '勝負判定（Win Check）',
+                icon: 'fa-solid fa-trophy',
+                desc: '當有任一方達成 3 次任務目標，立即進入最終勝負判定。',
+                actions: [
+                    '若累計 3 次任務【失敗】→ 黑暗／叛徒陣營直接獲勝！',
+                    '若累計 3 次任務【成功】→ 若有「先知」角色，叛徒有一次機會公開討論並指認誰是先知。',
+                    '指認正確則叛徒逆轉獲勝；指認錯誤則光明／使徒陣營正式獲勝！'
+                ],
+                tip: '指認先知時，好人請保持安靜與表情管理，讓叛徒自行承擔最後的推理壓力。',
+                objects: ['任務計分板', '身份牌']
+            }
+        ];
+
+        // ===========================
+        // 資料定義：人數配置表
+        // ===========================
+        const PLAYER_CONFIGS = {
+            5:  { good: 3, evil: 2, missions: [2, 3, 2, 3, 3], twoFailIndex: -1 },
+            6:  { good: 4, evil: 2, missions: [2, 3, 4, 3, 4], twoFailIndex: -1 },
+            7:  { good: 4, evil: 3, missions: [2, 3, 3, 4, 4], twoFailIndex: 3 },
+            8:  { good: 5, evil: 3, missions: [3, 4, 4, 5, 5], twoFailIndex: 3 },
+            9:  { good: 6, evil: 3, missions: [3, 4, 4, 5, 5], twoFailIndex: 3 },
+            10: { good: 6, evil: 4, missions: [3, 4, 4, 5, 5], twoFailIndex: 3 }
+        };
+
+        // ===========================
+        // 資料定義：夜晚主持腳本
+        // ===========================
+        const HOST_SCRIPT = [
+            '「請所有玩家閉上眼睛，並將雙手握拳伸出放在桌面上。」',
+            '「請猶大／法利賽人（叛徒陣營）睜開眼睛，彼此相認。」',
+            '「（停頓 5 秒）請叛徒閉上眼睛。」',
+            '「請叛徒維持閉眼，並舉起你們的大拇指。」',
+            '「請彼得／先知睜開眼睛，確認誰是叛徒。」',
+            '「（停頓 5 秒）請先知閉上眼睛。」',
+            '「請叛徒放下你們的大拇指。」',
+            '「請所有玩家睜開眼睛，第一回合宣教任務正式開始！」'
+        ];
+
+        // ===========================
+        // 渲染與互動邏輯
+        // ===========================
+        const objectsGrid = document.getElementById('objects-grid');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const modal = document.getElementById('object-modal');
+
+        function renderObjects(filter = 'all') {
+            objectsGrid.innerHTML = '';
+            const list = filter === 'all' ? OBJECTS_DATA : OBJECTS_DATA.filter(item => item.category === filter);
+            list.forEach(item => {
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = 'glass-card group rounded-2xl p-5 text-left transition hover:-translate-y-1 flex flex-col justify-between';
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-lg ${item.iconBg}">
+                                <i class="${item.icon}"></i>
+                            </div>
+                            <span class="rounded-full px-2.5 py-1 text-[11px] font-bold ${item.badgeClass}">${item.categoryLabel}</span>
+                        </div>
+                        <h3 class="font-serif text-lg font-bold text-parchment mb-1.5 group-hover:text-gold-400 transition">${item.title}</h3>
+                        <p class="text-sm text-parchment/70 leading-relaxed">${item.short}</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-gold-400/80 font-medium">
+                        <span>點擊查看詳情與策略</span>
+                        <i class="fa-solid fa-chevron-right text-[10px] transition group-hover:translate-x-1"></i>
+                    </div>
+                `;
+                card.addEventListener('click', () => openModal(item));
+                objectsGrid.appendChild(card);
+            });
+        }
+
+        function openModal(item) {
+            document.getElementById('modal-icon').className = `flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-2xl ${item.iconBg}`;
+            document.getElementById('modal-icon').innerHTML = `<i class="${item.icon}"></i>`;
+            document.getElementById('modal-badge').className = `inline-block rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider mb-1 ${item.badgeClass}`;
+            document.getElementById('modal-badge').textContent = item.categoryLabel;
+            document.getElementById('modal-title').textContent = item.title;
+            document.getElementById('modal-desc').textContent = item.desc;
+            document.getElementById('modal-strategy').textContent = item.strategy;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('close-modal').addEventListener('click', closeModal);
+        modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.className = 'filter-btn rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-medium text-parchment/75 transition hover:border-gold-500/50';
+                });
+                btn.className = 'filter-btn active rounded-full border border-gold-500 bg-gold-500/20 px-4 py-1.5 text-xs font-medium text-gold-400 transition';
+                renderObjects(btn.dataset.filter);
+            });
+        });
+
+        // Flow 步驟邏輯
+        let currentStep = 0;
+        const flowTabs = document.getElementById('flow-tabs');
+        const prevBtn = document.getElementById('prev-step');
+        const nextBtn = document.getElementById('next-step');
+
+        function renderFlow() {
+            flowTabs.innerHTML = '';
+            FLOW_STEPS.forEach((s, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `rounded-2xl border p-3 text-center transition ${
+                    idx === currentStep
+                        ? 'step-active text-gold-400'
+                        : 'border-white/10 bg-white/5 text-parchment/65 hover:border-gold-500/40 hover:text-parchment'
+                }`;
+                btn.innerHTML = `
+                    <div class="text-[10px] font-bold tracking-widest opacity-80 mb-1">${idx + 1}</div>
+                    <i class="${s.icon} text-sm mb-1 block"></i>
+                    <div class="text-xs font-bold">${s.shortTitle}</div>
+                `;
+                btn.addEventListener('click', () => { currentStep = idx; renderFlow(); });
+                flowTabs.appendChild(btn);
+            });
+
+            const data = FLOW_STEPS[currentStep];
+            document.getElementById('flow-icon-box').innerHTML = `<i class="${data.icon}"></i>`;
+            document.getElementById('flow-step-label').textContent = `${data.step} / 7`;
+            document.getElementById('flow-title').textContent = data.title;
+            document.getElementById('flow-desc').textContent = data.desc;
+            document.getElementById('flow-actions').innerHTML = data.actions.map(a => `
+                <li class="flex items-start gap-2.5">
+                    <i class="fa-solid fa-circle-check text-gold-400 mt-1 text-xs shrink-0"></i>
+                    <span>${a}</span>
+                </li>
+            `).join('');
+            document.getElementById('flow-tip').textContent = data.tip;
+            document.getElementById('flow-objects').innerHTML = data.objects.map(o => `
+                <span class="rounded-lg bg-white/10 px-2.5 py-1 text-xs text-parchment/85">${o}</span>
+            `).join('');
+
+            prevBtn.disabled = currentStep === 0;
+            nextBtn.disabled = currentStep === FLOW_STEPS.length - 1;
+        }
+
+        prevBtn.addEventListener('click', () => { if (currentStep > 0) { currentStep--; renderFlow(); } });
+        nextBtn.addEventListener('click', () => { if (currentStep < FLOW_STEPS.length - 1) { currentStep++; renderFlow(); } });
+
+        // 人數配置計算器
+        const countBtns = document.querySelectorAll('.count-btn');
+        function renderPlayerConfig(count) {
+            const cfg = PLAYER_CONFIGS[count];
+            document.getElementById('player-count-badge').textContent = `${count} 人局`;
+            document.getElementById('good-count').textContent = cfg.good;
+            document.getElementById('evil-count').textContent = cfg.evil;
+
+            const track = document.getElementById('mission-track-display');
+            track.innerHTML = cfg.missions.map((num, idx) => {
+                const isTwoFail = idx === cfg.twoFailIndex;
+                return `
+                    <div class="rounded-2xl border p-3 text-center ${
+                        isTwoFail
+                            ? 'border-betrayer-500/60 bg-betrayer-900/35'
+                            : 'border-gold-500/30 bg-white/5'
+                    }">
+                        <div class="text-[10px] text-parchment/60 mb-1">第 ${idx + 1} 輪</div>
+                        <div class="font-serif text-xl font-black text-parchment">${num}</div>
+                        <div class="text-[10px] mt-1 ${isTwoFail ? 'text-betrayer-400 font-bold' : 'text-parchment/45'}">
+                            ${isTwoFail ? '2敗才輸*' : '人出隊'}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const note = document.getElementById('two-fail-note');
+            note.innerHTML = cfg.twoFailIndex !== -1
+                ? '<i class="fa-solid fa-circle-exclamation"></i> 此人數局的「第 4 回合」需要出現 2 張失敗牌才會判定任務失敗。'
+                : '<i class="fa-solid fa-circle-info text-gold-400"></i> <span class="text-parchment/60">此人數局的 5 個回合皆為「出現 1 張失敗牌即任務失敗」。</span>';
+        }
+
+        countBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                countBtns.forEach(b => {
+                    b.className = 'count-btn rounded-xl border border-white/15 bg-white/5 py-2.5 text-sm font-bold text-parchment transition hover:border-gold-500/50';
+                });
+                btn.className = 'count-btn active rounded-xl border border-gold-500 bg-gold-500/20 py-2.5 text-sm font-bold text-gold-400 transition';
+                renderPlayerConfig(Number(btn.dataset.count));
+            });
+        });
+
+        // 夜晚主持腳本清單
+        const scriptList = document.getElementById('host-script-list');
+        function renderHostScript() {
+            scriptList.innerHTML = '';
+            HOST_SCRIPT.forEach((line, idx) => {
+                const label = document.createElement('label');
+                label.className = 'flex items-start gap-3 rounded-xl border border-white/10 bg-black/25 p-3 cursor-pointer transition hover:border-gold-500/40 select-none';
+                label.innerHTML = `
+                    <input type="checkbox" class="mt-1 h-4 w-4 accent-gold-500 shrink-0">
+                    <span class="text-sm text-parchment/85 leading-relaxed">
+                        <span class="text-gold-400 font-bold mr-1">${idx + 1}.</span>${line}
+                    </span>
+                `;
+                const cb = label.querySelector('input');
+                const txt = label.querySelector('span');
+                cb.addEventListener('change', () => {
+                    if (cb.checked) {
+                        txt.classList.add('line-through', 'opacity-45');
+                        label.classList.add('border-gold-500/20', 'bg-gold-500/5');
+                    } else {
+                        txt.classList.remove('line-through', 'opacity-45');
+                        label.classList.remove('border-gold-500/20', 'bg-gold-500/5');
+                    }
+                });
+                scriptList.appendChild(label);
+            });
+        }
+
+        document.getElementById('reset-script').addEventListener('click', renderHostScript);
+
+        // 初始化
+        renderObjects('all');
+        renderFlow();
+        renderPlayerConfig(7);
+        renderHostScript();
+    </script>
+</body>
+</html>
